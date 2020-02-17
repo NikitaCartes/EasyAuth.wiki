@@ -14,7 +14,7 @@ Admin commands (require op privilegies):
 Sub commands for `/auth`:
 
 * `reload` - reloads config
-* `setGlobalPassword <password>` - sets the global password for the server
+* `setGlobalPassword <password>` - sets the [global password](https://github.com/samolego/SimpleAuth/wiki/Locking-server-with-global-password) for the server
 * `remove` - removes user's account from database
 * `update` - updates user's password
 
