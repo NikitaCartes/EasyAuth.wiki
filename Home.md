@@ -11,14 +11,10 @@ Admin commands (require op privilegies):
 
 * `/auth`
 
-Sub commands for `/auth`:
+Options for `/auth`:
 
 * `reload` - reloads config
 * `setGlobalPassword <password>` - sets the [global password](https://github.com/samolego/SimpleAuth/wiki/Locking-server-with-global-password) for the server
-* `remove` - removes user's account from database
-* `update` - updates user's password
-
-Last two have following options
-
-* `byUsername` - change player data by username
-* `byUuid` - change player data by uuid
+* `remove <uuid>` - removes user's account from database
+* `update <uuid> <password>` - updates user's password
+* `register <uuid> <password>` - creates the user account
