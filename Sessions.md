@@ -5,7 +5,7 @@ Default value is `60` (seconds). Set the option to `-1` to disable sessions comp
 
 ## What are sessions?
 
-Logging in everey time can be a bit painful, so mod checks last & current player ip when player joins the server.
+Logging in every time can be a bit painful, so mod checks last & current player ip when player joins the server.
 If ip is the same and session hasn't expired yet, player is logged in automatically.
 
 The video below is showing the example
