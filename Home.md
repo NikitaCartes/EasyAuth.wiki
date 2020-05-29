@@ -1,6 +1,6 @@
 Welcome to the SimpleAuth wiki!
 
-Commands:
+Player commands:
 
 * `/login <pass>` - logins the user
 * `/register <pass> <pass>` - registers the user
