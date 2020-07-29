@@ -17,7 +17,7 @@ apt-get install libc6
 That should take care of the problem.
 
 ## But I'm using a hosting service! (or above doesn't help)
-For such cases, mod also provides usage of a different hashing library (SimpleAuth `1.5.0` or higher).
+For such cases, mod also provides a different hashing library (SimpleAuth `1.5.0` or higher).
 
 
 Set the option `useBCryptLibrary` to `true` in SimpleAuth's experimental part of the config.
