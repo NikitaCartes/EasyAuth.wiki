@@ -6,6 +6,7 @@ Mod hashes passwords in order to store them securely in database. In order to do
 If you own the server, try updating its software.
 ```bash
 apt-get update
+apt-get upgrade
 ```
 
 If that doesn't help, try running
