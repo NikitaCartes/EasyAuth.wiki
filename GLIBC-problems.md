@@ -17,7 +17,7 @@ apt-get install libc6
 That should take care of the problem.
 
 ## But I'm using a hosting service! (or above doesn't help)
-For such cases, mod also provides usage of a different hashing library.
+For such cases, mod also provides usage of a different hashing library (SimpleAuth `1.5.0` or higher).
 
 
 Set the option `useBCryptLibrary` to `true` in SimpleAuth's experimental part of the config.
@@ -25,4 +25,3 @@ Set the option `useBCryptLibrary` to `true` in SimpleAuth's experimental part of
 
 And that's it. If you have database files from previous server (which **wasn't** using the `useBCryptLibrary` option), be warned that no **one will be able to login** (since now you're using a different hashing method, which means that all passwords will be "wrong").
 With other words, you cannot transfer database with `Argon2` passwords to `BCrypt` passwords and vice-versa.
-
