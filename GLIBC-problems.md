@@ -18,10 +18,11 @@ That should take care of the problem.
 
 ## But I'm using a hosting service! (or above doesn't help)
 For such cases, mod also provides usage of a different hashing library.
-1. Set the option `useBCryptLibrary` to `true` in SimpleAuth's experimental part of the config.
-2. Check the [required version](https://github.com/samolego/SimpleAuth/blob/master/gradle.properties#L23) of `BCrypt`.
-(Look for the `bcrypt_version` value)
-3. Download the [BCrypt library](https://github.com/patrickfav/bcrypt/releases) (`bcrypt-version.jar`) and place it in your `mods/` folder. Make sure to download the version you've checked in previous step.
 
-And that's it. If you have database files from previous server (which **wasn't** using the `useBCryptLibrary` option), be warned that no **one will be able to login** (since now you're using a different hashing method).
+
+Set the option `useBCryptLibrary` to `true` in SimpleAuth's experimental part of the config.
+
+
+And that's it. If you have database files from previous server (which **wasn't** using the `useBCryptLibrary` option), be warned that no **one will be able to login** (since now you're using a different hashing method, which means that all passwords will be "wrong").
+With other words, you cannot transfer database with `Argon2` passwords to `BCrypt` passwords and vice-versa.
 
