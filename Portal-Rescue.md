@@ -4,4 +4,4 @@ Starting from `1.3.2`, mod supports rescuing players from nether portals. The fe
 
 The video below is showing the example
 
-[[img/portal_rescue.gif|Cannot load gif.]]
+[[img/portal_rescue.mp4|Cannot load video.]]
