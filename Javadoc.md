@@ -1,0 +1,1 @@
+Javadoc can be seen [here](https://samolego.github.io/SimpleAuth).
