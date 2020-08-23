@@ -1,4 +1,4 @@
-# Global Password
+# Locking server with global password
 
 You can set global password for server. Setting it means users won't be able to register using their own password, nor will they be able to update it / unregister their account.
 
