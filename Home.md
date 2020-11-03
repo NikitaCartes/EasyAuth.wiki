@@ -2,11 +2,11 @@ Welcome to the SimpleAuth wiki!
 
 Player commands:
 
-* `/login <pass>` - logins the user
-* `/register <pass> <pass>` - registers the user
+* `/login <password>` - logins the user
+* `/register <password> <password>` - registers the user
 * `/account` - managing your account
-    * `unregister <pass>` - deletes your account
-    * `changePassword <old pass> <new pass>` - changes your password
+    * `unregister <password>` - deletes your account
+    * `changePassword <old password> <new password>` - changes your password
 
 Admin commands (require op privilegies):
 
