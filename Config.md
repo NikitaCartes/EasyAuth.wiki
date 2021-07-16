@@ -1,16 +1,108 @@
 # AuthConfig
 
-SimpleAuth provides a [config file](https://samolego.github.io/SimpleAuth/org/samo_lego/simpleauth/storage/AuthConfig.html) for mod. It can be located in `mods/SimpleAuth/config.json` and supports online reloading as well (while the server is running). This can be done via built-in `/reload` command (this reloads data packs as well!) or via custom command `/auth reload`.
+Config divided by three parts:
+- Main part - stable and well-tested features
+- Language part
+- Experimental part - rare-used or untested features
 
+It located in `mods/EasyAuth/config.json` and support online reloading as well (while the server is running).  
+This can be done via built-in `/reload` command (this reloads data packs as well!) or via custom command `/auth reload`.
 
 ## Structure
-* [Main part](https://samolego.github.io/SimpleAuth/org/samo_lego/simpleauth/storage/AuthConfig.MainConfig.html#allowEntityInteract)
-    * Features are stable, change them as you want
-    * Example: Changing [kick time](https://samolego.github.io/SimpleAuth/org/samo_lego/simpleauth/storage/AuthConfig.MainConfig.html#kickTime) to `20` will give players 20 seconds to register / login
-* [Language part](https://github.com/samolego/SimpleAuth/wiki/Translations)
-    * Many thanks to all the contributors! Without their help, mod would support only one language ...
-    * You can copy the values from the [translations](https://github.com/samolego/SimpleAuth/tree/translations) branch
-* [Experimental part](https://samolego.github.io/SimpleAuth/org/samo_lego/simpleauth/storage/AuthConfig.ExperimentalConfig.html#allowBlockPunch)
-    * Values here should in most cases be left untouched **or** they might still contain *some* bugs
-    * Example: enabling a different [hashing algorithm](https://github.com/samolego/SimpleAuth/wiki/GLIBC-problems) is not needed for most users
-    * Example 2: toggling [item dropping](https://samolego.github.io/SimpleAuth/org/samo_lego/simpleauth/storage/AuthConfig.ExperimentalConfig.html#allowItemDrop) to `true` will allow players who are not authenticated to still drop items from inventory. Being near fire / lava can then cause item destruction without the presence of original account owner
+At the time of version 1.9.2 config contains the following settings:
+### Main part
+ - allowEntityInteract
+   - Allows "right-clicking" on an entity (e.g. clicking on villagers) during logging process
+   - **Default**: `false`
+ - maxLoginTries
+   - Maximum login tries before kicking the player from server
+   - Set to -1 to allow unlimited, not recommended however
+   - **Default**: `1`
+ - kickTime
+   - Time after which player will be kicked if not authenticated - in seconds
+   - **Default**: `60`
+ - [enableGlobalPassword](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password)
+   - Disables registering and forces logging in with global password
+   - **Default**: `false`
+ - [globalPassword
+   - Hashed global password
+   - **Default**: `null`
+ - [tryPortalRescue]((https://github.com/NikitaCartes/EasyAuth/wiki/Portal-Rescue))
+   - Tries to rescue players if they are stuck inside a portal on logging in
+   - **Default**: `true`
+ - minPasswordChars
+   - Minimum length of password
+   - **Default**: `4`
+ - maxPasswordChars
+   - Maximum length of password.
+   - Set -1 to disable
+   - **Default**: `-1`
+ - [usernameRegex](https://github.com/NikitaCartes/EasyAuth/wiki/Username-Restriction)
+   - Regex of valid playername characters. You probably don't want to change this
+   - **Default**: `"^[a-zA-Z0-9_]{3,16}$"`
+ - [sessionTimeoutTime] (https://github.com/NikitaCartes/EasyAuth/wiki/Sessions)
+   - How long to keep session (auto-logging in the player), in seconds
+   - Set to -1 to disable
+   - **Default**: `3600`
+ - [spawnOnJoin](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding)
+   - Whether to tp player to spawn when joining (to hide original player coordinates)
+   - **Default**: `false`
+ - useMongoDB
+   - Whether to use MongoDB instead of LevelDB. 
+   - Note: you need to install MongoDB yourself, as well as create a user (account) that will be used by EasyAuth  to manage its database.
+   - **Default**: `false`
+ - [premiumAutologin](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
+   - Whether players who have a valid session should skip the authentication process
+   - **Default**: `false`
+ - forcedOfflinePlayers
+   - Contains a list of lower case (!) player names that should always be treated as offline
+   - **Default**: `[""]`
+
+
+### Experimental part
+ - preventAnotherLocationKick
+   - Prevents player being kick because another player with the same name has joined the server
+   - **Default**: `true`
+ - playerInvulnerable
+   - Player should be invulnerable before authentication
+   - **Default**: `true`
+ - playerInvisible
+   - Player should be invisible to mobs before authentication
+   - **Default**: `true`
+ - allowChat
+   - Allows chat (but not commands, except for /login and /register)
+   - **Default**: `false`
+ - allowMovement
+   - Allows player movement
+   - **Default**: `false`
+ - allowBlockUse
+   - Allows block "use" - right clicking (e.g. opening a chest)
+   - **Default**: `false`
+ - allowBlockPunch
+   - Allows mining or punching blocks
+   - **Default**: `false`
+ - allowItemDrop
+   - Allows dropping items from inventory
+   - **Default**: `false`
+ - allowItemMoving
+   - Allows moving item through inventory
+   - **Default**: `false`
+ - allowItemUse
+   - Allows item "use" - right click function (e.g. using a bow)
+   - **Default**: `false`
+ - allowEntityPunch
+   - Allows attacking mobs
+   - **Default**: `false`
+ - debugMode
+   - Debug mode. Expect much spam in console
+   - **Default**: `false`
+ - [useBCryptLibrary](https://github.com/NikitaCartes/EasyAuth/wiki/GLIBC-problems)
+   - Whether to use BCrypt instead of Argon2 (GLIBC_2.25 error)
+   - **Default**: ``
+ - [forcedOfflineUuids](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
+   - Whether to modify player uuids to offline style
+   - **Default**: `false`
+ - [useSimpleAuthDatabase](https://github.com/NikitaCartes/EasyAuth/wiki/SimpleAuth-Database)
+   - Use database from SimpleAuth which contains in `mods\SimpleAuth\`
+   - Note: Starting with 1.9.1 EasyAuth use different folder from SimpleAuth. And this database is hard to move, so the best solution for now would be to use old DB   
+   - **Default**: `false`

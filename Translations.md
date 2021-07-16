@@ -1,7 +1,7 @@
 # Different language?
-Wanna use? Just copy the [translated messages](https://github.com/samolego/SimpleAuth/tree/translations).
+Want to use? Just copy the [translated messages](https://github.com/NikitaCartes/EasyAuth/tree/translations).
 
-Wanna contribute? See below.
+Want to contribute? See below.
 
 ## Translation contributions
 1. Fork the repository

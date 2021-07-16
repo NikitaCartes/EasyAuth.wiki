@@ -1,7 +1,5 @@
-# Sessions
-
-Starting from `1.3.3`, mod supports player sessions. The timeout can be edited in config, under the name `sessionTimeoutTime`.
-Default value is `60` (seconds). Set the option to `-1` to disable sessions completely.
+Starting from `1.3.3`, mod support player sessions. The timeout can be edited in config, under the name `sessionTimeoutTime`.  
+Default value is `3600` (seconds). Set the option to `-1` to disable sessions completely.
 
 ## What are sessions?
 
