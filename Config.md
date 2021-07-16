@@ -102,7 +102,7 @@ At the time of version 1.9.2 config contains the following settings:
  - [forcedOfflineUuids](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
    - Whether to modify player uuids to offline style
    - **Default**: `false`
- - [useSimpleAuthDatabase](https://github.com/NikitaCartes/EasyAuth/wiki/SimpleAuth-Database)
+ - useSimpleAuthDatabase
    - Use database from SimpleAuth which contains in `mods\SimpleAuth\`
    - Note: Starting with 1.9.1 EasyAuth use different folder from SimpleAuth. And this database is hard to move, so the best solution for now would be to use old DB   
    - **Default**: `false`
