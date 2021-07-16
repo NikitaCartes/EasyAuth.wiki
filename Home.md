@@ -1,4 +1,4 @@
-Welcome to the SimpleAuth wiki!
+Welcome to the EasyAuth wiki!
 
 Player commands:
 
