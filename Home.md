@@ -1,5 +1,7 @@
 Welcome to the EasyAuth wiki!
 
+Check [Config](https://github.com/NikitaCartes/EasyAuth/wiki/Config)
+
 Player commands:
 
 * `/login <password>` - logins the user
