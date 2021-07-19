@@ -2,7 +2,7 @@
 
 Config divided by three parts:
 - Main part - stable and well-tested features
-- Language part
+- Language part - check [this page](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
 - Experimental part - rare-used or untested features
 
 It located in `mods/EasyAuth/config.json` and support online reloading as well (while the server is running).  
