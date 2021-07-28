@@ -106,3 +106,8 @@ At the time of version 1.9.2 config contains the following settings:
    - Use database from SimpleAuth which contains in `mods\SimpleAuth\`
    - Note: Starting with 1.9.1 EasyAuth use different folder from SimpleAuth. And this database is hard to move, so the best solution for now would be to use old DB   
    - **Default**: `false`
+- teleportationTimeoutInMs
+   - Limit number of packets server will send to unauthorized players.
+   - Note: this setting is server-wide so maximum rate would be (`1000/teleportationTimeoutInMs`) per seconds for all unauthorised players.
+   - Value 0 would effectively disable this setting so players will be teleported after each packet, but you can expect a lot of incoming and outgoing packets (up to 3000 and more).
+   - **Default**: `5`
