@@ -10,6 +10,8 @@ Player commands:
     * `unregister <password>` - deletes your account
     * `changePassword <old password> <new password>` - changes your password
 
+**Note**: As a password you can use `singleWord`, `words_with_underscores`, `"quoted phrase"` or `"phrase with &$@#"` 
+
 Admin commands (require op privileges):
 
 * `/auth` - admin command

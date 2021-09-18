@@ -57,6 +57,10 @@ At the time of version 1.9.2 config contains the following settings:
  - forcedOfflinePlayers
    - Contains a list of lower case (!) player names that should always be treated as offline
    - **Default**: `[""]`
+ - enableAliases  
+   - Enabling or disabling aliases  
+   - For now, it's only affects `\l` as alias for `\login`  
+   - **Default**: `true`
 
 
 ### Experimental part
