@@ -1,4 +1,4 @@
-# AuthConfig
+## Config File
 
 Config divided by three parts:
 - Main part - stable and well-tested features
@@ -40,7 +40,7 @@ At the time of version 1.9.2 config contains the following settings:
  - [usernameRegex](https://github.com/NikitaCartes/EasyAuth/wiki/Username-Restriction)
    - Regex of valid playername characters. You probably don't want to change this
    - **Default**: `"^[a-zA-Z0-9_]{3,16}$"`
- - [sessionTimeoutTime] (https://github.com/NikitaCartes/EasyAuth/wiki/Sessions)
+ - [sessionTimeoutTime](https://github.com/NikitaCartes/EasyAuth/wiki/Sessions)
    - How long to keep session (auto-logging in the player), in seconds
    - Set to -1 to disable
    - **Default**: `3600`
@@ -51,6 +51,15 @@ At the time of version 1.9.2 config contains the following settings:
    - Whether to use MongoDB instead of LevelDB. 
    - Note: you need to install MongoDB yourself, as well as create a user (account) that will be used by EasyAuth  to manage its database.
    - **Default**: `false`
+ - MongoDBConnectionString
+   - Connections String for MongoDB database.
+   - [Documentation](https://docs.mongodb.com/manual/reference/connection-string/)
+   - Leave this as-is if you are using LevelDB.
+   - **Default**: `"mongodb://[username:password@]host[:port][/[defaultauthdb][?options]]"`
+ - MongoDBDatabase
+   - Name of the new database in which EasyAuth should store player data.
+   - Leave this as-is if you are using LevelDB.
+   - **Default**: `"EasyAuthPlayerData"`
  - [premiumAutologin](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
    - Whether players who have a valid session should skip the authentication process
    - **Default**: `false`
@@ -61,6 +70,10 @@ At the time of version 1.9.2 config contains the following settings:
    - Enabling or disabling aliases  
    - For now, it's only affects `\l` as alias for `\login`  
    - **Default**: `true`
+ - hideUnauthenticatedPLayersFromPlayerList
+   - Hide unauthenticated pLayers from player list
+   - Note: unstable, don't use it
+   - **Default**: `false`
 
 
 ### Experimental part
