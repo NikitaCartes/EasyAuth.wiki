@@ -28,28 +28,28 @@ Basic rule for every command is:
 
 - `/auth` - admin command
   - `easyauth.commands.auth.root`
-  - **Default**: op-level 4
+  - **Default**: op-level 3
     - `reload`
         - `easyauth.commands.auth.reload`
-        - **Default**: op-level 4
+        - **Default**: op-level 3
     * `setGlobalPassword <password>`
         - `easyauth.commands.auth.setGlobalPassword`
         - **Default**: op-level 4
     * `setSpawn` `[<dimension id> <x> <y> <z>]`
         - `easyauth.commands.auth.setSpawn`
-        - **Default**: op-level 4
+        - **Default**: op-level 3
     * `remove <uuid>`
         - `easyauth.commands.auth.remove`
-        - **Default**: op-level 4
+        - **Default**: op-level 3
     * `update <uuid> <password>`
         - `easyauth.commands.auth.update`
-        - **Default**: op-level 4
+        - **Default**: op-level 3
     * `register <uuid> <password>`
         - `easyauth.commands.auth.register`
-        - **Default**: op-level 4
+        - **Default**: op-level 3
     * `uuid <player>`
         - `easyauth.commands.auth.uuid`
-        - **Default**: op-level 4
+        - **Default**: op-level 3
     * `list`
         - `easyauth.commands.auth.list`
-        - **Default**: op-level 4
+        - **Default**: op-level 3
