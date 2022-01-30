@@ -68,7 +68,7 @@ At the time of version 1.9.2 config contains the following settings:
    - **Default**: `[""]`
  - hideUnauthenticatedPLayersFromPlayerList
    - Hide unauthenticated pLayers from player list
-   - Note: unstable, don't use it
+   - Note: temporarily disabled
    - **Default**: `false`
 
 
