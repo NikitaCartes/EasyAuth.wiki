@@ -26,6 +26,6 @@ Also check [permission](https://github.com/NikitaCartes/EasyAuth/wiki/Permission
   * `update <uuid> <password>` - updates user's password
   * `register <uuid> <password>` - creates the user account
   * `uuid <player>` - give correct offline uuid fot that player nickname in lower case
-  * `auth addToForcedOffline <player>` - add player in [`forcedOfflinePlayers`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) list
+  * `addToForcedOffline <player>` - add player in [`forcedOfflinePlayers`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) list
   * `list` - print all registered players
     * Note: right now show only that players who are a login since last start
