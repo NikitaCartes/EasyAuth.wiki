@@ -24,7 +24,7 @@ At the time of version 1.9.2 config contains the following settings:
  - [enableGlobalPassword](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password)
    - Disables registering and forces logging in with global password
    - **Default**: `false`
- - [globalPassword
+ - globalPassword
    - Hashed global password
    - **Default**: `null`
  - [tryPortalRescue]((https://github.com/NikitaCartes/EasyAuth/wiki/Portal-Rescue))
