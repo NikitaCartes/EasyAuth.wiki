@@ -1,11 +1,16 @@
 ## Config File
 
-Config divided by three parts:
-- Main part - stable and well-tested features
-- Language part - check [this page](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
-- Experimental part - rare-used or untested features
+Config divided to five files:
+- `main.conf`: most often used settings
+- `extended.conf`: less often used settings, some of them are experimental
+- `storage.conf`: settings related to storage (SQLite, MySQL, MongoDB)
+- `translation.conf`: settings related to translations, check [this page](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
+- `techincal.conf`: should not be changed  
 
-It located in `mods/EasyAuth/config.json` and support online reloading as well (while the server is running).  
+All of them contain comments with descriptions of each setting.  
+Also it can be found online in the [repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/config)
+
+Configs are located in `config/EasyAuth/` and support online reloading as well (while the server is running).  
 This can be done via built-in `/reload` command (this reloads data packs as well!) or via custom command `/auth reload`.
 
 ## Structure

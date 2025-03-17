@@ -2,7 +2,7 @@
 
 You can find explanation for [configuration file here](https://github.com/NikitaCartes/EasyAuth/wiki/Config).
 
-### Commmands
+### Commands
 
 Also check [permission](https://github.com/NikitaCartes/EasyAuth/wiki/Permissions) for them
 
@@ -10,22 +10,23 @@ Also check [permission](https://github.com/NikitaCartes/EasyAuth/wiki/Permission
 
 * `/login <password>`, `/l <password>` - logins the user
 * `/logout` - de-authenticate the user
-* `/register <password> <password>` - registers the user
+* `/register <password> <password>`, `/reg <password> <password>` - registers the user
 * `/account` - managing your account
   * `unregister <password>` - deletes your account
   * `changePassword <old password> <new password>` - changes your password  
     **Note**: As a password you can use `singleWord`, `words_with_underscores`, `"quoted phrase"` or `"phrase with &$@#"`
+  * `online <password> [confirm]` - mark your account as online
 
 ### Admin commands (require op privileges):
 
 * `/auth` - admin command
-  * `reload` - reloads config
-  * `setGlobalPassword <password>` - sets the [global password](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) for the server
-  * `setSpawn` `[<dimension id> <x> <y> <z>]` - sets the [spawn](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), where players teleported temporarily during login process
-  * `remove <uuid>` - removes user's account from database
-  * `update <uuid> <password>` - updates user's password
-  * `register <uuid> <password>` - creates the user account
-  * `uuid <player>` - give correct offline uuid fot that player nickname in lower case
-  * `addToForcedOffline <player>` - add player in [`forcedOfflinePlayers`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) list
-  * `list` - print all registered players
-    * Note: right now show only that players who are a login since last start
+    * `reload` - reloads config
+    * `setGlobalPassword <password>` - sets the [global password](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) for the server
+    * `setSpawn` `[<dimension id> <x> <y> <z> <yaw> <pitch>]` - sets the [spawn](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), where players teleported temporarily during a login process
+    * `remove <username>` - removes user's account from a database
+    * `update <username> <password>` - updates user's password
+    * `register <username> <password>` - creates the user account
+    * `list` - print all registered players
+    * `getPlayerInfo <player>` - print player info
+    * `markAsOffline <player>` - mark player as offline player
+    * `markAsOnline <player>` - mark player as online player

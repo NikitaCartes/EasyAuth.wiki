@@ -1,6 +1,6 @@
 ### Permission
 
-Basic rule for every command is: 
+The Basic rule for every command is: 
 - `easyauth.commands.<command>.root` - permission for `/command`
 - `easyauth.commands.<command>.<subcommand>` - permission only for `/command subcommand`
 
@@ -11,7 +11,7 @@ Basic rule for every command is:
 - `/logout`
   - `easyauth.commands.logout`
   - **Default**: true
-- `/register <password> <password>`
+- `/register <password> <password>`, `/reg <password> <password>`
   - `easyauth.commands.register`
   - **Default**: true
 - `/account`
@@ -22,6 +22,9 @@ Basic rule for every command is:
       - **Default**: true
     - `changePassword <old password> <new password>`
       - `easyauth.commands.account.changePassword`
+      - **Default**: true
+    - `online <password> [confirm]`
+      - `easyauth.commands.account.online`
       - **Default**: true
 
 ### Admin commands (require op privileges):
@@ -35,21 +38,27 @@ Basic rule for every command is:
     * `setGlobalPassword <password>`
         - `easyauth.commands.auth.setGlobalPassword`
         - **Default**: op-level 4
-    * `setSpawn` `[<dimension id> <x> <y> <z>]`
+    * `setSpawn` `[<dimension id> <x> <y> <z> <yaw> <pitch>]`
         - `easyauth.commands.auth.setSpawn`
         - **Default**: op-level 3
-    * `remove <uuid>`
+    * `remove <username>`
         - `easyauth.commands.auth.remove`
         - **Default**: op-level 3
-    * `update <uuid> <password>`
+    * `update <username> <password>`
         - `easyauth.commands.auth.update`
         - **Default**: op-level 3
-    * `register <uuid> <password>`
+    * `register <username> <password>`
         - `easyauth.commands.auth.register`
-        - **Default**: op-level 3
-    * `uuid <player>`
-        - `easyauth.commands.auth.uuid`
         - **Default**: op-level 3
     * `list`
         - `easyauth.commands.auth.list`
+        - **Default**: op-level 3
+    * `getPlayerInfo <username>`
+        - `easyauth.commands.auth.getPlayerInfo`
+        - **Default**: op-level 3
+    * `markAsOffline <username>`
+        - `easyauth.commands.auth.markAsOffline`
+        - **Default**: op-level 3
+    * `markAsOnline <username>`
+        - `easyauth.commands.auth.markAsOnline`
         - **Default**: op-level 3
