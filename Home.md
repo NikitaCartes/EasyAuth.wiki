@@ -30,5 +30,6 @@ You can find explanation for [configuration file here](https://github.com/Nikita
     * `register <username> <password>` - creates the user account
     * `list` - print all registered players
     * `getPlayerInfo <player>` - print player info
+    * `getOnlinePlayers` - get info about online players
     * `markAsOffline <player>` - mark player as offline player
     * `markAsOnline <player>` - mark player as online player
