@@ -2,9 +2,11 @@
 
 You can find explanation for [configuration file here](https://github.com/NikitaCartes/EasyAuth/wiki/Config).
 
-### Commands
-
-Also check [permission](https://github.com/NikitaCartes/EasyAuth/wiki/Permissions) for them
+### Luckperms Integration
+- LuckPerms context:
+    - `easyauth:authenticated`: true if player is authenticated
+    - `easyauth:online_account`: true if player is using Mojang account
+- [Permission](https://github.com/NikitaCartes/EasyAuth/wiki/Permissions)
 
 ### Player commands:
 
