@@ -24,3 +24,10 @@ Other things (advancements, playerdata) are migrated automatically, so think bef
 In case an online-mode player changes username, they will lose all their stuff, unless you migrate it manually.
 
 If you want to mark a player who has a Mojang account as "force-offline" (they will still have to log in every time), you can run `/auth markAsOffline <username>` command.
+
+
+## Invalid session
+This happens when an offline player joins using an online username
+You can fix that by. 
+1) `auth markAsOffline <username>` will fix that for that one player
+2) With `offline-by-default=true` all players will be treated offline until they run `account markAsOnline`
