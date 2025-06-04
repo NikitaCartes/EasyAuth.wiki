@@ -8,7 +8,7 @@ Config divided to five files:
 - `techincal.conf`: should not be changed  
 
 All of them contain comments with descriptions of each setting.  
-Also it can be found online in the [repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/config)
+Also it can be found online in the [repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/java/xyz/nikitacartes/easyauth/config)
 
 Configs are located in `config/EasyAuth/` and support online reloading as well (while the server is running).  
 This can be done via built-in `/reload` command (this reloads data packs as well!) or via custom command `/auth reload`.
