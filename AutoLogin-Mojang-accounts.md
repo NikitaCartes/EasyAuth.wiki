@@ -18,7 +18,7 @@ This can be prevented by enabling `offline-by-default` in `main.conf`. All playe
   
 Note: after marking themselves as online, they will lose villager discounts and pets, as they are based on UUID.
 
-You can still force offline UUIDs for everyone by enabling `forced-offline-uuid` in `extened.conf`.
+You can still force offline UUIDs for everyone by enabling `forced-offline-uuid` in `extended.conf`.
 
 Note: this should be used only if you had your server running in offline mode, and you made the switch to use premiumAutoLogin AND your players already have e.g. villager discounts, pets, which are based on uuid.
 Other things (advancements, playerdata) are migrated automatically, so think before enabling this.
