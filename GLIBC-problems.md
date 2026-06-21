@@ -1,4 +1,11 @@
-### Outdated since 3.1.7
+# GLIBC problems
+## Outdated since 3.1.7
+
+This page is obsolete. The `GLIBC not found` error came from the old Argon2 hashing library,
+which was removed after **3.4.3**. EasyAuth now uses BCrypt, which has no GLIBC requirement.
+
+See [Password hashing](Password-hashing) for current information and how to migrate old Argon2
+accounts.
 
 You do not need to read this page unless you got the `GLIBC not found` error.
 

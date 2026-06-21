@@ -1,11 +1,35 @@
-Starting from `1.3.3`, mod support player sessions. The timeout can be edited in config, under the name `session-timeout` in `main.conf`.  
-Default value is `3600` (seconds). Set the option to `-1` to disable sessions completely.
+# Sessions
 
-## What are sessions?
+Logging in on every join is tedious, so EasyAuth remembers a player for a while. When a player
+joins, the mod compares their current IP with the last IP they logged in from — if it matches and
+the session hasn't expired, they are authenticated automatically.
 
-Logging in every time can be a bit painful, so mod checks last and current player ip when player joins the server.
-If ip is the same and the session has not expired yet, player is logged in automatically.
+## Server default
 
-The video below is showing the example
+Set the session length in `main.conf`:
+
+```hocon
+session-timeout=86400   # seconds (24 hours)
+```
+
+Set it to `-1` to disable sessions completely (always require a fresh login).
+
+## Per-player session length
+
+Players can shorten their own session with:
+
+```
+/account session <seconds>
+```
+
+* `0` — follow the server default.
+* `-1` — never keep a session; always require a fresh login.
+* A positive value is **clamped to the server default**, so a player can only make their session
+  *shorter* than the admin's policy, never longer.
+
+Run `/account session` with no argument to see the current value. On 1.21.6+ this is also exposed
+in the account settings [Dialog](Dialogs).
+
+The video below shows sessions in action:
 
 [[img/session_showcase.gif|Cannot load gif.]]

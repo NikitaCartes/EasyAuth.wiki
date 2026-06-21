@@ -1,140 +1,151 @@
-## Config File
+## Config files
 
-Config divided to five files:
-- `main.conf`: most often used settings
-- `extended.conf`: less often used settings, some of them are experimental
-- `storage.conf`: settings related to storage (SQLite, MySQL, MongoDB)
-- `translation.conf`: settings related to translations, check [this page](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
-- `techincal.conf`: should not be changed  
+EasyAuth stores its configuration in `config/EasyAuth/` as [HOCON](https://github.com/lightbend/config/blob/main/HOCON.md)
+(`.conf`) files. Every option carries an inline comment describing it. Old configs are backed up
+to `config/EasyAuth/backup/` whenever a file is rewritten.
 
-All of them contain comments with descriptions of each setting.  
-Also it can be found online in the [repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/java/xyz/nikitacartes/easyauth/config)
+| File               | Contents                                                                                       |
+|--------------------|------------------------------------------------------------------------------------------------|
+| `main.conf`        | Most common settings                                                                           |
+| `extended.conf`    | Less common / advanced settings                                                                |
+| `storage.conf`     | [Database](Databases) selection and credentials                                                |
+| `dialogs.conf`     | [Dialog window](Dialogs) settings (1.21.6+)                                                    |
+| `translation.conf` | [Translation](Translations) overrides                                                          |
+| `technical.conf`   | Managed by the mod — **do not edit** (holds the hashed global password and detected-mod flags) |
 
-Configs are located in `config/EasyAuth/` and support online reloading as well (while the server is running).  
-This can be done via built-in `/reload` command (this reloads data packs as well!) or via custom command `/auth reload`.
+> **Key names use `kebab-case`** and match the names below exactly (e.g. `hide-player-coords`).
 
-## Structure
-At the time of version 1.9.2 config contains the following settings:
-### Main part
- - allowEntityInteract
-   - Allows "right-clicking" on an entity (e.g. clicking on villagers) during logging process
-   - **Default**: `false`
- - maxLoginTries
-   - Maximum login tries before kicking the player from server
-   - Set to -1 to allow unlimited, not recommended however
-   - **Default**: `1`
- - kickTime
-   - Time after which player will be kicked if not authenticated - in seconds
-   - **Default**: `60`
- - [enableGlobalPassword](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password)
-   - Disables registering and forces logging in with global password
-   - **Default**: `false`
- - globalPassword
-   - Hashed global password
-   - **Default**: `null`
- - [tryPortalRescue]((https://github.com/NikitaCartes/EasyAuth/wiki/Portal-Rescue))
-   - Tries to rescue players if they are stuck inside a portal on logging in
-   - **Default**: `true`
- - minPasswordChars
-   - Minimum length of password
-   - **Default**: `4`
- - maxPasswordChars
-   - Maximum length of password.
-   - Set -1 to disable
-   - **Default**: `-1`
- - [usernameRegex](https://github.com/NikitaCartes/EasyAuth/wiki/Username-Restriction)
-   - Regex of valid playername characters. You probably don't want to change this
-   - **Default**: `"^[a-zA-Z0-9_]{3,16}$"`
- - [sessionTimeoutTime](https://github.com/NikitaCartes/EasyAuth/wiki/Sessions)
-   - How long to keep session (auto-logging in the player), in seconds
-   - Set to -1 to disable
-   - **Default**: `3600`
- - [spawnOnJoin](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding)
-   - Whether to tp player to spawn when joining (to hide original player coordinates)
-   - **Default**: `false`
- - useMongoDB
-   - Whether to use MongoDB instead of LevelDB. 
-   - Note: you need to install MongoDB yourself, as well as create a user (account) that will be used by EasyAuth  to manage its database.
-   - **Default**: `false`
- - MongoDBConnectionString
-   - Connections String for MongoDB database.
-   - [Documentation](https://docs.mongodb.com/manual/reference/connection-string/)
-   - Leave this as-is if you are using LevelDB.
-   - **Default**: `"mongodb://[username:password@]host[:port][/[defaultauthdb][?options]]"`
- - MongoDBDatabase
-   - Name of the new database in which EasyAuth should store player data.
-   - Leave this as-is if you are using LevelDB.
-   - **Default**: `"EasyAuthPlayerData"`
- - [premiumAutologin](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Whether players who have a valid session should skip the authentication process
-   - **Default**: `false`
- - forcedOfflinePlayers
-   - Contains a list of lower case (!) player names that should always be treated as offline
-   - **Default**: `[""]`
- - hideUnauthenticatedPLayersFromPlayerList
-   - Hide unauthenticated pLayers from player list
-   - Note: temporarily disabled
-   - **Default**: `false`
+### Reloading
 
+Configs can be reloaded while the server is running:
 
-### Experimental part
- - preventAnotherLocationKick
-   - Prevents player being kick because another player with the same name has joined the server
-   - **Default**: `true`
- - playerInvulnerable
-   - Player should be invulnerable before authentication
-   - **Default**: `true`
- - playerInvisible
-   - Player should be invisible to mobs before authentication
-   - **Default**: `true`
- - allowChat
-   - Allows chat (but not commands, except for /login and /register)
-   - **Default**: `false`
- - allowMovement
-   - Allows player movement
-   - **Default**: `false`
- - allowBlockUse
-   - Allows block "use" - right clicking (e.g. opening a chest)
-   - **Default**: `false`
- - allowBlockPunch
-   - Allows mining or punching blocks
-   - **Default**: `false`
- - allowItemDrop
-   - Allows dropping items from inventory
-   - **Default**: `false`
- - allowItemMoving
-   - Allows moving item through inventory
-   - **Default**: `false`
- - allowItemUse
-   - Allows item "use" - right click function (e.g. using a bow)
-   - **Default**: `false`
- - allowEntityPunch
-   - Allows attacking mobs
-   - **Default**: `false`
- - debugMode
-   - Debug mode. Expect much spam in console
-   - **Default**: `false`
- - [useBCryptLibrary](https://github.com/NikitaCartes/EasyAuth/wiki/GLIBC-problems)
-   - Whether to use BCrypt instead of Argon2 (GLIBC_2.25 error)
-   - **Default**: ``
- - [forcedOfflineUuids](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Whether to modify player uuids to offline style
-   - **Default**: `false`
- - useSimpleAuthDatabase
-   - Use database from SimpleAuth which contains in `mods\SimpleAuth\`
-   - Note: Starting with 1.9.1 EasyAuth use different folder from SimpleAuth. And this database is hard to move, so the best solution for now would be to use old DB   
-   - **Default**: `false`
- - teleportationTimeoutInMs
-   - Limit number of packets server will send to unauthorized players.
-   - Note: this setting is server-wide so maximum rate would be (`1000/teleportationTimeoutInMs`) per seconds for all unauthorised players.
-   - Value 0 would effectively disable this setting so players will be teleported after each packet, but you can expect a lot of incoming and outgoing packets (up to 3000 and more).
-   - **Default**: `5`
- - enableAliases
-   - Enabling or disabling aliases
-   - For now, it's only affects `\l` as alias for `\login`
-   - **Default**: `true`
- - enableServerSideTranslation
-   - Enabling or disabling aliases server-side translation
-   - With enabled translation are used from `resources/data/easyauth/lang/`
-   - While disabled translation are used from `config.json`
-   - **Default**: `true`
+* `/auth reload` — reloads EasyAuth only
+* `/reload` — reloads data packs **and** EasyAuth
+
+A few options (noted below) only take effect after a full server restart.
+
+---
+
+## `main.conf`
+
+| Option                         | Default            | Description                                                                                                                                   |
+|--------------------------------|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `premium-auto-login`           | `true`             | Online (premium) players skip authentication. Requires `online-mode=true` in `server.properties`. See [AutoLogin](AutoLogin-Mojang-accounts). |
+| `offline-by-default`           | `false`            | Treat every player as offline until they run `/account online`. Avoids "invalid session" errors.                                              |
+| `floodgate-auto-login`         | `true`             | Bedrock ([Floodgate](Integrations)) players skip authentication.                                                                              |
+| `session-timeout`              | `86400`            | [Session](Sessions) length in seconds (auto-login from the same IP). `-1` disables sessions.                                                  |
+| `max-login-tries`              | `3`                | Wrong-password attempts before kicking. `-1` = unlimited (not recommended).                                                                   |
+| `kick-timeout`                 | `60`               | Seconds before an unauthenticated player is kicked.                                                                                           |
+| `reset-login-attempts-timeout` | `120`              | Seconds a player must wait after being kicked for too many attempts.                                                                          |
+| `enable-global-password`       | `false`            | Force a [global password](Global-password). Usually set via `/auth setGlobalPassword`.                                                        |
+| `single-use-global-password`   | `false`            | Global password is only for registration vs. for every login. See [Global password](Global-password). Restart required.                       |
+| `hide-player-coords`           | `false`            | Teleport joining players to a fixed spawn to hide their real coordinates. See [Coordinate hiding](Coordinate-Hiding).                         |
+| `vanish-until-auth`            | `true`             | Hide unauthenticated players from others (requires the [Vanish](Integrations) mod, Fabric only).                                              |
+| `world-spawn`                  | overworld `0 64 0` | The location players are teleported to when `hide-player-coords` is on. Set with `/auth setSpawn`.                                            |
+| `debug`                        | `false`            | Write extra information to `debug.log`.                                                                                                       |
+| `config-version`               | _(managed)_        | Used for automatic config migration. Do not change.                                                                                           |
+
+---
+
+## `extended.conf`
+
+### What unauthenticated players may do
+All default to `false` (blocked) unless noted:
+
+| Option                     | Default  | Allows while not logged in…                               |
+|----------------------------|----------|-----------------------------------------------------------|
+| `allow-chat`               | `false`  | sending chat messages                                     |
+| `allow-movement`           | `false`  | moving                                                    |
+| `allow-block-interaction`  | `false`  | right-clicking blocks (chests, doors…)                    |
+| `allow-block-breaking`     | `false`  | breaking/punching blocks                                  |
+| `allow-entity-interaction` | `false`  | right-clicking entities (villagers…)                      |
+| `allow-entity-attacking`   | `false`  | attacking entities                                        |
+| `allow-item-dropping`      | `false`  | dropping items                                            |
+| `allow-item-moving`        | `false`  | moving items in the inventory                             |
+| `allow-item-using`         | `false`  | using items (bow, food…)                                  |
+| `hide-inventory`           | `true`   | (inverse) hides the player's inventory contents from them |
+
+### Commands & packets while not logged in
+
+| Option                            | Default  | Description                                                                                                           |
+|-----------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------|
+| `allow-commands`                  | `false`  | Allow **all** commands. (`/login`, `/register` etc. always work.)                                                     |
+| `allowed-commands`                | `[]`     | Whitelist of commands allowed for unauthenticated players (prefix match).                                             |
+| `allow-custom-packets-for-non-op` | `false`  | Process custom payload / click-action packets from non-op players.                                                    |
+| `allow-custom-packets`            | `false`  | Process custom packets from **all** players (overrides the option above).                                             |
+| `allowed-custom-packets`          | `[]`     | Whitelist of custom packet identifiers (e.g. `voicechat:request_secret`). Enable `debug` to see declined identifiers. |
+| `allow-all-packets`               | `false`  | Process **all** packets (overrides the two options above).                                                            |
+
+### Player state & protection
+
+| Option                          | Default  | Description                                                                                                |
+|---------------------------------|----------|------------------------------------------------------------------------------------------------------------|
+| `player-invulnerable`           | `true`   | Player takes no damage before authentication.                                                              |
+| `player-ignored`                | `true`   | Mobs ignore the player before authentication.                                                              |
+| `teleportation-timeout-ms`      | `20`     | Min. ms between teleport-back packets for an unauthenticated player (per player). `0` disables throttling. |
+| `try-portal-rescue`             | `true`   | Rescue players stuck inside a portal on login. See [Portal rescue](Portal-Rescue).                         |
+| `prevent-another-location-kick` | `true`   | Stop the "logged in from another location" kick when a duplicate name joins.                               |
+
+### Passwords & usernames
+
+| Option                               | Default                | Description                                                             |
+|--------------------------------------|------------------------|-------------------------------------------------------------------------|
+| `min-password-length`                | `4`                    | Minimum password length.                                                |
+| `max-password-length`                | `-1`                   | Maximum password length. `-1` = no limit.                               |
+| `username-regexp`                    | `^[a-zA-Z0-9_]{3,16}$` | Valid-username regex. See [Username restriction](Username-Restriction). |
+| `floodgate-bypass-regex`             | `true`                 | Let Floodgate (Bedrock) players bypass the username regex.              |
+| `allow-case-insensitive-username`    | `false`                | Allow joining with a previously registered name in a different case.    |
+| `aliases.login` / `aliases.register` | `true` / `true`        | Enable the `/l` and `/reg` aliases.                                     |
+
+### Online accounts & UUIDs
+
+| Option                                          | Default  | Description                                                                                                                                   |
+|-------------------------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `forced-offline-uuid`                           | `false`  | Rewrite player UUIDs to offline style. Only for migrating an old offline server — read the warning on [AutoLogin](AutoLogin-Mojang-accounts). |
+| `prevent-offline-players-with-online-usernames` | `false`  | Block offline players who use a name that belongs to a real Mojang account.                                                                   |
+| `check-offline-players-with-online-usernames`   | `false`  | Re-check offline players against the Mojang API on every join.                                                                                |
+
+### Authentication flow
+
+| Option                                            | Default  | Description                                                                           |
+|---------------------------------------------------|----------|---------------------------------------------------------------------------------------|
+| `authentication-prompt-interval`                  | `10`     | Seconds between re-prompting a player to authenticate.                                |
+| `skip-all-auth-checks`                            | `false`  | Skip authentication for everyone — for use behind an authenticating [proxy](Proxies). |
+| `skip-all-auth-checks-not-for-registered-players` | `true`   | When skipping, still require registered players to log in.                            |
+| `skip-all-auth-checks-not-for-operators`          | `true`   | When skipping, still require operators (op ≥ 2) to log in.                            |
+
+### Logging & API
+
+| Option                                                    | Default           | Description                              |
+|-----------------------------------------------------------|-------------------|------------------------------------------|
+| `log-player-registration`                                 | `false`           | Log registrations at info level.         |
+| `log-player-login`                                        | `false`           | Log logins at info level.                |
+| `mojang-api-settings.url`                                 | Mojang lookup URL | Endpoint used to verify online accounts. |
+| `mojang-api-settings.connection-timeout` / `read-timeout` | `5000` / `5000`   | Mojang API timeouts (ms).                |
+
+### IP limits
+The `ip-limit` block restricts accounts/sessions per IP — see [IP limits](IP-Limits) for all fields.
+
+---
+
+## `dialogs.conf`
+See [Dialogs](Dialogs) for the full description.
+
+| Option                                     | Default  | Description                                                         |
+|--------------------------------------------|----------|---------------------------------------------------------------------|
+| `enabled`                                  | `true`   | Master switch for Dialog windows (1.21.6+ only).                    |
+| `login` / `register` / `account` / `admin` | `true`   | Show the respective window.                                         |
+| `can-close-with-escape`                    | `false`  | Allow dismissing the login/register window with ESC (keep `false`). |
+| `allow-datapack-override`                  | `true`   | Let a datapack replace a window by id (e.g. `easyauth:login`).      |
+
+---
+
+## `storage.conf`
+See [Databases](Databases). Set `database-type` to `sqlite` (default), `mysql`, `mongodb` or `postgresql`,
+then fill in the matching block.
+
+---
+
+## `translation.conf`
+See [Translations](Translations). Holds `enable-server-side-translation`, `default-language`, and
+per-message overrides.

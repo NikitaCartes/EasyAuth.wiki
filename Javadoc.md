@@ -1,2 +1,4 @@
-### Outdated since 1.8.0
-Javadoc can be seen [here](https://samolego.github.io/SimpleAuth).
+# Javadoc
+
+There is no published Javadoc for EasyAuth at the moment. Read the source directly in the
+[repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/java/xyz/nikitacartes/easyauth).

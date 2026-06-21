@@ -1,10 +1,27 @@
-## Invalid Character Kick
-Minecraft player usernames must comply with certain restrictions when being set.
-They can contain the following characters: `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_`
+# Username restriction
 
-To prevent players with strange usernames from connecting (in offline mode server), the EasyMod mod check username of a player.
+On an offline-mode server, anyone can pick any username, including ones with characters Minecraft
+normally forbids. Valid Minecraft usernames use only:
 
-To check whether a certain username is valid, you can use regex, set in `extened.conf`,
-`username-regexp` (default value: `^[a-zA-Z0-9_]{3,16}$`).
+```
+abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_
+```
 
-Some websites can help with constructing regex, such as [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit).
+EasyAuth validates joining usernames against a regex set in `extended.conf`:
+
+```hocon
+username-regexp="^[a-zA-Z0-9_]{3,16}$"
+```
+
+Players whose name doesn't match are rejected. You can tighten or loosen this — test your regex
+at [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit).
+
+### Floodgate exception
+
+Bedrock players (via [Floodgate](Integrations)) often have names with characters or prefixes that
+fail the regex. Set `floodgate-bypass-regex=true` (the default) to let them through.
+
+### Case sensitivity
+
+By default a name already registered in a different case is rejected. Set
+`allow-case-insensitive-username=true` to allow it.

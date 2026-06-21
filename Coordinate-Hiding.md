@@ -1,15 +1,22 @@
-# Temporary teleport to spawn on join
+# Coordinate hiding (temporary teleport to spawn)
 
-Starting from `1.4.2`, mod supports hiding players' original coordinates, to prevent coordinate / base leaking.
+To stop base/coordinate leaking, EasyAuth can teleport players to a fixed spawn point while they
+log in, then return them to their real position once authenticated.
 
-The feature can be enabled / disabled in config, under the name `hide-player-coords` in `main.conf`.
+Enable it in `main.conf`:
 
-To set the spawn point, where de-authenticated users will be teleported to (**temporarily**), you can use command
-`/auth setSpawn <dimension id> <x> <y> <z> <yaw> <pitch>`, where `dimension id` is e.g. `minecraft:overworld`.
+```hocon
+hide-player-coords=true
+```
 
-If you do not want to type in coordinates, you can just stand on the spawn point and use `/auth setSpawn`, which will set it to your current location.
+The teleport target is stored in `world-spawn` and is easiest to set with a command:
 
+* `/auth setSpawn` — use your current position.
+* `/auth setSpawn <dimension> <x> <y> <z> [<yaw> <pitch>]` — set explicit coordinates, where
+  `<dimension>` is e.g. `minecraft:overworld`.
 
-The video below is showing the example
+Running `/auth setSpawn` also flips `hide-player-coords` to `true` automatically.
+
+The video below shows the example:
 
 [[img/coordinate_hiding.gif|Cannot load gif.]]
