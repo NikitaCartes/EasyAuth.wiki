@@ -41,6 +41,7 @@ A few options (noted below) only take effect after a full server restart.
 | `single-use-global-password`   | `false`            | Global password is only for registration vs. for every login. See [Global password](Global-password). Restart required.                       |
 | `hide-player-coords`           | `false`            | Teleport joining players to a fixed spawn to hide their real coordinates. See [Coordinate hiding](Coordinate-Hiding).                         |
 | `vanish-until-auth`            | `true`             | Hide unauthenticated players from others (requires the [Vanish](Integrations) mod, Fabric only).                                              |
+| `enable-otp`                   | `true`             | Allow players to protect their account with [two-factor authentication](Two-Factor-Auth) (TOTP).                                              |
 | `world-spawn`                  | overworld `0 64 0` | The location players are teleported to when `hide-player-coords` is on. Set with `/auth setSpawn`.                                            |
 | `debug`                        | `false`            | Write extra information to `debug.log`.                                                                                                       |
 | `config-version`               | _(managed)_        | Used for automatic config migration. Do not change.                                                                                           |

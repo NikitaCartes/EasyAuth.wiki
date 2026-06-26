@@ -7,6 +7,7 @@
 
 **Features**
 * [Dialogs (GUI)](Dialogs)
+* [Two-factor auth (2FA)](Two-Factor-Auth)
 * [Sessions](Sessions)
 * [AutoLogin (Mojang)](AutoLogin-Mojang-accounts)
 * [UUID management](UUID-Management)

@@ -22,7 +22,9 @@ Dialogs are configured in `dialogs.conf`:
 * **Login / Register** — shown automatically on join. A player can opt out with
   `/account dialog false` to get the chat prompt instead.
 * **Account menu** (`/account`) — change password, delete account, mark online, settings
-  (session length + dialog toggle), log out.
+  (session length + dialog toggle), enable/disable [two-factor auth](Two-Factor-Auth), log out.
+* **Two-factor auth** — the login window adds a second field for the 6-digit code when the
+  account has 2FA; the account menu has setup (link + secret) and disable windows.
 * **Admin panel** (`/auth`) — buttons for every admin action; only the actions the player has
   [permission](Permissions) for are shown. Destructive actions (remove, set/clear UUID) ask for
   confirmation.
@@ -35,10 +37,11 @@ EasyAuth shows that custom layout instead of the built-in one. EasyAuth only rel
 
 Window ids: `easyauth:login`, `easyauth:register`, `easyauth:account`,
 `easyauth:change_password_form`, `easyauth:unregister_form`, `easyauth:account_online_form`,
-`easyauth:settings_form`, `easyauth:admin`, and `easyauth:admin_form/<action>`.
+`easyauth:settings_form`, `easyauth:otp_setup_form`, `easyauth:otp_disable_form`,
+`easyauth:admin`, and `easyauth:admin_form/<action>`.
 
 Input keys EasyAuth reads: `password`, `password_confirm`, `global_password`, `old_password`,
-`new_password`, `username`, `uuid`, `single_use`, `session_timeout`, `show_login_dialog`.
+`new_password`, `otp`, `otp_code`, `username`, `uuid`, `single_use`, `session_timeout`, `show_login_dialog`.
 
 > Wording inside the windows comes from the [translation](Translations) system (`dialog.*` keys),
 > so it follows the player's client language.
