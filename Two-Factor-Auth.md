@@ -27,6 +27,8 @@ already have 2FA can still log in and disable it.
   is required.
 * **Window (1.21.6+):** the login window automatically shows a second field for the
   code when your account has 2FA.
+* **[Client companion](EasyAuth-Client):** store the TOTP secret in the server entry and the
+  code is computed and filled automatically on auto-login.
 
 ### Turning it off
 

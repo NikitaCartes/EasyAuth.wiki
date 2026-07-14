@@ -23,6 +23,10 @@ Without a permissions mod, nodes fall back to the vanilla op level shown below.
 | `/account session`        | `easyauth.commands.account.session`        | everyone |
 | `/account dialog`         | `easyauth.commands.account.dialog`         | everyone |
 | `/account otp`            | `easyauth.commands.account.otp`            | everyone |
+| `/account passkey`        | `easyauth.commands.account.passkey`        | everyone |
+| `/premium`                | `easyauth.commands.premium`                | everyone |
+
+> `/premium` is only registered when the [AuthMe proxy-bridge](Proxies) is enabled in `proxy.conf`.
 
 ### Admin commands
 
@@ -40,10 +44,14 @@ Without a permissions mod, nodes fall back to the vanilla op level shown below.
 | `/auth markAsOffline`     | `easyauth.commands.auth.markAsOffline`     | op 3    |
 | `/auth markAsOnline`      | `easyauth.commands.auth.markAsOnline`      | op 3    |
 | `/auth getUuid`           | `easyauth.commands.auth.getUuid`           | op 3    |
+| `/auth accounts`          | `easyauth.commands.auth.accounts`          | op 3    |
 | `/auth resetOtp`          | `easyauth.commands.auth.resetOtp`          | op 3    |
+| `/auth forceLogin`        | `easyauth.commands.auth.forceLogin`        | op 3    |
 | `/auth setGlobalPassword` | `easyauth.commands.auth.setGlobalPassword` | op 4    |
 | `/auth setUuid`           | `easyauth.commands.auth.setUuid`           | op 4    |
 | `/auth clearUuid`         | `easyauth.commands.auth.clearUuid`         | op 4    |
+| `/auth migrate`, `/auth migrateUuid` | `easyauth.commands.auth.migrate`| op 4    |
+| `/auth backup`            | `easyauth.commands.auth.backup`            | op 4    |
 
 > The [admin panel Dialog](Dialogs) only shows buttons for actions the player actually has
 > permission to run.

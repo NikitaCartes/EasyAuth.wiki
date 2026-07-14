@@ -14,6 +14,7 @@ ip-limit {
     cache-expiry-seconds=300
     max-concurrent-sessions-per-ip=-1
     exempt-online-players=false
+    max-login-attempts-per-minute=10
 }
 ```
 
@@ -27,10 +28,14 @@ ip-limit {
 | `cache-expiry-seconds`           | `300`                    | How long account counts per IP are cached. Lower = more accurate, more DB queries.               |
 | `max-concurrent-sessions-per-ip` | `-1`                     | Max simultaneous online players from one IP, checked at join. `-1` = no limit.                   |
 | `exempt-online-players`          | `false`                  | Exempt premium ([online](AutoLogin-Mojang-accounts)) players from the concurrent-session limit.  |
+| `max-login-attempts-per-minute`  | `10`                     | Max login attempts per IP per minute (brute-force protection). `0` disables the rate limit.      |
 
 ### Behaviour
 
 * Already-registered players can always log in, even if the limit is now exceeded — the account
   limit only applies to **new registrations**.
 * The concurrent-session limit (`max-concurrent-sessions-per-ip`) is checked when a player joins.
+* The login rate limit (`max-login-attempts-per-minute`) counts `/login` attempts and
+  [companion-mod](EasyAuth-Client) packet logins alike; the counter is in-memory (cleared on a
+  restart) and reset by a successful login. Like the rest of this page it requires `enabled=true`.
 * Admins receive a chat notification when an IP hits the limit.

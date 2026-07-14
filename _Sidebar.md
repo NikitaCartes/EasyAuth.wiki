@@ -6,6 +6,7 @@
 * [Permissions](Permissions)
 
 **Features**
+* [Client companion](EasyAuth-Client)
 * [Dialogs (GUI)](Dialogs)
 * [Two-factor auth (2FA)](Two-Factor-Auth)
 * [Sessions](Sessions)

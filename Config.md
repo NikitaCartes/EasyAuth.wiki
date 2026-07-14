@@ -10,10 +10,14 @@ to `config/EasyAuth/backup/` whenever a file is rewritten.
 | `extended.conf`    | Less common / advanced settings                                                                |
 | `storage.conf`     | [Database](Databases) selection and credentials                                                |
 | `dialogs.conf`     | [Dialog window](Dialogs) settings (1.21.6+)                                                    |
+| `proxy.conf`       | [AuthMe proxy-bridge](Proxies) settings (`enabled`, `proxy-shared-secret`)                     |
 | `translation.conf` | [Translation](Translations) overrides                                                          |
 | `technical.conf`   | Managed by the mod — **do not edit** (holds the hashed global password and detected-mod flags) |
 
 > **Key names use `kebab-case`** and match the names below exactly (e.g. `hide-player-coords`).
+
+> This page covers the **server** configuration. The [client companion](EasyAuth-Client) keeps its
+> own files in `config/easyauth-client/` and is configured from its in-game screen.
 
 ### Reloading
 
@@ -65,6 +69,7 @@ All default to `false` (blocked) unless noted:
 | `allow-item-moving`        | `false`  | moving items in the inventory                             |
 | `allow-item-using`         | `false`  | using items (bow, food…)                                  |
 | `hide-inventory`           | `true`   | (inverse) hides the player's inventory contents from them |
+| `hide-chat`                | `true`   | (inverse) hides incoming chat from unauthenticated players |
 
 ### Commands & packets while not logged in
 
@@ -114,6 +119,23 @@ All default to `false` (blocked) unless noted:
 | `skip-all-auth-checks`                            | `false`  | Skip authentication for everyone — for use behind an authenticating [proxy](Proxies). |
 | `skip-all-auth-checks-not-for-registered-players` | `true`   | When skipping, still require registered players to log in.                            |
 | `skip-all-auth-checks-not-for-operators`          | `true`   | When skipping, still require operators (op ≥ 2) to log in.                            |
+| `disable-session-for-loopback`                    | `true`   | Never auto-login via [session](Sessions) when the connecting IP is loopback (`127.x`/`::1`); prevents takeover behind a reverse proxy that doesn't forward the real IP. |
+| `disable-registration`                            | `false`  | Block new registrations and kick unregistered players on join (pre-registered-only servers). |
+| `require-registration-for-premium`                | `false`  | With `enable-global-password`, premium players must register once with the global password before auto-login. See [Global password](Global-password). |
+
+### EasyAuth Client companion (`client-mod`)
+
+Controls what [companion clients](EasyAuth-Client) may do over the packet channel. The
+capabilities are announced to the client on join, so compliant clients stop doing whatever is
+disabled here.
+
+| Option                          | Default   | Description                                                                                                                                 |
+|---------------------------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `client-mod.allow-auto-login`   | `true`    | Companion clients may log in with their stored password via a direct packet (no `/login` in chat).                                         |
+| `client-mod.allow-auto-register`| `true`    | Companion clients may register automatically with a generated password.                                                                    |
+| `client-mod.allow-session-token`| `true`    | Issue rotating "remember me" session tokens; only the SHA-256 hash is stored. Survives IP changes, revoked on password change.             |
+| `client-mod.session-token-ttl`  | `2592000` | How long an unused session token stays valid, in seconds (default 30 days).                                                                |
+| `client-mod.allow-passkey`      | `true`    | Allow Ed25519 passkey (challenge-response) login. Up to 5 keys per account; players manage them with `/account passkey`.                    |
 
 ### Logging & API
 
@@ -144,6 +166,14 @@ See [Dialogs](Dialogs) for the full description.
 ## `storage.conf`
 See [Databases](Databases). Set `database-type` to `sqlite` (default), `mysql`, `mongodb` or `postgresql`,
 then fill in the matching block.
+
+**SQLite backups** (SQLite backend only). Snapshots are written to a `backups` folder next to the
+database file and are never auto-deleted. Run one on demand with `/auth backup`.
+
+| Option            | Default  | Description                                             |
+|-------------------|----------|---------------------------------------------------------|
+| `backup-on-start` | `false`  | Snapshot the database automatically when the server starts. |
+| `backup-on-stop`  | `false`  | Snapshot the database automatically when the server stops.  |
 
 ---
 

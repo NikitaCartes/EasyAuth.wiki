@@ -58,6 +58,17 @@ mongodb {
 See the [connection-string docs](https://www.mongodb.com/docs/manual/reference/connection-string/)
 for the format.
 
+### Backups (SQLite only)
+
+Snapshots are written to a `backups` folder next to the database file, timestamped, and never
+auto-deleted:
+
+* `/auth backup` — take a snapshot on demand.
+* `backup-on-start` / `backup-on-stop` (`storage.conf`, default `false`) — snapshot automatically
+  when the server starts/stops.
+
+Remote backends (MySQL/PostgreSQL/MongoDB) have their own backup tooling — use that instead.
+
 ### Notes
 
 * You don't need to pre-create tables — EasyAuth creates them on first start.

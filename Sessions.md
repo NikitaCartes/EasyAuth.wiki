@@ -30,6 +30,21 @@ Players can shorten their own session with:
 Run `/account session` with no argument to see the current value. On 1.21.6+ this is also exposed
 in the account settings [Dialog](Dialogs).
 
+## Loopback addresses
+
+With `disable-session-for-loopback=true` (`extended.conf`, default), sessions never auto-login a
+player whose connecting IP is loopback (`127.x.x.x` / `::1`). Behind a reverse proxy that does not
+forward the real IP (e.g. FRP) **everyone** arrives from `127.0.0.1`, so without this guard anyone
+could ride someone else's session. Only set it to `false` if your proxy forwards real IPs.
+
+## "Remember me" tokens (client companion)
+
+IP sessions are not the only way to skip the password: players with the
+[EasyAuth Client companion](EasyAuth-Client) get a rotating **session token** instead. Unlike an
+IP session it survives IP changes, is bound to the client's stored secret rather than the network,
+and is revoked when the password changes. Controlled by the
+[`client-mod` options](Config#easyauth-client-companion-client-mod) in `extended.conf`.
+
 The video below shows sessions in action:
 
 [[img/session_showcase.gif|Cannot load gif.]]
