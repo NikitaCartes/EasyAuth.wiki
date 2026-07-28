@@ -1,40 +1,41 @@
 # GLIBC problems
-## Outdated since 3.1.7
 
-This page is obsolete. The `GLIBC not found` error came from the old Argon2 hashing library,
-which EasyAuth removed after **3.4.3**. EasyAuth now uses BCrypt, which has no GLIBC requirement.
+## Obsolete since version 3.1.6
 
-See [Password hashing](Password-hashing) for current information and how to migrate old Argon2
-accounts.
+The `GLIBC not found` error came from the Argon2 hashing library. Version **3.1.6** changed the
+hash algorithm to BCrypt, which needs no `GLIBC`. A current version cannot produce this error.
 
-Read this page only if you got the `GLIBC not found` error.
+See [Password hashing](Password-hashing) for the current algorithm, and for the accounts that
+still hold an Argon2 hash.
 
-### What is the problem?
-The mod hashes passwords before storing them in a database, using a password-hashing library.
-The recommended algorithm is `argon2`, which needs `libc6` (`GLIBC`) on the OS. Most systems
-have it preinstalled.
+The rest of this page describes the old behavior. Read the rest only for a version older than
+3.1.6.
 
-If you own the server, try updating its software.
+### The cause
+
+A version older than 3.1.6 hashed passwords with `argon2`. The Argon2 library needed `libc6`
+(`GLIBC`) on the operating system. Most systems have `libc6` preinstalled.
+
+### The fix on an owned server
+
+Update the system software:
+
 ```bash
 apt-get update
 apt-get upgrade
 ```
 
-If that does not help, try running
+When the update does not help, install the library directly:
+
 ```bash
 apt-get install libc6
 ```
 
-That usually fixes it.
+### The fix on a hosting service
 
-## But I am using a hosting service! (or above does not help)
-For those cases the mod provides another hashing library (EasyAuth `1.5.0` or higher).
+**Warning: do not move a database between the two hash algorithms.** A database written with
+`argon2` makes every stored password wrong after `useBCryptLibrary` becomes `true`, and nobody can
+log in. The move fails in both directions.
 
-
-Set the option `useBCryptLibrary` to `true` in the experimental part of EasyAuth's config.
-
-
-If you bring database files from a previous server that did **not** use the `useBCryptLibrary`
-option, **nobody will be able to log in**: the new hashing method makes every stored password
-"wrong". You cannot move a database between `Argon2` and `BCrypt` password hashing in either
-direction.
+Version `1.5.0` and newer contained a second hashing library. Set the option `useBCryptLibrary` to
+`true` in the experimental part of the config.

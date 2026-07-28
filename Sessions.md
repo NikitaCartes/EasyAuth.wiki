@@ -1,8 +1,8 @@
 # Sessions
 
-Logging in on every join is tedious, so EasyAuth remembers a player for a while. When a player
-joins, the mod compares their current IP with the last IP they logged in from. If it matches and
-the session hasn't expired, the mod authenticates them automatically.
+A session lets a player skip the password on a later join. When a player joins, EasyAuth compares
+the current IP with the IP of the last login. When the two IPs match, and the session has not
+expired, EasyAuth authenticates the player automatically.
 
 ## Server default
 
@@ -12,39 +12,47 @@ Set the session length in `main.conf`:
 session-timeout=86400   # seconds (24 hours)
 ```
 
-Set it to `-1` to disable sessions (always require a fresh login).
+Set `session-timeout` to `-1` to disable sessions. Every join then needs a fresh login.
 
 ## Per-player session length
 
-Players can shorten their own session with:
+A player sets a personal session length with:
 
 ```
 /account session <seconds>
 ```
 
-* `0`: follow the server default.
-* `-1`: never keep a session (always require a fresh login).
-* EasyAuth **clamps a positive value to the server default**, so a player can only make their
-  session *shorter* than the admin's policy, never longer.
+* `0`: Follow the server default
+* `-1`: Keep no session, always require a fresh login
+* A positive value: EasyAuth **clamps the value to the server default**
 
-Run `/account session` with no argument to see the current value. On 1.21.6+ the account settings
-[Dialog](Dialogs) shows it too.
+The clamp lets a player make the personal session shorter than the policy of the admin, never
+longer.
+
+`/account session` without an argument shows the current value. On 1.21.6 and newer, the account
+settings [Dialog](Dialogs) also shows the value.
 
 ## Loopback addresses
 
-With `disable-session-for-loopback=true` (`extended.conf`, default), sessions never auto-login a
-player whose connecting IP is loopback (`127.x.x.x` / `::1`). Behind a reverse proxy that does not
-forward the real IP (e.g. FRP) **everyone** arrives from `127.0.0.1`, so without this guard anyone
-could use someone else's session. Only set it to `false` if your proxy forwards real IPs.
+`disable-session-for-loopback=true` (`extended.conf`, the default) stops the automatic login of a
+player whose connecting IP is a loopback address (`127.x.x.x` or `::1`).
+
+A reverse proxy that does not forward the real IP, FRP for example, makes **every** player arrive
+from `127.0.0.1`. Without this guard, any player could use the session of another player. Only
+when the proxy forwards real IPs, set the option to `false`.
 
 ## "Remember me" tokens (client companion)
 
-IP sessions are not the only way to skip the password: players with the
-[EasyAuth Client companion](EasyAuth-Client) get a rotating **session token** instead. Unlike an
-IP session, it survives IP changes, is tied to the client's stored secret rather than the network,
-and stops working when the password changes. The
-[`client-mod` options](Config#easyauth-client-companion-client-mod) in `extended.conf` control it.
+A player with the [EasyAuth Client companion](EasyAuth-Client) gets a rotating **session token**.
+The token differs from an IP session in three ways:
 
-The video below shows sessions working:
+* The token survives an IP change
+* The token belongs to the stored secret of the client, not to the network
+* The token stops working after a password change
+
+The [`client-mod` options](Config#easyauth-client-companion-client-mod) in `extended.conf` control
+the token.
+
+The video below shows an example:
 
 [[img/session_showcase.gif|Cannot load gif.]]

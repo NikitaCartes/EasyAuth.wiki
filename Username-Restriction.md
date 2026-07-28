@@ -1,27 +1,28 @@
 # Username restriction
 
-On an offline-mode server, anyone can pick any username, including ones with characters Minecraft
-normally forbids. Valid Minecraft usernames use only:
+On an offline-mode server, any player can select any username, including a username with
+characters that Minecraft normally forbids. A valid Minecraft username uses only these characters:
 
 ```
 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_
 ```
 
-EasyAuth validates joining usernames against a regex set in `extended.conf`:
+EasyAuth validates the username of a joining player against a regex in `extended.conf`:
 
 ```hocon
 username-regexp="^[a-zA-Z0-9_]{3,16}$"
 ```
 
-EasyAuth rejects players whose name doesn't match. You can tighten or loosen this. Test your
-regex at [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit).
+EasyAuth rejects a player whose name does not match the regex. A stricter regex and a looser regex
+are both possible. Test a regex at [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit).
 
 ### Floodgate exception
 
-Bedrock players (via [Floodgate](Integrations)) often have names with characters or prefixes that
-fail the regex. Set `floodgate-bypass-regex=true` (the default) to let them through.
+The name of a Bedrock player from [Floodgate](Integrations) often contains a prefix or a character
+that fails the regex. `floodgate-bypass-regex=true` (the default) exempts a Bedrock player from
+the regex.
 
 ### Case sensitivity
 
-By default EasyAuth rejects a name already registered in a different case. Set
-`allow-case-insensitive-username=true` to allow it.
+EasyAuth rejects a name that is already registered in a different case. Set
+`allow-case-insensitive-username=true` to accept such a name.

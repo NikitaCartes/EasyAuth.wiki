@@ -1,33 +1,38 @@
 # Translations
 
-EasyAuth **translates most messages server-side**, so each player sees them in their own
-client language. Configure it in `config/EasyAuth/translation.conf`:
+EasyAuth translates most messages server-side, so each player sees a message in the client
+language of that player. `config/EasyAuth/translation.conf` holds the configuration:
 
 ```hocon
 enable-server-side-translation=true
 default-language="en_us"
 ```
 
-* `enable-server-side-translation`: when on, EasyAuth sends translatable messages and the client
-  renders them in its language. When off, EasyAuth sends the text from the per-message `text`
-  field in `translation.conf` (or the `default-language` if that field is empty).
-* `default-language`: the language for messages EasyAuth can't client-translate, and the
-  fallback. Use a [Minecraft language code](https://minecraft.wiki/w/Language) such as `en_us`.
+* `enable-server-side-translation`: With `true`, EasyAuth sends a translatable message, and the
+  client renders the message in its own language. With `false`, EasyAuth sends the text from the
+  `text` field of that message in `translation.conf`. An empty `text` field falls back to
+  `default-language`
+* `default-language`: The language for a message that the client cannot translate, and the general
+  fallback. Use a [Minecraft language code](https://minecraft.wiki/w/Language) such as `en_us`
 
-> **NeoForge:** server-side translation isn't available (no server-translations-api port), so
-> NeoForge always uses the bundled fallback strings or `default-language`.
+> **NeoForge:** server-side translation is not available, because server-translations-api has no
+> NeoForge port. NeoForge always uses the bundled fallback strings or `default-language`.
 
 ### Per-message overrides
 
-Every message in `translation.conf` has a `text`, `enabled`, and `serverSide` field. Set a custom
-`text` to override a message, set `enabled = false` to suppress it, or `serverSide = false` to
-force your custom text instead of the client translation.
+Every message in `translation.conf` has a `text` field, an `enabled` field and a `serverSide`
+field:
+
+* A custom `text` replaces the message
+* `enabled = false` suppresses the message
+* `serverSide = false` forces the custom text instead of the client translation
 
 ## Contributing a translation
 
-Translation files live in
+The translation files live in
 [`src/main/resources/data/easyauth/lang/`](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/lang)
-as **YAML** (e.g. `en_us.yml`). The structure is nested under `text.easyauth.*`:
+as **YAML**, one file for each language, such as `en_us.yml`. The structure is nested under
+`text.easyauth.*`:
 
 ```yaml
 text:
@@ -37,12 +42,13 @@ text:
       incorrect: "§4Incorrect password!"
 ```
 
-To add or improve a language:
+To add a language, or to improve a language:
 
 1. Fork the repository.
-2. Add or edit the file for your [language code](https://minecraft.wiki/w/Language) (e.g. `fr_fr.yml`).
-3. Translate the strings (keep colour codes like `§6` and `%d`/`%s` placeholders).
-4. Optionally add yourself to the contributors list in `README.md`.
+2. Add or edit the file for the [language code](https://minecraft.wiki/w/Language), `fr_fr.yml`
+   for example.
+3. Translate the strings. Keep the color codes, such as `§6`, and the placeholders `%d` and `%s`.
+4. Add a line to the contributors list in `README.md`. This step is optional.
 5. Open a pull request.
 
-Or open an issue with your translation and someone can add it for you.
+An issue that contains the translation text also works. A maintainer can then add the file.

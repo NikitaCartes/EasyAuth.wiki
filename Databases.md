@@ -1,17 +1,18 @@
 # Databases (storage)
 
-EasyAuth stores player data in a database, configured in `storage.conf`. Pick the backend with
-`database-type` and fill in the matching block. The default is **SQLite**, which needs no setup.
+EasyAuth stores the player data in a database. `storage.conf` holds the configuration. Select the
+backend with `database-type`, then complete the matching block. The default backend is **SQLite**,
+which needs no preparation.
 
 ```hocon
 database-type=sqlite   # sqlite | mysql | mongodb | postgresql
 ```
 
-> If a value contains special characters, wrap it in double quotes.
+> When a value contains a special character, put the value in double quotes.
 
 ### SQLite (default)
 
-A single local file, recommended for most servers.
+SQLite keeps one local file. Use SQLite for most servers.
 
 ```hocon
 sqlite {
@@ -46,7 +47,7 @@ postgresql {
 
 ### MongoDB
 
-You must install MongoDB yourself and create a user for EasyAuth.
+MongoDB needs a manual installation and a user account for EasyAuth.
 
 ```hocon
 mongodb {
@@ -60,17 +61,17 @@ for the format.
 
 ### Backups (SQLite only)
 
-EasyAuth writes snapshots to a `backups` folder next to the database file, timestamped, and never
-auto-deleted:
+EasyAuth writes a timestamped snapshot to a `backups` folder next to the database file. EasyAuth
+never deletes a snapshot.
 
-* `/auth backup`: take a snapshot on demand.
-* `backup-on-start` / `backup-on-stop` (`storage.conf`, default `false`): snapshot automatically
-  when the server starts or stops.
+* `/auth backup`: Take a snapshot on demand
+* `backup-on-start` and `backup-on-stop` (`storage.conf`, the default is `false`): Take a snapshot
+  when the server starts or stops
 
-Remote backends (MySQL, PostgreSQL, MongoDB) have their own backup tooling. Use that instead.
+A remote backend (MySQL, PostgreSQL or MongoDB) has its own backup tools. Use those tools instead.
 
 ### Notes
 
-* You don't need to pre-create tables. EasyAuth creates them on first start.
-* Switching backends does **not** migrate existing data automatically. Move it yourself.
-* EasyAuth stores passwords hashed. See [Password hashing](Password-hashing).
+* EasyAuth creates the tables at the first start. A manual table is not necessary.
+* A change of the backend does not migrate the existing data. Move the data by hand.
+* EasyAuth stores a hashed password. See [Password hashing](Password-hashing).

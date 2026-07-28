@@ -1,15 +1,16 @@
 # Portal rescue
 
-If a player logs out (or gets kicked) while standing inside a nether portal, they can get stuck
-in a teleport loop on the next login. EasyAuth can detect this and move them out of it.
+When a player logs out inside a nether portal, or gets kicked from inside a nether portal, the
+next login can start a teleport loop. EasyAuth detects the loop and moves the player away from
+the portal.
 
-Enable or disable it in `extended.conf`:
+Enable or disable the rescue in `extended.conf`:
 
 ```hocon
 try-portal-rescue=true
 ```
 
-(Default: `true`.)
+The default is `true`.
 
 The video below shows an example:
 

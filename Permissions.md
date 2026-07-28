@@ -1,13 +1,13 @@
-## Permissions
+# Permissions
 
-A permission node controls every command. Without a permission mod, the
-**Default** column applies (a boolean means "everyone" or "nobody", a number is the required op level).
+A permission node controls every command. Without a permission mod, the **Default** column
+applies. In that column, "everyone" and "nobody" are boolean values, and a number is the required
+op level.
 
-Permission nodes work on both loaders:
-* **Fabric**: via [`fabric-permissions-api-v0`](https://github.com/lucko/fabric-permissions-api) (e.g. LuckPerms).
-* **NeoForge**: no permissions API, so EasyAuth queries [LuckPerms](Integrations) directly when installed. The node names are identical.
+The permission nodes work on both loaders, with identical names:
 
-Without a permission mod, nodes fall back to the vanilla op level shown below.
+* **Fabric**: through [`fabric-permissions-api-v0`](https://github.com/lucko/fabric-permissions-api), which LuckPerms and other mods provide
+* **NeoForge**: no permissions API exists there, so EasyAuth queries [LuckPerms](Integrations) directly
 
 ### Player commands
 
@@ -26,7 +26,8 @@ Without a permission mod, nodes fall back to the vanilla op level shown below.
 | `/account passkey`        | `easyauth.commands.account.passkey`        | everyone |
 | `/premium`                | `easyauth.commands.premium`                | everyone |
 
-> `/premium` is only registered when the [AuthMe proxy-bridge](Proxies) is enabled in `proxy.conf`.
+> EasyAuth registers `/premium` only with the [AuthMe proxy-bridge](Proxies) enabled in
+> `proxy.conf`.
 
 ### Admin commands
 
@@ -50,15 +51,16 @@ Without a permission mod, nodes fall back to the vanilla op level shown below.
 | `/auth setGlobalPassword` | `easyauth.commands.auth.setGlobalPassword` | op 4    |
 | `/auth setUuid`           | `easyauth.commands.auth.setUuid`           | op 4    |
 | `/auth clearUuid`         | `easyauth.commands.auth.clearUuid`         | op 4    |
-| `/auth migrate`, `/auth migrateUuid` | `easyauth.commands.auth.migrate`| op 4    |
+| `/auth migrate`, `/auth migrateUuid` | `easyauth.commands.auth.migrate` | op 4    |
 | `/auth backup`            | `easyauth.commands.auth.backup`            | op 4    |
 
-> The [admin panel Dialog](Dialogs) shows only buttons for actions the player has permission to run.
+> The [admin panel Dialog](Dialogs) shows only the buttons for the actions that the player has a
+> permission for.
 
 ### LuckPerms contexts
 
-When [LuckPerms](Integrations) is installed, EasyAuth also exposes two contexts you can use in
-permission and condition rules:
+With [LuckPerms](Integrations) installed, EasyAuth also gives two contexts to permission rules and
+condition rules:
 
-* `easyauth:authenticated`: `true`/`false`
-* `easyauth:online_account`: `true`/`false`
+* `easyauth:authenticated`: `true` or `false`
+* `easyauth:online_account`: `true` or `false`

@@ -1,8 +1,8 @@
 # IP limits
 
-EasyAuth can restrict how many accounts register or play from the same IP address, useful
-against bot and alt floods. Configure it in the `ip-limit` block of `extended.conf`. It is
-**disabled by default**.
+EasyAuth can limit how many accounts register or play from one IP address. The limits act against
+bot floods and alt floods. The `ip-limit` block of `extended.conf` holds the configuration. The
+whole block is **disabled by default**.
 
 ```hocon
 ip-limit {
@@ -18,24 +18,26 @@ ip-limit {
 }
 ```
 
-| Option                           | Default                  | Description                                                                                 |
-|----------------------------------|--------------------------|---------------------------------------------------------------------------------------------|
-| `enabled`                        | `false`                  | Turn the IP limit on.                                                                        |
-| `max-accounts-per-ip`            | `2`                      | Max registered accounts allowed per IP. `-1` = no limit.                                     |
-| `block-excess-registration`      | `true`                   | Block registrations over the limit. If `false`, allow them but notify admins.               |
-| `notify-admins`                  | `true`                   | Notify online admins (op ≥ 3) when an IP tries to exceed the limit.                          |
-| `exempt-ips`                     | `127.0.0.1`, `localhost` | IPs exempt from the limits.                                                                  |
-| `cache-expiry-seconds`           | `300`                    | How long EasyAuth caches account counts per IP. Lower = more accurate, more DB queries.      |
-| `max-concurrent-sessions-per-ip` | `-1`                     | Max simultaneous online players from one IP, checked at join. `-1` = no limit.               |
-| `exempt-online-players`          | `false`                  | Exempt premium ([online](AutoLogin-Mojang-accounts)) players from the concurrent-session limit. |
-| `max-login-attempts-per-minute`  | `10`                     | Max login attempts per IP per minute (brute-force protection). `0` disables the rate limit.  |
+| Option                           | Default                  | Description                                                                                                    |
+|----------------------------------|--------------------------|------------------------------------------------------------------------------------------------------------------|
+| `enabled`                        | `false`                  | Enable the IP limits.                                                                                             |
+| `max-accounts-per-ip`            | `2`                      | Maximum registered accounts for one IP. `-1` = no limit.                                                          |
+| `block-excess-registration`      | `true`                   | Block a registration above the limit. With `false`, EasyAuth accepts the registration and notifies the admins.     |
+| `notify-admins`                  | `true`                   | Notify the online admins (op 3 or higher) when an IP tries to exceed a limit.                                     |
+| `exempt-ips`                     | `127.0.0.1`, `localhost` | The IPs that the limits do not apply to.                                                                          |
+| `cache-expiry-seconds`           | `300`                    | How long EasyAuth caches the account count of one IP. A lower value is more accurate and makes more database queries. |
+| `max-concurrent-sessions-per-ip` | `-1`                     | Maximum players online at the same time from one IP, checked at join. `-1` = no limit.                            |
+| `exempt-online-players`          | `false`                  | Exempt a premium ([online](AutoLogin-Mojang-accounts)) player from the concurrent-session limit.                   |
+| `max-login-attempts-per-minute`  | `10`                     | Maximum login attempts for one IP in one minute, against brute force. `0` disables the rate limit.                |
 
-### Behaviour
+### Behavior
 
-* Already-registered players can always log in, even if the limit is now exceeded. The account
-  limit applies only to **new registrations**.
-* EasyAuth checks the concurrent-session limit (`max-concurrent-sessions-per-ip`) when a player joins.
-* The login rate limit (`max-login-attempts-per-minute`) counts `/login` attempts and
-  [companion-mod](EasyAuth-Client) packet logins alike. The counter is in-memory (a restart clears
-  it), and a successful login resets it. Like the rest of this page, it requires `enabled=true`.
-* Admins receive a chat notification when an IP reaches the limit.
+* A registered player can always log in, even above the account limit. The account limit applies
+  only to a **new registration**.
+* EasyAuth checks the concurrent-session limit (`max-concurrent-sessions-per-ip`) when a player
+  joins.
+* The login rate limit (`max-login-attempts-per-minute`) counts a `/login` attempt and a
+  [companion-mod](EasyAuth-Client) packet login in the same counter. The counter lives in memory,
+  so a restart clears the counter, and a successful login resets the counter.
+* Every limit on this page needs `enabled=true`.
+* An admin gets a chat notification when an IP reaches a limit.

@@ -1,32 +1,36 @@
 # Global password
 
-You can lock the server behind a single shared password. Two settings in `main.conf` control it:
+A global password locks the server behind one shared password. Two settings in `main.conf` control
+the global password:
 
 1. `enable-global-password`
 2. `single-use-global-password`
 
-| `enable-global-password` | `single-use-global-password` | Behaviour                                                                                                    |
-|--------------------------|------------------------------|-------------------------------------------------------------------------------------------------------------|
-| `true`                   | `true`                       | Players use the global password only **to register**. After that, each logs in with their own password.     |
-| `true`                   | `false`                      | No registration. Everyone logs in with the global password (or a password an admin sets via `/auth update`).|
-| `false`                  | _(any)_                      | Normal registration and login. EasyAuth ignores the global password.                                        |
+| `enable-global-password` | `single-use-global-password` | Behavior                                                                                                             |
+|--------------------------|------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `true`                   | `true`                       | Players use the global password only **to register**. Each player then logs in with a personal password.                |
+| `true`                   | `false`                      | Registration is not possible. Every player logs in with the global password, or with a password from `/auth update`.    |
+| `false`                  | _(any)_                      | Normal registration and login. EasyAuth ignores the global password.                                                    |
 
-### Setting it
+### Setting the global password
 
 ```
 /auth setGlobalPassword <password> [singleUse]
 ```
 
-* `<password>`: the global password (stored hashed in `technical.conf`).
-* `[singleUse]`: optional boolean, sets `single-use-global-password` at the same time.
+* `<password>`: The global password. EasyAuth stores the hash in `technical.conf`
+* `[singleUse]`: An optional boolean that also sets `single-use-global-password`
 
-This command enables `enable-global-password` and reloads the config. Changing
-`single-use-global-password` requires a **server restart** to fully apply (it changes which
-commands are registered).
+The command sets `enable-global-password` to `true` and reloads the config. A change of
+`single-use-global-password` needs a **server restart**, because the option changes which commands
+EasyAuth registers.
 
 ### Premium players
 
-By default premium ([online-account](AutoLogin-Mojang-accounts)) players auto-login and never see
-the global password. Set `require-registration-for-premium=true` (`extended.conf`) to make them
-register once with the global password too. After that one-time registration they auto-login as
-usual. Useful when the global password controls who may join and premium players should not bypass it.
+A premium ([online-account](AutoLogin-Mojang-accounts)) player logs in automatically and never
+sees the global password. `require-registration-for-premium=true` (`extended.conf`) makes a
+premium player register once with the global password. After that single registration, the player
+logs in automatically again.
+
+Set `require-registration-for-premium=true` when the global password decides who may join, and a
+premium player must not bypass the decision.

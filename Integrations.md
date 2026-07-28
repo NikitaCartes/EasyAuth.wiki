@@ -1,46 +1,48 @@
 # Integrations
 
-EasyAuth detects and works with several other mods automatically. EasyAuth records detected mods
-in `technical.conf` (EasyAuth manages this file, don't edit).
+EasyAuth detects several other mods automatically. EasyAuth records the detected mods in
+`technical.conf`. EasyAuth manages that file, so do not edit it.
 
-### LuckPerms *(Fabric & NeoForge)*
+### LuckPerms *(Fabric and NeoForge)*
 
-When LuckPerms is installed, EasyAuth registers two **contexts** you can use in permission rules,
-tracks, and conditions:
+With LuckPerms installed, EasyAuth registers two **contexts** for permission rules, tracks and
+conditions:
 
-* `easyauth:authenticated`: `true`/`false`
-* `easyauth:online_account`: `true`/`false`
+* `easyauth:authenticated`: `true` or `false`
+* `easyauth:online_account`: `true` or `false`
 
-On **NeoForge** (which has no permissions API), EasyAuth also uses LuckPerms to resolve its
-[command permission nodes](Permissions). Without LuckPerms, NeoForge falls back to vanilla op
+NeoForge has no permissions API. On NeoForge, EasyAuth also uses LuckPerms to resolve its
+[command permission nodes](Permissions). Without LuckPerms, NeoForge falls back to the vanilla op
 levels.
 
 ### Permissions API *(Fabric)*
 
-On Fabric, EasyAuth resolves command [permission nodes](Permissions) through
-[`fabric-permissions-api-v0`](https://github.com/lucko/fabric-permissions-api) (which LuckPerms
-and others use). Without it, Fabric falls back to vanilla op levels.
+On Fabric, EasyAuth resolves the command [permission nodes](Permissions) through
+[`fabric-permissions-api-v0`](https://github.com/lucko/fabric-permissions-api), which LuckPerms
+and other mods provide. Without that API, Fabric falls back to the vanilla op levels.
 
 ### Floodgate *(Fabric)*
 
-EasyAuth recognizes Bedrock players connecting through
-[Floodgate](https://github.com/GeyserMC/Floodgate) as floodgate players. Related options:
+EasyAuth recognizes a Bedrock player who connects through
+[Floodgate](https://github.com/GeyserMC/Floodgate) as a floodgate player. Two options apply:
 
-* `floodgate-auto-login` (`main.conf`): let Bedrock players skip authentication.
-* `floodgate-bypass-regex` (`extended.conf`): exempt them from the [username regex](Username-Restriction).
+* `floodgate-auto-login` (`main.conf`): Lets a Bedrock player skip the authentication
+* `floodgate-bypass-regex` (`extended.conf`): Exempts a Bedrock player from the
+  [username regex](Username-Restriction)
 
-Floodgate has no NeoForge port, so these have no effect there.
+Floodgate has no NeoForge port, so both options have no effect on NeoForge.
 
 ### Vanish *(Fabric)*
 
 With [Vanish](https://github.com/DrexHD/Vanish) installed and `vanish-until-auth=true`
-(`main.conf`, default), EasyAuth hides unauthenticated players from everyone else until they log in.
-No NeoForge port.
+(`main.conf`, the default), EasyAuth hides an unauthenticated player from every other player until
+the login. Vanish has no NeoForge port.
 
 ### Carpet
 
-EasyAuth recognizes Carpet fake players (bots) and skips the authentication flow for them.
+EasyAuth recognizes a Carpet fake player (a bot) and skips the authentication flow for that
+player.
 
-> **Server-side translation** also depends on the platform: it works on Fabric (via
-> server-translations-api) but not on NeoForge, which uses the bundled fallback strings instead.
-> See [Translations](Translations).
+> Server-side translation also depends on the platform. Server-side translation works on Fabric
+> through server-translations-api. NeoForge has no port of that API and uses the bundled fallback
+> strings. See [Translations](Translations).
