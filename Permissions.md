@@ -1,13 +1,13 @@
 ## Permissions
 
-Every command is gated by a permission node. If no permission mod is installed, the
-**Default** column applies (a boolean means "everyone"/"nobody"; a number is the required op level).
+A permission node controls every command. Without a permission mod, the
+**Default** column applies (a boolean means "everyone" or "nobody", a number is the required op level).
 
 Permission nodes work on both loaders:
-* **Fabric** — via [`fabric-permissions-api-v0`](https://github.com/lucko/fabric-permissions-api) (e.g. LuckPerms).
-* **NeoForge** — there is no permissions API, so EasyAuth queries [LuckPerms](Integrations) directly when it is installed. The node names are identical.
+* **Fabric**: via [`fabric-permissions-api-v0`](https://github.com/lucko/fabric-permissions-api) (e.g. LuckPerms).
+* **NeoForge**: no permissions API, so EasyAuth queries [LuckPerms](Integrations) directly when installed. The node names are identical.
 
-Without a permissions mod, nodes fall back to the vanilla op level shown below.
+Without a permission mod, nodes fall back to the vanilla op level shown below.
 
 ### Player commands
 
@@ -53,13 +53,12 @@ Without a permissions mod, nodes fall back to the vanilla op level shown below.
 | `/auth migrate`, `/auth migrateUuid` | `easyauth.commands.auth.migrate`| op 4    |
 | `/auth backup`            | `easyauth.commands.auth.backup`            | op 4    |
 
-> The [admin panel Dialog](Dialogs) only shows buttons for actions the player actually has
-> permission to run.
+> The [admin panel Dialog](Dialogs) shows only buttons for actions the player has permission to run.
 
 ### LuckPerms contexts
 
 When [LuckPerms](Integrations) is installed, EasyAuth also exposes two contexts you can use in
-permission/condition rules:
+permission and condition rules:
 
-* `easyauth:authenticated` — `true`/`false`
-* `easyauth:online_account` — `true`/`false`
+* `easyauth:authenticated`: `true`/`false`
+* `easyauth:online_account`: `true`/`false`

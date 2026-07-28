@@ -1,9 +1,9 @@
 # Dialog windows (GUI)
 
 On **Minecraft 1.21.6 and newer**, EasyAuth shows native server-side **Dialog** windows instead
-of asking players to type commands. Players get a window with password fields and buttons; the
-mod runs the matching command for them. On older versions EasyAuth automatically falls back to 
-the chat-command prompt — nothing else to configure.
+of asking players to type commands. Players get a window with password fields and buttons. The
+mod runs the matching command for them. On older versions EasyAuth falls back to the chat-command
+prompt automatically. Nothing else to configure.
 
 Dialogs are configured in `dialogs.conf`:
 
@@ -19,21 +19,21 @@ Dialogs are configured in `dialogs.conf`:
 
 ### The windows
 
-* **Login / Register** — shown automatically on join. A player can opt out with
+* **Login / Register**: appear on join. A player can opt out with
   `/account dialog false` to get the chat prompt instead.
-* **Account menu** (`/account`) — change password, delete account, mark online, settings
-  (session length + dialog toggle), enable/disable [two-factor auth](Two-Factor-Auth), log out.
-* **Two-factor auth** — the login window adds a second field for the 6-digit code when the
-  account has 2FA; the account menu has setup (link + secret) and disable windows.
-* **Admin panel** (`/auth`) — buttons for every admin action; only the actions the player has
-  [permission](Permissions) for are shown. Destructive actions (remove, set/clear UUID) ask for
+* **Account menu** (`/account`): change password, delete account, mark online, settings
+  (session length and dialog toggle), enable or disable [two-factor auth](Two-Factor-Auth), log out.
+* **Two-factor auth**: the login window adds a second field for the 6-digit code when the
+  account has 2FA. The account menu has setup (link and secret) and disable windows.
+* **Admin panel** (`/auth`): buttons for every admin action. It shows only the actions the player
+  has [permission](Permissions) for. Destructive actions (remove, set or clear UUID) ask for
   confirmation.
 
 ### Overriding windows with a datapack
 
 With `allow-datapack-override=true`, if a datapack registers a dialog under the matching id,
-EasyAuth shows that custom layout instead of the built-in one. EasyAuth only relies on the
-**submit action id** and the **input keys** — your layout is otherwise free.
+EasyAuth shows that custom layout instead of the built-in one. EasyAuth uses only the
+**submit action id** and the **input keys**. Your layout is otherwise free.
 
 Window ids: `easyauth:login`, `easyauth:register`, `easyauth:account`,
 `easyauth:change_password_form`, `easyauth:unregister_form`, `easyauth:account_online_form`,

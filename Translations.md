@@ -1,21 +1,21 @@
 # Translations
 
-Most EasyAuth messages are **translated server-side**, so each player sees them in their own
-client language. This is configured in `config/EasyAuth/translation.conf`:
+EasyAuth **translates most messages server-side**, so each player sees them in their own
+client language. Configure it in `config/EasyAuth/translation.conf`:
 
 ```hocon
 enable-server-side-translation=true
 default-language="en_us"
 ```
 
-* `enable-server-side-translation` — when on, EasyAuth sends translatable messages and the client
+* `enable-server-side-translation`: when on, EasyAuth sends translatable messages and the client
   renders them in its language. When off, EasyAuth sends the text from the per-message `text`
   field in `translation.conf` (or the `default-language` if that field is empty).
-* `default-language` — language used for messages that can't be client-translated, and as the
+* `default-language`: the language for messages EasyAuth can't client-translate, and the
   fallback. Use a [Minecraft language code](https://minecraft.wiki/w/Language) such as `en_us`.
 
 > **NeoForge:** server-side translation isn't available (no server-translations-api port), so
-> NeoForge always uses the bundled fallback strings / `default-language`.
+> NeoForge always uses the bundled fallback strings or `default-language`.
 
 ### Per-message overrides
 
@@ -41,8 +41,8 @@ To add or improve a language:
 
 1. Fork the repository.
 2. Add or edit the file for your [language code](https://minecraft.wiki/w/Language) (e.g. `fr_fr.yml`).
-3. Translate the strings (colour codes like `§6` and `%d`/`%s` placeholders must be kept).
+3. Translate the strings (keep colour codes like `§6` and `%d`/`%s` placeholders).
 4. Optionally add yourself to the contributors list in `README.md`.
 5. Open a pull request.
 
-Or just open an issue with your translation and it can be added for you.
+Or open an issue with your translation and someone can add it for you.

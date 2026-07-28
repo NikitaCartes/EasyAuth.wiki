@@ -11,7 +11,7 @@ database-type=sqlite   # sqlite | mysql | mongodb | postgresql
 
 ### SQLite (default)
 
-A single local file — recommended for most servers.
+A single local file, recommended for most servers.
 
 ```hocon
 sqlite {
@@ -60,17 +60,17 @@ for the format.
 
 ### Backups (SQLite only)
 
-Snapshots are written to a `backups` folder next to the database file, timestamped, and never
+EasyAuth writes snapshots to a `backups` folder next to the database file, timestamped, and never
 auto-deleted:
 
-* `/auth backup` — take a snapshot on demand.
-* `backup-on-start` / `backup-on-stop` (`storage.conf`, default `false`) — snapshot automatically
-  when the server starts/stops.
+* `/auth backup`: take a snapshot on demand.
+* `backup-on-start` / `backup-on-stop` (`storage.conf`, default `false`): snapshot automatically
+  when the server starts or stops.
 
-Remote backends (MySQL/PostgreSQL/MongoDB) have their own backup tooling — use that instead.
+Remote backends (MySQL, PostgreSQL, MongoDB) have their own backup tooling. Use that instead.
 
 ### Notes
 
-* You don't need to pre-create tables — EasyAuth creates them on first start.
-* Switching backends does **not** migrate existing data automatically; move it yourself.
-* Passwords are stored hashed — see [Password hashing](Password-hashing).
+* You don't need to pre-create tables. EasyAuth creates them on first start.
+* Switching backends does **not** migrate existing data automatically. Move it yourself.
+* EasyAuth stores passwords hashed. See [Password hashing](Password-hashing).

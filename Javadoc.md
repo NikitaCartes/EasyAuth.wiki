@@ -1,4 +1,4 @@
 # Javadoc
 
-There is no published Javadoc for EasyAuth at the moment. Read the source directly in the
+EasyAuth has no published Javadoc. Read the source in the
 [repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/java/xyz/nikitacartes/easyauth).

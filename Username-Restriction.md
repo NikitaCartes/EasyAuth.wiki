@@ -13,8 +13,8 @@ EasyAuth validates joining usernames against a regex set in `extended.conf`:
 username-regexp="^[a-zA-Z0-9_]{3,16}$"
 ```
 
-Players whose name doesn't match are rejected. You can tighten or loosen this — test your regex
-at [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit).
+EasyAuth rejects players whose name doesn't match. You can tighten or loosen this. Test your
+regex at [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit).
 
 ### Floodgate exception
 
@@ -23,5 +23,5 @@ fail the regex. Set `floodgate-bypass-regex=true` (the default) to let them thro
 
 ### Case sensitivity
 
-By default a name already registered in a different case is rejected. Set
+By default EasyAuth rejects a name already registered in a different case. Set
 `allow-case-insensitive-username=true` to allow it.
