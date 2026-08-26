@@ -1,7 +1,7 @@
 ### Welcome to the EasyAuth wiki!
 
 You can find explanation for [configuration file here](https://github.com/NikitaCartes/EasyAuth/wiki/Config).
-
+ 
 ### Luckperms Integration
 - LuckPerms context:
     - `easyauth:authenticated`: true if player is authenticated
