@@ -74,7 +74,7 @@ A new installation uses `MIGRATE_ON_PREMIUM_JOIN`.
 | `/migrate <new nickname> <password>` | Offline player in a displaced session | Moves the account and the progress to a new nickname. |
 
 The permissions are `easyauth.commands.claim` and `easyauth.commands.migrate`. Both are `true` by default.
-In other sessions, `/claim` and `/migrate` reply "You cannot use this command now."
+In other sessions, `/claim` and `/migrate <new nickname> <password>` reply "You cannot use this command now."
 
 ## Sessions with a conflict
 
