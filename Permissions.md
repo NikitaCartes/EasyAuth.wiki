@@ -13,6 +13,11 @@ EasyAuth reads the permissions from these providers:
 
 Without a provider, a command uses the default value below.
 
+On Fabric 26.4 and later, the permissions are identifiers in lowercase, for example `easyauth:commands/auth/root`.
+LuckPerms reads this identifier as `easyauth.commands.auth.root` and ignores the letter case. Thus the names below stay valid.
+
+On NeoForge before 26.4 with LuckPerms, the console, command blocks and RCON can use all commands.
+
 ### Player commands
 - `/login <password>`, `/l <password>`
   - `easyauth.commands.login`
@@ -42,7 +47,7 @@ Without a provider, a command uses the default value below.
   - `easyauth.commands.migrate`
   - **Default**: true
 
-### Admin commands (require op privileges):
+### Admin commands (require op privileges)
 
 - `/auth` - admin command
   - `easyauth.commands.auth.root`

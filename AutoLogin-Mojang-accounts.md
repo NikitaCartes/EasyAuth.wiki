@@ -1,7 +1,7 @@
 ## What does this do?
 
 It allows players who have Mojang accounts to bypass the authentication process.
-If a player is found with the Mojang API, they are treated as an online player, meaning that their client will get the encryption request etc.
+If a player is found with the Mojang API, they are treated as an online player, meaning that their client will get the encryption request and the Mojang session check.
 
 For more technical information, see [#23](https://github.com/samolego/SimpleAuth/issues/23).
 
@@ -20,7 +20,7 @@ Note: after marking themselves as online, they will lose villager discounts and 
 
 You can still force offline UUIDs for everyone by enabling `forced-offline-uuid` in `extended.conf`.
 
-Note: this should be used only if you had your server running in offline mode, and you made the switch to use premiumAutoLogin AND your players already have e.g. villager discounts, pets, which are based on uuid.
+Note: this should be used only if you had your server running in offline mode, and you made the switch to use `premium-auto-login` AND your players already have villager discounts or pets, which are based on UUID.
 Other things (advancements, playerdata) are migrated automatically, so think before enabling this.
 In case an online-mode player changes username, they will lose all their stuff, unless you migrate it manually.
 

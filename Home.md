@@ -13,9 +13,10 @@ Offline and premium players with one nickname: [Premium nickname migration](http
 ### Player commands:
 
 * `/login <password>`, `/l <password>` - logins the user
-* `/logout` - de-authenticate the user
+* `/logout` - de-authenticate the user and end the [session](https://github.com/NikitaCartes/EasyAuth/wiki/Sessions). Not available for players that skip the authentication, for example premium players with `premium-auto-login`
 * `/register <password> <password>`, `/reg <password> <password>` - registers the user
   * With a single-use [global password](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password): `/register <global password> <password> <password>`
+  * With a global password that is not single-use, `/register` is not available
 * `/account` - managing your account
   * `unregister <password>` - deletes your account
   * `changePassword <old password> <new password>` - changes your password  
@@ -29,8 +30,8 @@ Offline and premium players with one nickname: [Premium nickname migration](http
 * `/auth` - admin command
     * `reload` - reloads config
     * `setGlobalPassword <password> [singleUse]` - sets the [global password](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) for the server. `singleUse` sets `single-use-global-password`, default `false`
-    * `setSpawn` `[<dimension id> <x> <y> <z> [<yaw> <pitch>]]` - sets the [spawn](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), where players teleported temporarily during a login process
-    * `remove <username>` - removes user's account from a database
+    * `setSpawn` `[<dimension id> <x> <y> <z> [<yaw> <pitch>]]` - sets the [spawn](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), where players teleported temporarily during a login process. The command also sets `hide-player-coords` to `true`
+    * `remove <username>` - removes user's account from a database. When the player is on the server, the server kicks the player
     * `update <username> <password>` - updates user's password
     * `register <username> <password>` - creates the user account
     * `list` - print all registered players

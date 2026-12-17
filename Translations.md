@@ -1,6 +1,6 @@
 # Different language?
 Since 1.9.3, most of the messages are translated server-side.  
-But some messages cannot be automatically translated (at least for now).  
+But some messages cannot be automatically translated (at least for now). For example, a kick message before the player joins the server uses the `text` of the section or `default-language`.  
 All translations can be configured in `config/EasyAuth/translation.conf`.  
 
 - `enable-server-side-translation` (default `true`): on Fabric, EasyAuth sends each message in the language of the client. NeoForge has no server-side translation  
@@ -14,7 +14,7 @@ Want to contribute? See below.
 ## Translation contributions
 1. Fork the repository
 2. Add a language file (make sure to follow the [Minecraft language codes](https://minecraft.wiki/w/Language)) as JSON.
-    1. Name it e.g. `en_us.json` for American English
+    1. Name it, for example, `en_us.json` for American English
     2. Translate the messages
 3. Put your name in `README.md` in `Contributors` list (optional)
 4. Commit the file and submit a PR
