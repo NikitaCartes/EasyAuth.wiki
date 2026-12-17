@@ -2,6 +2,11 @@
 Since 1.9.3, most of the messages are translated server-side.  
 But some messages cannot be automatically translated (at least for now).  
 All translations can be configured in `config/EasyAuth/translation.conf`.  
+
+- `enable-server-side-translation` (default `true`): on Fabric, EasyAuth sends each message in the language of the client. NeoForge has no server-side translation  
+- `default-language` (default `en_us`): the language of the messages without server-side translation  
+- Each message has a section with `text`, `enabled` and `serverSide`. A message with `enabled=false` is not sent. Without server-side translation or with `serverSide=false`, EasyAuth sends the `text` of the section. When `text` is empty, EasyAuth sends the message in `default-language`
+
 You can find translations for all supported languages in [that folder](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/lang)
 
 Want to contribute? See below.

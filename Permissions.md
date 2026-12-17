@@ -1,8 +1,17 @@
 ### Permission
 
-The Basic rule for every command is: 
+The permission of a command is `easyauth.commands.<command>`.
+A command with subcommands (`/account`, `/auth`) has two permissions:
 - `easyauth.commands.<command>.root` - permission for `/command`
 - `easyauth.commands.<command>.<subcommand>` - permission only for `/command subcommand`
+
+EasyAuth reads the permissions from these providers:
+- Fabric before 26.4: [fabric-permissions-api](https://github.com/lucko/fabric-permissions-api), for example through LuckPerms
+- Fabric 26.4 and later: the Fabric permission API, for example through LuckPerms
+- NeoForge before 26.4: LuckPerms
+- NeoForge 26.4 and later: no provider. The commands check only the vanilla operator level
+
+Without a provider, a command uses the default value below.
 
 ### Player commands
 - `/login <password>`, `/l <password>`
@@ -41,10 +50,10 @@ The Basic rule for every command is:
     - `reload`
         - `easyauth.commands.auth.reload`
         - **Default**: op-level 3
-    * `setGlobalPassword <password>`
+    * `setGlobalPassword <password> [singleUse]`
         - `easyauth.commands.auth.setGlobalPassword`
         - **Default**: op-level 4
-    * `setSpawn` `[<dimension id> <x> <y> <z> <yaw> <pitch>]`
+    * `setSpawn` `[<dimension id> <x> <y> <z> [<yaw> <pitch>]]`
         - `easyauth.commands.auth.setSpawn`
         - **Default**: op-level 3
     * `remove <username>`
@@ -62,9 +71,21 @@ The Basic rule for every command is:
     * `getPlayerInfo <username>`
         - `easyauth.commands.auth.getPlayerInfo`
         - **Default**: op-level 3
+    * `getOnlinePlayers`
+        - `easyauth.commands.auth.getOnlinePlayers`
+        - **Default**: op-level 3
     * `markAsOffline <username>`
         - `easyauth.commands.auth.markAsOffline`
         - **Default**: op-level 3
     * `markAsOnline <username>`
         - `easyauth.commands.auth.markAsOnline`
+        - **Default**: op-level 3
+    * `setUuid <username> <uuid>`
+        - `easyauth.commands.auth.setUuid`
+        - **Default**: op-level 4
+    * `clearUuid <username>`
+        - `easyauth.commands.auth.clearUuid`
+        - **Default**: op-level 4
+    * `getUuid <username>`
+        - `easyauth.commands.auth.getUuid`
         - **Default**: op-level 3

@@ -1,5 +1,8 @@
 ### Outdated since 3.1.7
 
+EasyAuth now hashes passwords only with BCrypt, and the option `useBCryptLibrary` does not exist.
+At the next correct login, EasyAuth hashes an old Argon2 password again with BCrypt.
+
 You do not need to read this page unless you got the `GLIBC not found` error.
 
 ### What is the problem?

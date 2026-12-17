@@ -1,83 +1,78 @@
 ## Config File
 
-Config divided to five files:
-- `main.conf`: most often used settings
-- `extended.conf`: less often used settings, some of them are experimental
-- `storage.conf`: settings related to storage (SQLite, MySQL, MongoDB)
-- `translation.conf`: settings related to translations, check [this page](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
-- `techincal.conf`: should not be changed  
+The configuration has five files in `config/EasyAuth/`:
+- `main.conf`: the settings that servers change most often
+- `extended.conf`: other settings
+- `storage.conf`: the database (SQLite, MySQL, MongoDB or PostgreSQL)
+- `translation.conf`: the messages, see [Translations](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
+- `technical.conf`: data of the mod. Do not change this file.
 
-All of them contain comments with descriptions of each setting.  
-Also it can be found online in the [repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/java/xyz/nikitacartes/easyauth/config)
+Each file has comments that describe the settings.
+The descriptions are also in the [repository](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/java/xyz/nikitacartes/easyauth/config).
 
-Configs are located in `config/EasyAuth/` and support online reloading as well (while the server is running).  
-This can be done via built-in `/reload` command (this reloads data packs as well!) or via custom command `/auth reload`.
+To apply changes while the server runs, use `/auth reload` or the vanilla `/reload` command.
+The vanilla `/reload` command also reloads the data packs.
 
-## Structure
-At the time of version 1.9.2 config contains the following settings:
-### Main part
- - allowEntityInteract
-   - Allows "right-clicking" on an entity (e.g. clicking on villagers) during logging process
-   - **Default**: `false`
- - maxLoginTries
-   - Maximum login tries before kicking the player from server
-   - Set to -1 to allow unlimited, not recommended however
-   - **Default**: `1`
- - kickTime
-   - Time after which player will be kicked if not authenticated - in seconds
-   - **Default**: `60`
- - [enableGlobalPassword](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password)
-   - Disables registering and forces logging in with global password
-   - **Default**: `false`
- - globalPassword
-   - Hashed global password
-   - **Default**: `null`
- - [tryPortalRescue]((https://github.com/NikitaCartes/EasyAuth/wiki/Portal-Rescue))
-   - Tries to rescue players if they are stuck inside a portal on logging in
-   - **Default**: `true`
- - minPasswordChars
-   - Minimum length of password
-   - **Default**: `4`
- - maxPasswordChars
-   - Maximum length of password.
-   - Set -1 to disable
-   - **Default**: `-1`
- - [usernameRegex](https://github.com/NikitaCartes/EasyAuth/wiki/Username-Restriction)
-   - Regex of valid playername characters. You probably don't want to change this
-   - **Default**: `"^[a-zA-Z0-9_]{3,16}$"`
- - [sessionTimeoutTime](https://github.com/NikitaCartes/EasyAuth/wiki/Sessions)
-   - How long to keep session (auto-logging in the player), in seconds
-   - Set to -1 to disable
-   - **Default**: `3600`
- - [spawnOnJoin](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding)
-   - Whether to tp player to spawn when joining (to hide original player coordinates)
-   - **Default**: `false`
- - useMongoDB
-   - Whether to use MongoDB instead of LevelDB. 
-   - Note: you need to install MongoDB yourself, as well as create a user (account) that will be used by EasyAuth  to manage its database.
-   - **Default**: `false`
- - MongoDBConnectionString
-   - Connections String for MongoDB database.
-   - [Documentation](https://docs.mongodb.com/manual/reference/connection-string/)
-   - Leave this as-is if you are using LevelDB.
-   - **Default**: `"mongodb://[username:password@]host[:port][/[defaultauthdb][?options]]"`
- - MongoDBDatabase
-   - Name of the new database in which EasyAuth should store player data.
-   - Leave this as-is if you are using LevelDB.
-   - **Default**: `"EasyAuthPlayerData"`
- - [premiumAutologin](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Whether players who have a valid session should skip the authentication process
-   - **Default**: `false`
- - forcedOfflinePlayers
-   - Contains a list of lower case (!) player names that should always be treated as offline
-   - **Default**: `[""]`
- - hideUnauthenticatedPLayersFromPlayerList
-   - Hide unauthenticated pLayers from player list
-   - Note: temporarily disabled
-   - **Default**: `false`
+## main.conf
 
+| Option | Default | Description |
+|--------|---------|-------------|
+| [`premium-auto-login`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) | `true` | Premium players skip the authentication. Needs `online-mode=true` in `server.properties`. |
+| [`offline-by-default`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) | `false` | All players are offline players until they use `/account online`. |
+| `floodgate-auto-login` | `true` | Bedrock players (Floodgate) skip the authentication. Needs `online-mode=true`. |
+| [`session-timeout`](https://github.com/NikitaCartes/EasyAuth/wiki/Sessions) | `86400` | Time of a session in seconds. `-1` disables sessions. |
+| `max-login-tries` | `3` | Number of wrong passwords before the server kicks the player. `-1` for no limit. |
+| `kick-timeout` | `60` | Time in seconds to authenticate. Then the server kicks the player. |
+| `reset-login-attempts-timeout` | `120` | Time in seconds before a player can join again after a kick for wrong passwords. |
+| [`enable-global-password`](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) | `false` | Players log in or register with the global password. |
+| [`single-use-global-password`](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) | `false` | Players use the global password only to register. A change needs a server restart. |
+| [`hide-player-coords`](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding) | `false` | The server teleports the player to `world-spawn` until authentication. |
+| `vanish-until-auth` | `true` | Other players do not see the player until authentication. Needs the [Vanish](https://github.com/DrexHD/Vanish) mod. |
+| [`world-spawn`](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding) | `minecraft:overworld`, `0 64 0` | The location for `hide-player-coords`: `dimension`, `x`, `y`, `z`, `yaw` and `pitch`. `/auth setSpawn` sets this location. |
+| `debug` | `false` | EasyAuth writes more information to `debug.log`. |
+| `config-version` | | Used for the automatic migration of the config files. Do not change this value. |
 
-### Premium nicknames (`extended.conf`)
+## extended.conf
+
+### Before authentication
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `allow-chat` | `false` | Allow chat messages. |
+| `allow-commands` | `false` | Allow all commands. |
+| `allowed-commands` | `[]` | Commands that players can use. |
+| `allow-movement` | `false` | Allow movement. |
+| `allow-block-interaction` | `false` | Allow use of blocks, for example to open a chest. |
+| `allow-entity-interaction` | `false` | Allow a right click on entities, for example on villagers. |
+| `allow-block-breaking` | `false` | Allow players to punch blocks. |
+| `allow-entity-attacking` | `false` | Allow attacks on entities. |
+| `allow-item-dropping` | `false` | Allow players to drop items. |
+| `allow-item-moving` | `false` | Allow players to move items in the inventory. |
+| `allow-item-using` | `false` | Allow use of items, for example of a bow. |
+| `allow-custom-packets-for-non-op` | `false` | Process custom payload packets and custom click actions of players with operator level 0 or 1. |
+| `allow-custom-packets` | `false` | Process custom payload packets and custom click actions of all players. Overrides `allow-custom-packets-for-non-op`. |
+| `allowed-custom-packets` | `[]` | Identifiers of custom packets to process, for example `voicechat:request_secret`. With `debug=true`, the log shows the identifiers of declined packets. |
+| `allow-all-packets` | `false` | Process all packets. Overrides `allow-custom-packets`. |
+| `hide-inventory` | `true` | The player does not see the inventory. |
+| `player-invulnerable` | `true` | The player gets no damage. |
+| `player-ignored` | `true` | Mobs ignore the player. |
+| `teleportation-timeout-ms` | `20` | Minimum time in milliseconds between two teleports of one player back to the position. `0` teleports the player after each movement packet. |
+| `authentication-prompt-interval` | `10` | Time in seconds between two messages that ask the player to authenticate. |
+
+### Passwords and nicknames
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `aliases` | `login=true`, `register=true` | Enable `/l` for `/login` and `/reg` for `/register`. |
+| `min-password-length` | `4` | Minimum length of a password. |
+| `max-password-length` | `-1` | Maximum length of a password. `-1` for no limit. |
+| [`username-regexp`](https://github.com/NikitaCartes/EasyAuth/wiki/Username-Restriction) | `^[a-zA-Z0-9_]{3,16}$` | Regular expression for valid nicknames. |
+| `floodgate-bypass-regex` | `true` | Floodgate players skip the `username-regexp` check. |
+| `allow-case-insensitive-username` | `false` | With `false`, one account is for all letter cases of a nickname, and a player must join with the letter case of the account. With `true`, `steve` and `Steve` are different accounts. |
+| `prevent-another-location-kick` | `true` | When a player with the nickname of an authenticated player joins from a different IP address, the server rejects the new player. With `false`, the server kicks the authenticated player. |
+| [`offline-players-with-premium-nicknames`](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration) | `MIGRATE_ON_PREMIUM_JOIN` | See "Premium nicknames" below. |
+
+### Premium nicknames
  - [offline-players-with-premium-nicknames](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration)
    - Sets what happens when an offline player uses the nickname of a premium Minecraft account. Needs `online-mode=true`
    - `ALLOW`: the offline player keeps the nickname. A premium player with the same nickname logs in with the password of the offline account
@@ -87,65 +82,50 @@ At the time of version 1.9.2 config contains the following settings:
    - Replaces `prevent-offline-players-with-online-usernames` and `check-offline-players-with-online-usernames`
    - **Default**: `MIGRATE_ON_PREMIUM_JOIN`
 
+### Other settings
 
-### Experimental part
- - preventAnotherLocationKick
-   - Prevents player being kick because another player with the same name has joined the server
-   - **Default**: `true`
- - playerInvulnerable
-   - Player should be invulnerable before authentication
-   - **Default**: `true`
- - playerInvisible
-   - Player should be invisible to mobs before authentication
-   - **Default**: `true`
- - allowChat
-   - Allows chat (but not commands, except for /login and /register)
-   - **Default**: `false`
- - allowMovement
-   - Allows player movement
-   - **Default**: `false`
- - allowBlockUse
-   - Allows block "use" - right clicking (e.g. opening a chest)
-   - **Default**: `false`
- - allowBlockPunch
-   - Allows mining or punching blocks
-   - **Default**: `false`
- - allowItemDrop
-   - Allows dropping items from inventory
-   - **Default**: `false`
- - allowItemMoving
-   - Allows moving item through inventory
-   - **Default**: `false`
- - allowItemUse
-   - Allows item "use" - right click function (e.g. using a bow)
-   - **Default**: `false`
- - allowEntityPunch
-   - Allows attacking mobs
-   - **Default**: `false`
- - debugMode
-   - Debug mode. Expect much spam in console
-   - **Default**: `false`
- - [useBCryptLibrary](https://github.com/NikitaCartes/EasyAuth/wiki/GLIBC-problems)
-   - Whether to use BCrypt instead of Argon2 (GLIBC_2.25 error)
-   - **Default**: ``
- - [forcedOfflineUuids](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Whether to modify player uuids to offline style
-   - **Default**: `false`
- - useSimpleAuthDatabase
-   - Use database from SimpleAuth which contains in `mods\SimpleAuth\`
-   - Note: Starting with 1.9.1 EasyAuth use different folder from SimpleAuth. And this database is hard to move, so the best solution for now would be to use old DB   
-   - **Default**: `false`
- - teleportationTimeoutInMs
-   - Limit number of packets server will send to unauthorized players.
-   - Note: this setting is server-wide so maximum rate would be (`1000/teleportationTimeoutInMs`) per seconds for all unauthorised players.
-   - Value 0 would effectively disable this setting so players will be teleported after each packet, but you can expect a lot of incoming and outgoing packets (up to 3000 and more).
-   - **Default**: `5`
- - enableAliases
-   - Enabling or disabling aliases
-   - For now, it's only affects `\l` as alias for `\login`
-   - **Default**: `true`
- - enableServerSideTranslation
-   - Enabling or disabling aliases server-side translation
-   - With enabled translation are used from `resources/data/easyauth/lang/`
-   - While disabled translation are used from `config.json`
-   - **Default**: `true`
+| Option | Default | Description |
+|--------|---------|-------------|
+| [`try-portal-rescue`](https://github.com/NikitaCartes/EasyAuth/wiki/Portal-Rescue) | `true` | Rescue a player that is in a portal at the join. |
+| [`forced-offline-uuid`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) | `false` | All players get offline UUIDs, also premium players. |
+| `skip-all-auth-checks` | `false` | All players skip the authentication. For proxies that authenticate the players. |
+| `skip-all-auth-checks-not-for-registered-players` | `true` | `skip-all-auth-checks` does not apply to registered players. |
+| `skip-all-auth-checks-not-for-operators` | `true` | `skip-all-auth-checks` does not apply to operators with level 2 or more. |
+| `mojang-api-settings` | | The connection to the Mojang API: `url`, `connection-timeout` (`5000` ms) and `read-timeout` (`5000` ms). |
+| `log-player-registration` | `false` | Write registrations to the log at the info level. |
+| `log-player-login` | `false` | Write logins to the log at the info level. |
+
+### ip-limit
+
+The section `ip-limit` limits the number of accounts and players for one IP address.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `enabled` | `false` | Enable the limits of this section. |
+| `max-accounts-per-ip` | `2` | Maximum number of accounts that players can register from one IP address. Registered players can always log in. `-1` for no limit. |
+| `block-excess-registration` | `true` | Block a registration above the limit. With `false`, the player registers and the operators get a message. |
+| `notify-admins` | `true` | Send a message to operators with level 3 or more when an IP address goes above the limit. |
+| `exempt-ips` | `["127.0.0.1", "localhost"]` | IP addresses without limits. |
+| `cache-expiry-seconds` | `300` | Time in seconds to keep the number of accounts of an IP address in memory. |
+| `max-concurrent-sessions-per-ip` | `-1` | Maximum number of players on the server from one IP address. The server checks this limit at the join. `-1` for no limit. |
+| `exempt-online-players` | `false` | Premium players with `premium-auto-login` are exempt from `max-concurrent-sessions-per-ip`. |
+
+## storage.conf
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `database-type` | `sqlite` | `sqlite`, `mysql`, `mongodb` or `postgresql`. |
+| `sqlite` | `sqlite-path="EasyAuth/easyauth.db"`, `sqlite-table=easyauth` | The path is relative to the server folder. |
+| `mysql` | `mysql-host=localhost`, `mysql-user=root`, `mysql-password=password`, `mysql-database=easyauth`, `mysql-table=easyauth` | |
+| `mongodb` | `mongodb-connection-string="mongodb://username:password@host:port/?options"`, `mongodb-database=easyauth` | See the [connection string documentation](https://www.mongodb.com/docs/manual/reference/connection-string/). |
+| `postgresql` | `pg-host="localhost:5432"`, `pg-user=postgres`, `pg-password=password`, `pg-database=easyauth`, `pg-table=easyauth` | |
+
+When a value has special characters, put the value in double quotes.
+
+## translation.conf
+
+See [Translations](https://github.com/NikitaCartes/EasyAuth/wiki/Translations).
+
+## technical.conf
+
+The file keeps the hashed global password (`global-password`). `/auth setGlobalPassword` sets this value.

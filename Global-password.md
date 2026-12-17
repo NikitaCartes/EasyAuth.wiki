@@ -12,6 +12,8 @@ You can set a global password for server. There are two settings in `main.conf` 
 
 Global password can be set in-game / using console with the following command;
 
-`/auth setGlobalPassword <password>`
+`/auth setGlobalPassword <password> [singleUse]`
 
-This will enable `enable-global-password` config boolean, as well as write it (hashed) in a config file.
+This will enable `enable-global-password` config boolean, as well as write it (hashed) in `technical.conf`.
+The command also sets `single-use-global-password` to the value of `singleUse`. Without `singleUse`, the value is `false`.
+A change of `single-use-global-password` needs a server restart.

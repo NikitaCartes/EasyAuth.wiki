@@ -7,15 +7,14 @@ For more technical information, see [#23](https://github.com/samolego/SimpleAuth
 
 ## How to enable it?
 Set `online-mode` to `true` in server.properties.
-Then, set the `premium-auto-login` to `true` in `main.conf`.
+The option `premium-auto-login` in `main.conf` is `true` by default.
 
 This creates a _mixed_ online mode server which allows players who have a Minecraft account to skip the login process. These players will have online-styled UUIDs as well.
 
 On the other hand, players who don't own a Mojang account will be required to register/login every time they join the server, and will have offline-type UUIDs.
 
-Enabling online mode prevents offline players with the same name as online players from joining the server.  
-This can be prevented by enabling `offline-by-default` in `main.conf`. All players will be treated as offline, until they run command `/account markAsOnline <password>`.
-The option `offline-players-with-premium-nicknames` in `extended.conf` sets what happens with these players, see [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration).  
+The option `offline-players-with-premium-nicknames` in `extended.conf` sets what happens when an offline player uses the nickname of a premium account, see [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration).  
+With `offline-by-default=true` in `main.conf`, all new players are offline players until they run the command `/account online <password> true`.
   
 Note: after marking themselves as online, they will lose villager discounts and pets, as they are based on UUID.
 
@@ -29,7 +28,8 @@ To force a player who has a Mojang account to being _offline_ (they will then be
 
 
 ## Invalid session
-This happens when an offline player joins using an online username
-You can fix that by. 
-1) `auth markAsOffline <username>` will fix that for that one player
-2) With `offline-by-default=true` all players will be treated offline until they run `account markAsOnline`
+This happens when an offline player joins with the nickname of a premium account, and EasyAuth expects the premium player.
+For example, the premium player joined the server before, or the Mojang API does not answer and the nickname is not registered.
+To fix the error, use one of these options:
+1) `/auth markAsOffline <username>` will fix that for that one player
+2) With `offline-by-default=true` all new players will be treated offline until they run `/account online <password> true`
