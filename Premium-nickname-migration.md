@@ -12,11 +12,13 @@ With `online-mode=false`, all players are offline players and the option has no 
 |------|---------|
 | Premium player | A player with a paid Minecraft account. The Mojang session check confirms the account. |
 | Offline player | A player without a paid account, or a player that joins from an offline launcher. |
-| Premium nickname | A nickname of a paid Minecraft account. EasyAuth asks the Mojang API. The Mojang API ignores the letter case. |
+| Premium nickname | A nickname of a paid Minecraft account. EasyAuth asks the Mojang API. The Mojang API ignores the letter case. With `allow-case-insensitive-username=true`, only the letter case of the paid account is a premium nickname. |
 | Premium UUID | The UUID of the paid account. |
 | Offline UUID | The UUID that the server calculates from the nickname. A forced UUID (`/auth setUuid`) replaces the offline UUID. |
 | Entry | The EasyAuth record of a nickname. The entry keeps the password and a mark: online, offline or unknown. |
 | Registered | The entry has a password. With a global password that is not single-use, an entry is registered after the first login. |
+| Offline owner | The offline player that registered the entry. |
+| Premium owner | The premium player whose paid account has the nickname. |
 
 The player data of an account is in files with the UUID in the file name:
 `playerdata/<uuid>.dat`, `advancements/<uuid>.json` and `stats/<uuid>.json` in the world folder.
@@ -99,7 +101,7 @@ The offline player gets the offline UUID and the old player data, but cannot log
 > Use /migrate <new nickname> <password> to move your account and progress to a new nickname.
 
 EasyAuth never authenticates a contested session or a displaced session automatically.
-IP sessions (`session-timeout`), `premium-auto-login`, `floodgate-auto-login` and `skip-all-auth-checks` do not apply to them.
+IP sessions (`session-timeout`), `premium-auto-login`, `floodgate-auto-login` and `skip-all-auth-checks` do not apply to these sessions.
 
 ### /login in a contested session
 
@@ -107,7 +109,8 @@ IP sessions (`session-timeout`), `premium-auto-login`, `floodgate-auto-login` an
 2. EasyAuth marks the entry as online and saves the premium UUID in the entry. The player stays in the offline account until the player leaves.
 3. At the next join, the player passes the Mojang session check and gets the premium UUID.
    EasyAuth copies the player data, the advancements and the statistics of the offline account to the premium UUID.
-   The files of the offline account have the forced UUID of the entry, or the offline UUID of the nickname in the letter case of the entry.
+   The files of the offline account have the forced UUID of the entry.
+   Without a forced UUID, the files have the offline UUID of the nickname in the letter case of the entry.
    EasyAuth does the same for every premium player without own files.
 4. The password stays. With `premium-auto-login=false`, the player logs in with the same password.
 
@@ -125,15 +128,16 @@ After the link, an offline client cannot join with this nickname, because the Mo
 
 EasyAuth checks the command in this sequence:
 
-1. The new nickname matches `username-regexp`.
-2. The new nickname is not the old nickname in a different letter case.
-3. The password is the password of the offline account.
+1. The server did not kick the player for wrong passwords in the last `reset-login-attempts-timeout` seconds.
+   Else `/migrate` kicks the player again.
+2. The new nickname matches `username-regexp`.
+3. The new nickname is not the old nickname in a different letter case.
+4. The password is the password of the offline account.
    A wrong password counts toward `max-login-tries`. After the last try, the server kicks the player.
-   For `reset-login-attempts-timeout` seconds after the kick, `/migrate` kicks the player again.
    These counters are in memory. A server restart resets them.
-4. The new nickname is not a premium nickname.
+5. The new nickname is not a premium nickname.
    When the Mojang API does not answer, the player sees "Could not check the nickname. Try again later."
-5. The new nickname is free.
+6. The new nickname is free.
 
 A nickname is taken when one of these conditions is true:
 
@@ -148,19 +152,20 @@ An entry of an offline player that did not register is free.
 When all checks pass, EasyAuth does these steps:
 
 1. EasyAuth creates the account of the new nickname with the same password and registration date.
-   The new nickname is reserved at once.
+   EasyAuth reserves the new nickname at once.
 2. The server disconnects the player with the message "Your account moved to `<new nickname>`. Join with this nickname."
 3. The server saves the player. Then EasyAuth moves the files from the old UUID to the offline UUID of the new nickname:
    `playerdata/<uuid>.dat`, `playerdata/<uuid>.dat_old`, `advancements/<uuid>.json` and `stats/<uuid>.json`.
 4. After all files moved, EasyAuth removes the offline password from the old entry.
-   With `MIGRATE_ALWAYS`, when the premium owner did not join yet, the old entry also loses the password and the mark.
-   The premium owner then gets the nickname at the first join.
+   With `MIGRATE_ALWAYS`, when the premium owner did not use `/login` or `/claim` yet, the old entry also loses the password and the mark.
+   The premium owner then gets the nickname at the next join.
 5. The player joins with the new nickname and logs in with the old password.
 
 When a file move fails, EasyAuth moves the files back.
 The old entry keeps the files and the offline password, and the server log shows the error.
-The new account stays, but without the player data.
-To complete the migration, move the files manually.
+EasyAuth also removes the password from the new nickname, thus the new nickname is free again.
+The player can join with the old nickname and use `/migrate` again.
+When a file does not move back, the new nickname keeps the password, and the server log names the files to move back manually.
 
 `/migrate` moves only the four files above. These data do not move:
 
@@ -306,17 +311,23 @@ sequenceDiagram
 During a conflict, two players can use one nickname with two different UUIDs.
 EasyAuth does not let the two players play at the same time:
 
-- When the premium player is on the server, the server rejects the offline player with the "already online" message.
-- When the offline player is on the server and the premium owner joins, the server kicks the offline player with the vanilla "You logged in from another location" message.
+- When the premium player is on the server with the premium UUID, the server rejects the offline player with the "already online" message
+- When the offline player is on the server and the premium owner joins an entry that is marked online, the server kicks the offline player with the vanilla "You logged in from another location" message.
 
 With `allow-case-insensitive-username=false` (default), this check ignores the letter case, because all letter cases are one account.
 With `true`, this check compares the nicknames with the letter case. The check does not depend on `prevent-another-location-kick`.
 
+When the premium player joins the offline account (a contested session, `ALLOW` or `/auth markAsOffline`), both players have the offline UUID.
+Then the rules for two logins to one account apply.
+With `prevent-another-location-kick=true` (default), the server rejects the premium player when the offline player is logged in from a different IP address.
+In other cases, the server kicks the offline player.
+
 ## Mojang API errors
 
 When the Mojang API does not answer, EasyAuth does not change the entry. The next join checks the nickname again.
+Until the Mojang API answers, EasyAuth lets players join as follows:
 
-- A registered player joins as an offline player and logs in with the password.
+- A registered player joins as an offline player and logs in with the password
 - Other players must pass the Mojang session check. Thus a new offline player cannot join until the Mojang API answers.
 
 EasyAuth keeps the answers of the Mojang API for 10 minutes.
@@ -326,8 +337,8 @@ EasyAuth keeps the answers of the Mojang API for 10 minutes.
 | Option | Effect |
 |--------|--------|
 | `online-mode=false` | The option has no effect. All players are offline players. |
-| `offline-by-default=true` | EasyAuth uses `ALLOW`. Premium players are offline players until they use `/account online`. |
-| `forced-offline-uuid=true` | `/claim` and `/migrate` are not available, because a premium player would get the files of the offline player. `MIGRATE_ON_PREMIUM_JOIN` works as `ALLOW`. `MIGRATE_ALWAYS` works as `BLOCK_REGISTRATION`. A premium player logs in to a registered offline account with its password. |
+| `offline-by-default=true` | EasyAuth uses `ALLOW`. Premium players are offline players until they use `/account online`. An entry with an earlier `/claim` keeps the displaced session and `/migrate`. |
+| `forced-offline-uuid=true` | `/claim` and `/migrate` are not available, because a premium player would get the files of the offline player. `MIGRATE_ON_PREMIUM_JOIN` works as `ALLOW`. `MIGRATE_ALWAYS` works as `BLOCK_REGISTRATION`. A premium player logs in to a registered offline account with its password. An entry with an earlier `/claim` keeps the displaced session and `/migrate`. |
 | `enable-global-password=true` and `single-use-global-password=false` | The same as `forced-offline-uuid=true`, because the accounts have no own passwords. |
 | `enable-global-password=true` and `single-use-global-password=true` | No effect. Players register their own passwords. |
 | `premium-auto-login` | No effect in contested and displaced sessions. After `/login`, see "/login in a contested session". After `/claim`, see "/claim in a contested session". |
@@ -338,19 +349,16 @@ EasyAuth keeps the answers of the Mojang API for 10 minutes.
 | `/auth setUuid` (forced UUID) | Contested and displaced sessions use the forced UUID. `/migrate` moves the files of the forced UUID. A nickname with a forced UUID is taken for `/migrate`. After `/login`, the premium player gets a copy of the files of the forced UUID. |
 | `/auth markAsOnline` | The entry becomes a premium account without a contested session. At the first join, the premium player gets a copy of the files of the offline UUID. The offline player cannot join. |
 | `/auth markAsOffline` | A premium player logs in to the offline account with its password, whatever the value of the option. There is no contested session. `/auth markAsOnline` removes this mark. |
-| `allow-case-insensitive-username=false` (default) | One entry is for all letter cases of a nickname, and offline players must use the letter case of the entry. The premium owner can use a different letter case: a contested session uses the letter case of the offline account, and after `/login` or `/claim` the entry keeps that letter case. |
-| `allow-case-insensitive-username=true` | `steve` and `Steve` are different accounts. See "Limits". |
+| `allow-case-insensitive-username=false` (default) | One entry is for all letter cases of a nickname. An offline player must use the letter case of the entry, and the "different case" message shows that letter case. A premium player always logs in to the offline account in the letter case of the entry. After `/login` or `/claim`, the entry keeps that letter case. |
+| `allow-case-insensitive-username=true` | `steve` and `Steve` are different accounts. Only the letter case of the paid account is a premium nickname. When the premium account is `Steve`, `steve` is a free offline nickname for all values of the option. |
 
 ## Limits
 
-- **Letter case without a contested session.** With `ALLOW`, or when `/claim` and `/migrate` are not available, the premium player logs in to the offline account as an offline player.
-  When the letter case of the offline account differs, the server kicks the premium player with the "different case" message, the same as in older versions.
-- **Letter case, `allow-case-insensitive-username=true`.**
-  With this value, `steve` and `Steve` are different accounts.
-  `BLOCK_REGISTRATION` and `MIGRATE_ALWAYS` treat `steve` as a premium nickname, because the Mojang API ignores the letter case.
-  `MIGRATE_ON_PREMIUM_JOIN` does not start a displaced session for `steve` when `Steve` joins. The two accounts stay.
-- **New owner of a premium nickname.** When a nickname moves to a different paid account after `/claim`, the new owner gets a displaced session.
-  To give the nickname to the new owner, remove the entry with `/auth remove <nickname>`.
+EasyAuth does not handle these cases automatically:
+
+- **New owner of a premium nickname.** When a nickname moves to a different paid account after `/claim`, the new owner gets a displaced session until the offline owner uses `/migrate`.
+  Do not remove the entry with `/auth remove` before `/migrate`. Without the entry, the offline owner cannot use `/migrate`, and the new owner gets a copy of the files of the offline owner.
+  When the offline owner does not come back, move the files of the offline UUID out of the world folder first. Then remove the entry.
 - **`forced-offline-uuid` after `/claim`.** When an administrator sets `forced-offline-uuid=true` after a `/claim`, the premium player gets the offline UUID and the files of the offline owner.
 - **Server stop during `/migrate`.** EasyAuth keeps the pending file move in memory until the player disconnects.
   When the server stops before the disconnect completes, the files stay with the old account and the new account has no player data.
