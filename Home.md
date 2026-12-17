@@ -1,6 +1,8 @@
 ### Welcome to the EasyAuth wiki!
 
 You can find explanation for [configuration file here](https://github.com/NikitaCartes/EasyAuth/wiki/Config).
+
+Offline and premium players with one nickname: [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration).
  
 ### Luckperms Integration
 - LuckPerms context:
@@ -18,6 +20,8 @@ You can find explanation for [configuration file here](https://github.com/Nikita
   * `changePassword <old password> <new password>` - changes your password  
     **Note**: As a password you can use `singleWord`, `words_with_underscores`, `"quoted phrase"` or `"phrase with &$@#"`
   * `online <password> [confirm]` - mark your account as online
+* `/claim` - takes the nickname from an offline account and starts with a new player, see [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration)
+* `/migrate <new nickname> <password>` - moves an offline account that lost its nickname to a new nickname, see [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration)
 
 ### Admin commands (require op privileges):
 

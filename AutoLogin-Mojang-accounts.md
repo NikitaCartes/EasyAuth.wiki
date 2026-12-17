@@ -15,6 +15,7 @@ On the other hand, players who don't own a Mojang account will be required to re
 
 Enabling online mode prevents offline players with the same name as online players from joining the server.  
 This can be prevented by enabling `offline-by-default` in `main.conf`. All players will be treated as offline, until they run command `/account markAsOnline <password>`.
+The option `offline-players-with-premium-nicknames` in `extended.conf` sets what happens with these players, see [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration).  
   
 Note: after marking themselves as online, they will lose villager discounts and pets, as they are based on UUID.
 

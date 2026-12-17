@@ -77,6 +77,17 @@ At the time of version 1.9.2 config contains the following settings:
    - **Default**: `false`
 
 
+### Premium nicknames (`extended.conf`)
+ - [offline-players-with-premium-nicknames](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration)
+   - Sets what happens when an offline player uses the nickname of a premium Minecraft account. Needs `online-mode=true`
+   - `ALLOW`: the offline player keeps the nickname. A premium player with the same nickname logs in with the password of the offline account
+   - `MIGRATE_ON_PREMIUM_JOIN`: when the premium player joins, the premium player uses `/login` with the offline password to keep the progress, or `/claim` to start over. After `/claim`, the offline player must use `/migrate`
+   - `BLOCK_REGISTRATION`: the server kicks new offline players with premium nicknames. A registered offline player keeps the nickname until the premium player joins, then the same as `MIGRATE_ON_PREMIUM_JOIN`
+   - `MIGRATE_ALWAYS`: the same as `BLOCK_REGISTRATION`, but a registered offline player must use `/migrate`, also when the premium player did not join
+   - Replaces `prevent-offline-players-with-online-usernames` and `check-offline-players-with-online-usernames`
+   - **Default**: `MIGRATE_ON_PREMIUM_JOIN`
+
+
 ### Experimental part
  - preventAnotherLocationKick
    - Prevents player being kick because another player with the same name has joined the server

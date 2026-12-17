@@ -26,6 +26,12 @@ The Basic rule for every command is:
     - `online <password> [confirm]`
       - `easyauth.commands.account.online`
       - **Default**: true
+- `/claim`
+  - `easyauth.commands.claim`
+  - **Default**: true
+- `/migrate <new nickname> <password>`
+  - `easyauth.commands.migrate`
+  - **Default**: true
 
 ### Admin commands (require op privileges):
 
