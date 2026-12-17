@@ -54,7 +54,7 @@ Select the value for the server:
 ### Update from older versions
 
 Older versions had two options: `prevent-offline-players-with-online-usernames` and `check-offline-players-with-online-usernames`.
-At the first start of the new version, EasyAuth reads the two options, sets the new option and removes the old options from the file:
+At the first start of the new version, EasyAuth reads the two options and sets the new option:
 
 | Old options | New value |
 |-------------|-----------|
