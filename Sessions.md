@@ -9,7 +9,7 @@ If the IP address is the same and the session has not expired yet, the player is
 EasyAuth saves the IP address at each login or registration.
 The session time counts from the last login, registration or leave of the authenticated player.
 `/logout` ends the session.
-Sessions do not apply to contested and displaced sessions of the [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration).
+Sessions do not apply to contested and displaced sessions of the [Premium nickname migration](Premium-nickname-migration).
 
 The video below is showing the example
 

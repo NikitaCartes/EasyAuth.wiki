@@ -1,5 +1,7 @@
 # Premium nickname migration
 
+Not released yet: available in the version after 3.5.3.
+
 This page explains what EasyAuth does when an offline player and a premium player use one nickname.
 The option `offline-players-with-premium-nicknames` in `extended.conf` controls this behavior.
 

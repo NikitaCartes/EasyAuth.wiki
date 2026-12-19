@@ -13,7 +13,7 @@ This creates a _mixed_ online mode server which allows players who have a Minecr
 
 On the other hand, players who don't own a Mojang account will be required to register/login every time they join the server, and will have offline-type UUIDs.
 
-The option `offline-players-with-premium-nicknames` in `extended.conf` sets what happens when an offline player uses the nickname of a premium account, see [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration).  
+The option `offline-players-with-premium-nicknames` in `extended.conf` sets what happens when an offline player uses the nickname of a premium account, see [Premium nickname migration](Premium-nickname-migration). Not released yet: available in the version after 3.5.3.  
 With `offline-by-default=true` in `main.conf`, all new players are offline players until they run the command `/account online <password> true`.
   
 Note: after marking themselves as online, they will lose villager discounts and pets, as they are based on UUID.

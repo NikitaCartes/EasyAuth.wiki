@@ -40,10 +40,10 @@ On NeoForge before 26.4 with LuckPerms, the console, command blocks and RCON can
     - `online <password> [confirm]`
       - `easyauth.commands.account.online`
       - **Default**: true
-- `/claim`
+- `/claim` (not released yet: available in the version after 3.5.3)
   - `easyauth.commands.claim`
   - **Default**: true
-- `/migrate <new nickname> <password>`
+- `/migrate <new nickname> <password>` (not released yet: available in the version after 3.5.3)
   - `easyauth.commands.migrate`
   - **Default**: true
 

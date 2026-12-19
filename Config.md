@@ -4,7 +4,7 @@ The configuration has five files in `config/EasyAuth/`:
 - `main.conf`: the settings that servers change most often
 - `extended.conf`: other settings
 - `storage.conf`: the database (SQLite, MySQL, MongoDB or PostgreSQL)
-- `translation.conf`: the messages, see [Translations](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
+- `translation.conf`: the messages, see [Translations](Translations)
 - `technical.conf`: data of the mod. Do not change this file.
 
 Each file has comments that describe the settings.
@@ -22,18 +22,18 @@ On 26.4 and later, restart the server to apply a change of these options.
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| [`premium-auto-login`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) | `true` | Premium players skip the authentication. Needs `online-mode=true` in `server.properties`. |
-| [`offline-by-default`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) | `false` | All players are offline players until they use `/account online`. |
+| [`premium-auto-login`](AutoLogin-Mojang-accounts) | `true` | Premium players skip the authentication. Needs `online-mode=true` in `server.properties`. |
+| [`offline-by-default`](AutoLogin-Mojang-accounts) | `false` | All players are offline players until they use `/account online`. |
 | `floodgate-auto-login` | `true` | Bedrock players (Floodgate) skip the authentication. Fabric only. |
-| [`session-timeout`](https://github.com/NikitaCartes/EasyAuth/wiki/Sessions) | `86400` | Time of a session in seconds. `-1` disables sessions. |
+| [`session-timeout`](Sessions) | `86400` | Time of a session in seconds. `-1` disables sessions. |
 | `max-login-tries` | `3` | Number of wrong passwords before the server kicks the player. `-1` for no limit. |
 | `kick-timeout` | `60` | Time in seconds to authenticate. Then the server kicks the player. |
 | `reset-login-attempts-timeout` | `120` | Time in seconds before a player can join again after a kick for wrong passwords. |
-| [`enable-global-password`](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) | `false` | Players log in or register with the global password. |
-| [`single-use-global-password`](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) | `false` | Players use the global password only to register. |
-| [`hide-player-coords`](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding) | `false` | The server teleports the player to `world-spawn` until authentication. |
+| [`enable-global-password`](Global-password) | `false` | Players log in or register with the global password. |
+| [`single-use-global-password`](Global-password) | `false` | Players use the global password only to register. |
+| [`hide-player-coords`](Coordinate-Hiding) | `false` | The server teleports the player to `world-spawn` until authentication. |
 | `vanish-until-auth` | `true` | Other players do not see the player until authentication. Needs the [Vanish](https://github.com/DrexHD/Vanish) mod. Fabric only. |
-| [`world-spawn`](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding) | `minecraft:overworld`, `0 64 0` | The location for `hide-player-coords`: `dimension`, `x`, `y`, `z`, `yaw` and `pitch`. `/auth setSpawn` sets this location. |
+| [`world-spawn`](Coordinate-Hiding) | `minecraft:overworld`, `0 64 0` | The location for `hide-player-coords`: `dimension`, `x`, `y`, `z`, `yaw` and `pitch`. `/auth setSpawn` sets this location. |
 | `debug` | `false` | EasyAuth writes more information to the server log. |
 | `config-version` | | Used for the automatic migration of the config files. Do not change this value. |
 
@@ -71,14 +71,15 @@ On 26.4 and later, restart the server to apply a change of these options.
 | `aliases` | `login=true`, `register=true` | Enable `/l` for `/login` and `/reg` for `/register`. |
 | `min-password-length` | `4` | Minimum length of a password. |
 | `max-password-length` | `-1` | Maximum length of a password. `-1` for no limit. |
-| [`username-regexp`](https://github.com/NikitaCartes/EasyAuth/wiki/Username-Restriction) | `^[a-zA-Z0-9_]{3,16}$` | Regular expression for valid nicknames. |
+| [`username-regexp`](Username-Restriction) | `^[a-zA-Z0-9_]{3,16}$` | Regular expression for valid nicknames. |
 | `floodgate-bypass-regex` | `true` | Floodgate players skip the `username-regexp` check. Fabric only. |
 | `allow-case-insensitive-username` | `false` | With `false`, one account is for all letter cases of a nickname, and a player must join with the letter case of the account. With `true`, `steve` and `Steve` are different accounts. |
 | `prevent-another-location-kick` | `true` | When a player with the nickname of an authenticated player joins from a different IP address, the server rejects the new player. With `false`, the server kicks the authenticated player. |
-| [`offline-players-with-premium-nicknames`](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration) | `MIGRATE_ON_PREMIUM_JOIN` | See "Premium nicknames" below. |
+| [`offline-players-with-premium-nicknames`](Premium-nickname-migration) | `MIGRATE_ON_PREMIUM_JOIN` | See "Premium nicknames" below. Not released yet: available in the version after 3.5.3. |
 
 ### Premium nicknames
- - [offline-players-with-premium-nicknames](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration)
+ - [offline-players-with-premium-nicknames](Premium-nickname-migration)
+   - Not released yet: available in the version after 3.5.3
    - Sets what happens when an offline player uses the nickname of a premium Minecraft account. Needs `online-mode=true`
    - `ALLOW`: the offline player keeps the nickname. A premium player with the same nickname logs in with the password of the offline account
    - `MIGRATE_ON_PREMIUM_JOIN`: when the premium player joins, the premium player uses `/login` with the offline password to keep the progress, or `/claim` to start over. After `/claim`, the offline player must use `/migrate`
@@ -89,14 +90,14 @@ On 26.4 and later, restart the server to apply a change of these options.
  - Version 3.5.3 and older have the two old options in place of `offline-players-with-premium-nicknames`:
    - `prevent-offline-players-with-online-usernames` (default `false`): prevent offline players from joining with the nicknames of premium accounts
    - `check-offline-players-with-online-usernames` (default `false`): check at each join whether the nickname of an offline player belongs to a premium account
-   - For the conversion to the new option, see [Premium nickname migration](https://github.com/NikitaCartes/EasyAuth/wiki/Premium-nickname-migration)
+   - For the conversion to the new option, see [Premium nickname migration](Premium-nickname-migration)
 
 ### Other settings
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| [`try-portal-rescue`](https://github.com/NikitaCartes/EasyAuth/wiki/Portal-Rescue) | `true` | Rescue a player that is in a portal at the join. |
-| [`forced-offline-uuid`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) | `false` | All players get offline UUIDs, also premium players. |
+| [`try-portal-rescue`](Portal-Rescue) | `true` | Rescue a player that is in a portal at the join. |
+| [`forced-offline-uuid`](AutoLogin-Mojang-accounts) | `false` | All players get offline UUIDs, also premium players. |
 | `skip-all-auth-checks` | `false` | All players skip the authentication. For proxies that authenticate the players. |
 | `skip-all-auth-checks-not-for-registered-players` | `true` | `skip-all-auth-checks` does not apply to registered players. |
 | `skip-all-auth-checks-not-for-operators` | `true` | `skip-all-auth-checks` does not apply to operators with level 2 or more. |
@@ -133,7 +134,7 @@ When a value has special characters, put the value in double quotes.
 
 ## translation.conf
 
-See [Translations](https://github.com/NikitaCartes/EasyAuth/wiki/Translations).
+See [Translations](Translations).
 
 ## technical.conf
 
