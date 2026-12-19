@@ -87,8 +87,8 @@ The premium player passes the Mojang session check. Then EasyAuth puts the playe
 The player gets the offline UUID and the offline player data, and must authenticate. The player sees this message:
 
 > An offline player already uses this nickname.
-> Use /login <password> with the password of that account to keep its progress,
-> or use /claim to take the nickname and start over.
+> Use `/login <password>` with the password of that account to keep its progress,
+> or use `/claim` to take the nickname and start over.
 
 `/register` is not available in a contested session.
 With `allow-case-insensitive-username=false`, the player uses the letter case of the offline account during the contested session.
@@ -100,7 +100,7 @@ The offline player gets the offline UUID and the old player data, but cannot log
 `/login` and `/register` are not available. The player sees this message:
 
 > This nickname now belongs to a premium Minecraft account.
-> Use /migrate <new nickname> <password> to move your account and progress to a new nickname.
+> Use `/migrate <new nickname> <password>` to move your account and progress to a new nickname.
 
 EasyAuth never authenticates a contested session or a displaced session automatically.
 IP sessions (`session-timeout`), `premium-auto-login`, `floodgate-auto-login` and `skip-all-auth-checks` do not apply to these sessions.
