@@ -1,5 +1,9 @@
 # EasyAuth
 
+<!-- site-link -->
+This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/EasyAuth/) with a Russian translation.
+<!-- /site-link -->
+
 Authentication mod for offline and online servers. Players register and log in with a password.
 Until authentication, a player cannot move, chat, use commands or use the inventory.
 Players with a paid Minecraft account can skip the authentication. Server-side only.
