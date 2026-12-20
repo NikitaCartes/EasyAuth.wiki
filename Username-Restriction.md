@@ -1,6 +1,12 @@
-## Invalid Character Kick
-Minecraft player usernames must follow certain restrictions when being set. They can contain following characters: `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_`
+---
+source: f882729c74783d0606cff704e89577bf39ddb8e0
+---
 
-In order to prevent players with strange usernames from connecting (in offline mode server), mod check username of a player.
+# Ограничение ников
 
-If you want to check whether a certain username is valid, you can use regex, set in config (default value: `^[a-zA-Z0-9_]{3,16}$`). Or just head to the fancy website [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit)
+## Кик за недопустимые символы
+Ники игроков Minecraft должны соответствовать определённым ограничениям. В них могут быть следующие символы: `abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_`
+
+Чтобы не пускать игроков со странными никами (на сервере в offline-режиме), мод проверяет ник игрока.
+
+Чтобы проверить, допустим ли ник, можно использовать регулярное выражение, заданное в конфигурации (значение по умолчанию: `^[a-zA-Z0-9_]{3,16}$`). Или просто зайдите на удобный сайт [debuggex.com](https://www.debuggex.com/r/xyvBEeM7LPnFlNit)

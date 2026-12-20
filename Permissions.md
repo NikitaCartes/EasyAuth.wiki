@@ -1,55 +1,61 @@
-### Permission
+---
+source: e2e086b38a197279305be2ac959d585216e9cc93
+---
 
-Basic rule for every command is: 
-- `easyauth.commands.<command>.root` - permission for `/command`
-- `easyauth.commands.<command>.<subcommand>` - permission only for `/command subcommand`
+# Права доступа
 
-### Player commands
+### Основное правило
+
+Базовое правило для каждой команды:
+- `easyauth.commands.<command>.root` — право для `/command`
+- `easyauth.commands.<command>.<subcommand>` — право только для `/command subcommand`
+
+### Команды игроков
 - `/login <password>`, `/l <password>`
   - `easyauth.commands.login`
-  - **Default**: true
+  - **По умолчанию**: true
 - `/logout`
   - `easyauth.commands.logout`
-  - **Default**: true
+  - **По умолчанию**: true
 - `/register <password> <password>`
   - `easyauth.commands.register`
-  - **Default**: true
+  - **По умолчанию**: true
 - `/account`
     - `easyauth.commands.account.root`
-    - **Default**: true
+    - **По умолчанию**: true
     - `unregister <password>`
       - `easyauth.commands.account.unregister`
-      - **Default**: true
+      - **По умолчанию**: true
     - `changePassword <old password> <new password>`
       - `easyauth.commands.account.changePassword`
-      - **Default**: true
+      - **По умолчанию**: true
 
-### Admin commands (require op privileges):
+### Административные команды (нужны права оператора):
 
-- `/auth` - admin command
+- `/auth` — административная команда
   - `easyauth.commands.auth.root`
-  - **Default**: op-level 3
+  - **По умолчанию**: уровень оператора 3
     - `reload`
         - `easyauth.commands.auth.reload`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `setGlobalPassword <password>`
         - `easyauth.commands.auth.setGlobalPassword`
-        - **Default**: op-level 4
+        - **По умолчанию**: уровень оператора 4
     * `setSpawn` `[<dimension id> <x> <y> <z>]`
         - `easyauth.commands.auth.setSpawn`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `remove <uuid>`
         - `easyauth.commands.auth.remove`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `update <uuid> <password>`
         - `easyauth.commands.auth.update`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `register <uuid> <password>`
         - `easyauth.commands.auth.register`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `uuid <player>`
         - `easyauth.commands.auth.uuid`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `list`
         - `easyauth.commands.auth.list`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3

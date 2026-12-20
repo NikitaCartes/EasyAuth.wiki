@@ -1,16 +1,20 @@
-# Different language?
-Since 1.9.3 most of the messages are translated server-side.  
-But some messages cannot be automatically translate (at least for now).  
-For that messages there a few lines in `mods\EasyAuth\config.json`. You can find translation for them in [that folder](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/lang)
+---
+source: 0370aee331348376a84465ffc9c469a210ceb8f1
+---
 
-Want to contribute? See below.
+# Другой язык?
+Начиная с 1.9.3, большинство сообщений переводятся на стороне сервера.  
+Но некоторые сообщения нельзя перевести автоматически (по крайней мере, пока).  
+Для таких сообщений есть несколько строк в `mods\EasyAuth\config.json`. Переводы для них можно найти в [этой папке](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/lang)
 
-## Translation contributions
-1. Fork the repository
-2. Add language file (make sure to follow the [Minecraft language codes](https://minecraft.gamepedia.com/Language)) as json.
-    1. Name it e.g. `en_us.json` for American English
-    2. Translate the messages
-3. Put your name in `README.md` in `Contributors` list (optional)
-4. Commit the file and submit a PR :wink:
+Хотите помочь? Смотрите ниже.
 
-Or create Issue with you translation, and I will add it by myself.
+## Помощь с переводами
+1. Сделайте форк репозитория
+2. Добавьте файл языка (обязательно следуйте [кодам языков Minecraft](https://minecraft.gamepedia.com/Language)) в формате json.
+    1. Назовите его, например, `en_us.json` для американского английского
+    2. Переведите сообщения
+3. Укажите своё имя в `README.md` в списке `Contributors` (необязательно)
+4. Закоммитьте файл и отправьте PR :wink:
+
+Или создайте Issue со своим переводом, и я добавлю его сам.

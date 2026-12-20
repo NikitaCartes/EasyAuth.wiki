@@ -1,31 +1,37 @@
-### Welcome to the EasyAuth wiki!
+---
+source: 0f269e0b3fdb21c3c18fd4148948ec215038ba2e
+---
 
-You can find explanation for [configuration file here](https://github.com/NikitaCartes/EasyAuth/wiki/Config).
+# EasyAuth
 
-### Commmands
+### Добро пожаловать в вики EasyAuth!
 
-Also check [permission](https://github.com/NikitaCartes/EasyAuth/wiki/Permissions) for them
+Описание [файла конфигурации находится здесь](https://github.com/NikitaCartes/EasyAuth/wiki/Config).
 
-### Player commands:
+### Команды
 
-* `/login <password>`, `/l <password>` - logins the user
-* `/logout` - de-authenticate the user
-* `/register <password> <password>` - registers the user
-* `/account` - managing your account
-  * `unregister <password>` - deletes your account
-  * `changePassword <old password> <new password>` - changes your password  
-    **Note**: As a password you can use `singleWord`, `words_with_underscores`, `"quoted phrase"` or `"phrase with &$@#"`
+Также посмотрите [права](https://github.com/NikitaCartes/EasyAuth/wiki/Permissions) для них
 
-### Admin commands (require op privileges):
+### Команды игроков:
 
-* `/auth` - admin command
-  * `reload` - reloads config
-  * `setGlobalPassword <password>` - sets the [global password](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) for the server
-  * `setSpawn` `[<dimension id> <x> <y> <z>]` - sets the [spawn](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), where players teleported temporarily during login process
-  * `remove <uuid>` - removes user's account from database
-  * `update <uuid> <password>` - updates user's password
-  * `register <uuid> <password>` - creates the user account
-  * `uuid <player>` - give correct offline uuid fot that player nickname in lower case
-  * `addToForcedOffline <player>` - add player in [`forcedOfflinePlayers`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts) list
-  * `list` - print all registered players
-    * Note: right now show only that players who are a login since last start
+* `/login <password>`, `/l <password>` — вход пользователя
+* `/logout` — выход пользователя из аккаунта
+* `/register <password> <password>` — регистрация пользователя
+* `/account` — управление вашим аккаунтом
+  * `unregister <password>` — удаляет ваш аккаунт
+  * `changePassword <old password> <new password>` — меняет ваш пароль  
+    **Примечание**: в качестве пароля можно использовать `singleWord`, `words_with_underscores`, `"quoted phrase"` или `"phrase with &$@#"`
+
+### Административные команды (нужны права оператора):
+
+* `/auth` — административная команда
+  * `reload` — перезагружает конфигурацию
+  * `setGlobalPassword <password>` — задаёт [общий пароль](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) для сервера
+  * `setSpawn` `[<dimension id> <x> <y> <z>]` — задаёт [точку появления](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), куда игроки временно телепортируются во время входа
+  * `remove <uuid>` — удаляет аккаунт пользователя из базы данных
+  * `update <uuid> <password>` — обновляет пароль пользователя
+  * `register <uuid> <password>` — создаёт аккаунт пользователя
+  * `uuid <player>` — выдаёт правильный offline-UUID для ника игрока в нижнем регистре
+  * `addToForcedOffline <player>` — добавляет игрока в список [`forcedOfflinePlayers`](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
+  * `list` — выводит всех зарегистрированных игроков
+    * Примечание: сейчас показывает только игроков, которые входили с последнего запуска

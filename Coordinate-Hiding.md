@@ -1,15 +1,19 @@
-# Temporary teleport to spawn on join
+---
+source: 857b1977bdcdd10a21f0c1b1452c520a17ef620e
+---
 
-Starting from `1.4.2`, mod supports hiding players' original coordinates, to prevent coordinate / base leaking.
+# Скрытие координат
 
-The feature can be enabled / disabled in config, under the name `spawnOnJoin`.
+Начиная с `1.4.2`, мод умеет скрывать исходные координаты игроков, чтобы не раскрывать координаты и базы.
 
-To set the spawn point, where de-authenticated users will be teleported to (**temporarily**), you can use command
-`/auth setSpawn <dimension id> <x> <y> <z>`, where `dimension id` is e.g. `minecraft:overworld`.
+Функцию можно включить или выключить в конфигурации параметром `spawnOnJoin`.
 
-If you don't want to type in coordinates, you can just stand on the spawnpoint and use `/auth setSpawn`, which will set it to your current location.
+Чтобы задать точку появления, куда временно телепортируются неаутентифицированные игроки (**временно**), используйте команду
+`/auth setSpawn <dimension id> <x> <y> <z>`, где `dimension id` — например, `minecraft:overworld`.
+
+Если не хочется вводить координаты, встаньте на точку появления и используйте `/auth setSpawn`: команда установит текущее местоположение.
 
 
-The video below is showing the example
+Видео ниже показывает пример
 
-[[img/coordinate_hiding.gif|Cannot load gif.]]
+[[img/coordinate_hiding.gif|Не удалось загрузить gif.]]

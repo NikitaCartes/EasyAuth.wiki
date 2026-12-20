@@ -1,135 +1,141 @@
-## Config File
+---
+source: b75948552fe40e62d5237c82e219a33b212ad884
+---
 
-Config divided by three parts:
-- Main part - stable and well-tested features
-- Language part - check [this page](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
-- Experimental part - rare-used or untested features
+# Конфигурация
 
-It located in `mods/EasyAuth/config.json` and support online reloading as well (while the server is running).  
-This can be done via built-in `/reload` command (this reloads data packs as well!) or via custom command `/auth reload`.
+## Файл конфигурации
 
-## Structure
-At the time of version 1.9.2 config contains the following settings:
-### Main part
+Конфигурация разделена на три части:
+- Основная часть — стабильные и хорошо проверенные функции
+- Часть языка — см. [эту страницу](https://github.com/NikitaCartes/EasyAuth/wiki/Translations)
+- Экспериментальная часть — редко используемые или непроверенные функции
+
+Файл находится в `mods/EasyAuth/config.json` и поддерживает перезагрузку на лету (пока сервер запущен).  
+Это можно сделать встроенной командой `/reload` (она также перезагружает датапаки!) или собственной командой `/auth reload`.
+
+## Структура
+На момент версии 1.9.2 конфигурация содержит следующие настройки:
+### Основная часть
  - allowEntityInteract
-   - Allows "right-clicking" on an entity (e.g. clicking on villagers) during logging process
-   - **Default**: `false`
+   - Разрешает «ПКМ» по сущности (например, по жителям) во время входа
+   - **По умолчанию**: `false`
  - maxLoginTries
-   - Maximum login tries before kicking the player from server
-   - Set to -1 to allow unlimited, not recommended however
-   - **Default**: `1`
+   - Максимальное число попыток входа до кика игрока с сервера
+   - Установите -1 для неограниченного числа, но это не рекомендуется
+   - **По умолчанию**: `1`
  - kickTime
-   - Time after which player will be kicked if not authenticated - in seconds
-   - **Default**: `60`
+   - Время в секундах, после которого игрока выгонят, если он не аутентифицирован
+   - **По умолчанию**: `60`
  - [enableGlobalPassword](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password)
-   - Disables registering and forces logging in with global password
-   - **Default**: `false`
+   - Отключает регистрацию и требует входа с общим паролем
+   - **По умолчанию**: `false`
  - globalPassword
-   - Hashed global password
-   - **Default**: `null`
+   - Хеш общего пароля
+   - **По умолчанию**: `null`
  - [tryPortalRescue](https://github.com/NikitaCartes/EasyAuth/wiki/Portal-Rescue)
-   - Tries to rescue players if they are stuck inside a portal on logging in
-   - **Default**: `true`
+   - Пытается спасти игроков, если они застряли в портале при входе
+   - **По умолчанию**: `true`
  - minPasswordChars
-   - Minimum length of password
-   - **Default**: `4`
+   - Минимальная длина пароля
+   - **По умолчанию**: `4`
  - maxPasswordChars
-   - Maximum length of password.
-   - Set -1 to disable
-   - **Default**: `-1`
+   - Максимальная длина пароля
+   - Установите -1, чтобы отключить ограничение
+   - **По умолчанию**: `-1`
  - [usernameRegex](https://github.com/NikitaCartes/EasyAuth/wiki/Username-Restriction)
-   - Regex of valid playername characters. You probably don't want to change this
-   - **Default**: `"^[a-zA-Z0-9_]{3,16}$"`
+   - Регулярное выражение допустимых символов ника. Скорее всего, вы не захотите это менять
+   - **По умолчанию**: `"^[a-zA-Z0-9_]{3,16}$"`
  - [sessionTimeoutTime](https://github.com/NikitaCartes/EasyAuth/wiki/Sessions)
-   - How long to keep session (auto-logging in the player), in seconds
-   - Set to -1 to disable
-   - **Default**: `3600`
+   - Сколько хранить сессию (автоматический вход игрока) в секундах
+   - Установите -1, чтобы отключить
+   - **По умолчанию**: `3600`
  - [spawnOnJoin](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding)
-   - Whether to tp player to spawn when joining (to hide original player coordinates)
-   - **Default**: `false`
+   - Телепортировать ли игрока на спавн при входе (чтобы скрыть исходные координаты игрока)
+   - **По умолчанию**: `false`
  - useMongoDB
-   - Whether to use MongoDB instead of LevelDB. 
-   - Note: you need to install MongoDB yourself, as well as create a user (account) that will be used by EasyAuth  to manage its database.
-   - **Default**: `false`
+   - Использовать ли MongoDB вместо LevelDB
+   - Примечание: MongoDB нужно установить самостоятельно, а также создать пользователя (аккаунт), который будет использовать EasyAuth для управления своей базой данных
+   - **По умолчанию**: `false`
  - MongoDBConnectionString
-   - Connections String for MongoDB database.
-   - [Documentation](https://docs.mongodb.com/manual/reference/connection-string/)
-   - Leave this as-is if you are using LevelDB.
-   - **Default**: `"mongodb://[username:password@]host[:port][/[defaultauthdb][?options]]"`
+   - Строка подключения к базе данных MongoDB
+   - [Документация](https://docs.mongodb.com/manual/reference/connection-string/)
+   - Оставьте как есть, если используете LevelDB
+   - **По умолчанию**: `"mongodb://[username:password@]host[:port][/[defaultauthdb][?options]]"`
  - MongoDBDatabase
-   - Name of the new database in which EasyAuth should store player data.
-   - Leave this as-is if you are using LevelDB.
-   - **Default**: `"EasyAuthPlayerData"`
+   - Имя новой базы данных, в которой EasyAuth должен хранить данные игроков
+   - Оставьте как есть, если используете LevelDB
+   - **По умолчанию**: `"EasyAuthPlayerData"`
  - [premiumAutologin](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Whether players who have a valid session should skip the authentication process
-   - **Default**: `false`
+   - Должны ли игроки с действительной сессией пропускать аутентификацию
+   - **По умолчанию**: `false`
  - forcedOfflinePlayers
-   - Contains a list of lower case (!) player names that should always be treated as offline
-   - **Default**: `[""]`
+   - Содержит список имён игроков в нижнем регистре (!), которые всегда считаются offline
+   - **По умолчанию**: `[""]`
  - hideUnauthenticatedPLayersFromPlayerList
-   - Hide unauthenticated pLayers from player list
-   - Note: temporarily disabled
-   - **Default**: `false`
+   - Скрывать неаутентифицированных игроков из списка игроков
+   - Примечание: временно отключено
+   - **По умолчанию**: `false`
 
 
-### Experimental part
+### Экспериментальная часть
  - preventAnotherLocationKick
-   - Prevents player being kick because another player with the same name has joined the server
-   - **Default**: `true`
+   - Запрещает кик игрока из-за того, что на сервер зашёл другой игрок с тем же именем
+   - **По умолчанию**: `true`
  - playerInvulnerable
-   - Player should be invulnerable before authentication
-   - **Default**: `true`
+   - Игрок должен быть неуязвим до аутентификации
+   - **По умолчанию**: `true`
  - playerInvisible
-   - Player should be invisible to mobs before authentication
-   - **Default**: `true`
+   - Игрок должен быть невидим для мобов до аутентификации
+   - **По умолчанию**: `true`
  - allowChat
-   - Allows chat (but not commands, except for /login and /register)
-   - **Default**: `false`
+   - Разрешает чат (но не команды, кроме /login и /register)
+   - **По умолчанию**: `false`
  - allowMovement
-   - Allows player movement
-   - **Default**: `false`
+   - Разрешает передвижение игрока
+   - **По умолчанию**: `false`
  - allowBlockUse
-   - Allows block "use" - right clicking (e.g. opening a chest)
-   - **Default**: `false`
+   - Разрешает «использование» блоков — ПКМ (например, открытие сундука)
+   - **По умолчанию**: `false`
  - allowBlockPunch
-   - Allows mining or punching blocks
-   - **Default**: `false`
+   - Разрешает добывать или бить блоки
+   - **По умолчанию**: `false`
  - allowItemDrop
-   - Allows dropping items from inventory
-   - **Default**: `false`
+   - Разрешает выбрасывать предметы из инвентаря
+   - **По умолчанию**: `false`
  - allowItemMoving
-   - Allows moving item through inventory
-   - **Default**: `false`
+   - Разрешает перемещать предметы по инвентарю
+   - **По умолчанию**: `false`
  - allowItemUse
-   - Allows item "use" - right click function (e.g. using a bow)
-   - **Default**: `false`
+   - Разрешает «использование» предметов — функцию ПКМ (например, использование лука)
+   - **По умолчанию**: `false`
  - allowEntityPunch
-   - Allows attacking mobs
-   - **Default**: `false`
+   - Разрешает атаковать мобов
+   - **По умолчанию**: `false`
  - debugMode
-   - Debug mode. Expect much spam in console
-   - **Default**: `false`
+   - Режим отладки. Ожидайте много спама в консоли
+   - **По умолчанию**: `false`
  - [useBCryptLibrary](https://github.com/NikitaCartes/EasyAuth/wiki/GLIBC-problems)
-   - Whether to use BCrypt instead of Argon2 (GLIBC_2.25 error)
-   - **Default**: ``
+   - Использовать ли BCrypt вместо Argon2 (ошибка GLIBC_2.25)
+   - **По умолчанию**: ``
  - [forcedOfflineUuids](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Whether to modify player uuids to offline style
-   - **Default**: `false`
+   - Изменять ли UUID игроков на offline-формат
+   - **По умолчанию**: `false`
  - useSimpleAuthDatabase
-   - Use database from SimpleAuth which contains in `mods\SimpleAuth\`
-   - Note: Starting with 1.9.1 EasyAuth use different folder from SimpleAuth. And this database is hard to move, so the best solution for now would be to use old DB   
-   - **Default**: `false`
+   - Использовать базу данных SimpleAuth, которая находится в `mods\SimpleAuth\`
+   - Примечание: начиная с 1.9.1 EasyAuth использует другую папку, чем SimpleAuth. И эту базу данных трудно перенести, поэтому лучшее решение сейчас — использовать старую БД   
+   - **По умолчанию**: `false`
  - teleportationTimeoutInMs
-   - Limit number of packets server will send to unauthorized players.
-   - Note: this setting is server-wide so maximum rate would be (`1000/teleportationTimeoutInMs`) per seconds for all unauthorised players.
-   - Value 0 would effectively disable this setting so players will be teleported after each packet, but you can expect a lot of incoming and outgoing packets (up to 3000 and more).
-   - **Default**: `5`
+   - Ограничивает количество пакетов, которые сервер отправляет неавторизованным игрокам.
+   - Примечание: эта настройка действует на весь сервер, поэтому максимальная частота составляет (`1000/teleportationTimeoutInMs`) в секунду для всех неавторизованных игроков.
+   - Значение 0 фактически отключит эту настройку, и игроков будут телепортировать после каждого пакета, но ожидайте много входящих и исходящих пакетов (до 3000 и больше).
+   - **По умолчанию**: `5`
  - enableAliases
-   - Enabling or disabling aliases
-   - For now, it's only affects `\l` as alias for `\login`
-   - **Default**: `true`
+   - Включение или отключение псевдонимов
+   - Сейчас влияет только на `\l` как псевдоним для `\login`
+   - **По умолчанию**: `true`
  - enableServerSideTranslation
-   - Enabling or disabling aliases server-side translation
-   - With enabled translation are used from `resources/data/easyauth/lang/`
-   - While disabled translation are used from `config.json`
-   - **Default**: `true`
+   - Включение или отключение серверного перевода
+   - При включённом переводе используются файлы из `resources/data/easyauth/lang/`
+   - При отключённом переводе используются сообщения из `config.json`
+   - **По умолчанию**: `true`
