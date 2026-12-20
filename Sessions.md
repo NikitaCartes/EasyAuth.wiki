@@ -1,16 +1,22 @@
-Starting from `1.3.3`, the mod supports player sessions. The timeout can be edited in config, under the name `session-timeout` in `main.conf`.  
-Default value is `86400` (seconds, 24 hours). Set the option to `-1` to disable sessions completely.
+---
+source: 9c07f11a96f8ac12c6cbbcf09ff910bb3c522ae7
+---
 
-## What are sessions?
+# Сессии
 
-Logging in every time can be a bit painful, so the mod checks the last and the current IP address of the player when the player joins the server.
-If the IP address is the same and the session has not expired yet, the player is logged in automatically.
+Начиная с `1.3.3`, мод поддерживает сессии игроков. Время ожидания можно изменить в конфигурации параметром `session-timeout` в `main.conf`.  
+Значение по умолчанию — `86400` (секунд, 24 часа). Установите `-1`, чтобы полностью отключить сессии.
 
-EasyAuth saves the IP address at each login or registration.
-The session time counts from the last login, registration or leave of the authenticated player.
-`/logout` ends the session.
-Sessions do not apply to contested and displaced sessions of the [Premium nickname migration](Premium-nickname-migration).
+## Что такое сессии?
 
-The video below is showing the example
+Входить каждый раз бывает утомительно, поэтому мод проверяет последний и текущий IP-адрес игрока при входе на сервер.
+Если IP-адрес совпадает и срок сессии ещё не истёк, игрок входит автоматически.
 
-[[img/session_showcase.gif|Cannot load gif.]]
+EasyAuth сохраняет IP-адрес при каждом входе и регистрации.
+Время сессии отсчитывается от последнего входа, регистрации или выхода аутентифицированного игрока.
+`/logout` завершает сессию.
+Сессии не применяются к оспариваемым и вытесненным сессиям [Миграции премиум-ников](Premium-nickname-migration).
+
+Видео ниже показывает пример
+
+[[img/session_showcase.gif|Не удалось загрузить gif.]]

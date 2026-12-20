@@ -1,28 +1,32 @@
-# Locking server with global password
+---
+source: d7745cbc2f0b72815eb94145d13bc4f11ff70a25
+---
 
-You can set a global password for the server. There are two settings in `main.conf` for this:
+# Общий пароль
+
+Вы можете задать для сервера общий пароль. Для этого в `main.conf` есть две настройки:
 1) `enable-global-password`
 2) `single-use-global-password`
 
-| enable-global-password | single-use-global-password | Description                                                                                                      |
-|------------------------|----------------------------|------------------------------------------------------------------------------------------------------------------|
-| true                   | true                       | Global password can be used only for registration, after that, the player should log in with their own password. |
-| true                   | false                      | Registration is disabled, players should log in with global password (or password set by admin).                 |
-| false                  | true / false               | Normal registration/login process, global password is not used.                                                  |
+| enable-global-password | single-use-global-password | Описание                                                                                                            |
+|------------------------|----------------------------|---------------------------------------------------------------------------------------------------------------------|
+| true                   | true                       | Общий пароль можно использовать только для регистрации, после этого игрок должен входить со своим паролем.          |
+| true                   | false                      | Регистрация отключена, игроки входят с общим паролем (или паролем, заданным администратором).                       |
+| false                  | true / false               | Обычная регистрация и вход, общий пароль не используется.                                                           |
 
-With a single-use global password, players register with `/register <global password> <password> <password>`.
+С одноразовым общим паролем игроки регистрируются командой `/register <общий пароль> <password> <password>`.
 
-With a global password that is not single-use:
-- `/register` is not available
-- `/account unregister` and `/account changePassword` refuse the request
-- A player with a password from `/auth register` or `/auth update` can also log in with that password.
+С общим паролем, который не является одноразовым:
+- `/register` недоступна
+- `/account unregister` и `/account changePassword` отклоняют запрос
+- Игрок с паролем из `/auth register` или `/auth update` также может войти с этим паролем.
 
-Global password can be set in-game / using console with the following command:
+Общий пароль можно задать в игре или через консоль командой:
 
 `/auth setGlobalPassword <password> [singleUse]`
 
-This will enable `enable-global-password` config boolean, as well as write it (hashed) in `technical.conf`.
-The command also sets `single-use-global-password` to the value of `singleUse`. Without `singleUse`, the value is `false`.
+Эта команда включает параметр `enable-global-password` и записывает пароль (в виде хеша) в `technical.conf`.
+Команда также устанавливает `single-use-global-password` в значение `singleUse`. Без `singleUse` значение равно `false`.
 
-Before 26.4, `/auth setGlobalPassword` and `/auth reload` register `/register` again with the new values.
-On 26.4 and later, a change of `enable-global-password` or `single-use-global-password` needs a server restart.
+До 26.4 `/auth setGlobalPassword` и `/auth reload` заново регистрировали `/register` с новыми значениями.
+На 26.4 и новее для применения изменения `enable-global-password` или `single-use-global-password` нужен перезапуск сервера.

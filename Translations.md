@@ -1,22 +1,26 @@
-# Different language?
-Since 1.9.3, most of the messages are translated server-side.  
-But some messages cannot be automatically translated (at least for now). For example, a kick message before the player joins the server uses the `text` of the section or `default-language`.  
-All translations can be configured in `config/EasyAuth/translation.conf`.  
+---
+source: 24f82588b78d4b17b65d2afc9d40de53872f462e
+---
 
-- `enable-server-side-translation` (default `true`): on Fabric, EasyAuth sends each message in the language of the client. NeoForge has no server-side translation  
-- `default-language` (default `en_us`): the language of the messages without server-side translation  
-- Each message has a section with `text`, `enabled` and `serverSide`. A message with `enabled=false` is not sent. Without server-side translation or with `serverSide=false`, EasyAuth sends the `text` of the section. When `text` is empty, EasyAuth sends the message in `default-language`
+# Другой язык?
+Начиная с 1.9.3, большинство сообщений переводятся на стороне сервера.  
+Но некоторые сообщения нельзя перевести автоматически (по крайней мере, пока). Например, сообщение о кике до входа игрока на сервер использует `text` раздела или `default-language`.  
+Все переводы можно настроить в `config/EasyAuth/translation.conf`.  
 
-You can find translations for all supported languages in [that folder](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/lang)
+- `enable-server-side-translation` (по умолчанию `true`): на Fabric EasyAuth отправляет каждое сообщение на языке клиента. В NeoForge серверного перевода нет  
+- `default-language` (по умолчанию `en_us`): язык сообщений без серверного перевода  
+- У каждого сообщения есть раздел с `text`, `enabled` и `serverSide`. Сообщение с `enabled=false` не отправляется. Без серверного перевода или при `serverSide=false` EasyAuth отправляет `text` раздела. Если `text` пустой, EasyAuth отправляет сообщение на `default-language`
 
-Want to contribute? See below.
+Переводы для всех поддерживаемых языков можно найти в [этой папке](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/resources/data/easyauth/lang)
 
-## Translation contributions
-1. Fork the repository
-2. Add a language file (make sure to follow the [Minecraft language codes](https://minecraft.wiki/w/Language)) as JSON.
-    1. Name it, for example, `en_us.json` for American English
-    2. Translate the messages
-3. Put your name in `README.md` in `Contributors` list (optional)
-4. Commit the file and submit a PR
+Хотите помочь? Смотрите ниже.
 
-Or create an Issue with your translation, and I will add it by myself.
+## Помощь с переводами
+1. Сделайте форк репозитория
+2. Добавьте файл языка (обязательно следуйте [кодам языков Minecraft](https://minecraft.wiki/w/Language)) в формате JSON.
+    1. Назовите его, например, `en_us.json` для американского английского
+    2. Переведите сообщения
+3. Укажите своё имя в `README.md` в списке `Contributors` (необязательно)
+4. Закоммитьте файл и отправьте PR
+
+Или создайте Issue с переводом, и я добавлю его сам.

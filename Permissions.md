@@ -1,96 +1,100 @@
-### Permission
+---
+source: 8302a3c5e3fd8928b72a88a03d0dbd992fac0513
+---
 
-The permission of a command is `easyauth.commands.<command>`.
-A command with subcommands (`/account`, `/auth`) has two permissions:
-- `easyauth.commands.<command>.root` - permission for `/command`
-- `easyauth.commands.<command>.<subcommand>` - permission only for `/command subcommand`
+# Права доступа
 
-EasyAuth reads the permissions from these providers:
-- Fabric before 26.4: [fabric-permissions-api](https://github.com/lucko/fabric-permissions-api), for example through LuckPerms
-- Fabric 26.4 and later: the Fabric permission API, for example through LuckPerms
-- NeoForge before 26.4: LuckPerms
-- NeoForge 26.4 and later: no provider. The commands check only the vanilla operator level
+Право команды имеет вид `easyauth.commands.<command>`.
+У команды с подкомандами (`/account`, `/auth`) два права:
+- `easyauth.commands.<command>.root` — право для `/command`
+- `easyauth.commands.<command>.<subcommand>` — право только для `/command subcommand`
 
-Without a provider, a command uses the default value below.
+EasyAuth читает права из следующих провайдеров:
+- Fabric до 26.4: [fabric-permissions-api](https://github.com/lucko/fabric-permissions-api), например через LuckPerms
+- Fabric 26.4 и новее: Fabric permission API, например через LuckPerms
+- NeoForge до 26.4: LuckPerms
+- NeoForge 26.4 и новее: провайдера нет. Команды проверяют только ванильный уровень оператора
 
-On Fabric 26.4 and later, the permissions are identifiers in lowercase, for example `easyauth:commands/auth/root`.
-LuckPerms reads this identifier as `easyauth.commands.auth.root` and ignores the letter case. Thus the names below stay valid.
+Без провайдера команда использует значение по умолчанию из списка ниже.
 
-On NeoForge before 26.4 with LuckPerms, the console, command blocks and RCON can use all commands.
+На Fabric 26.4 и новее права — это идентификаторы в нижнем регистре, например `easyauth:commands/auth/root`.
+LuckPerms читает такой идентификатор как `easyauth.commands.auth.root` и не учитывает регистр. Поэтому названия ниже остаются действительными.
 
-### Player commands
+На NeoForge до 26.4 с LuckPerms консоль, командные блоки и RCON могут использовать все команды.
+
+### Команды игроков
 - `/login <password>`, `/l <password>`
   - `easyauth.commands.login`
-  - **Default**: true
+  - **По умолчанию**: true
 - `/logout`
   - `easyauth.commands.logout`
-  - **Default**: true
+  - **По умолчанию**: true
 - `/register <password> <password>`, `/reg <password> <password>`
   - `easyauth.commands.register`
-  - **Default**: true
+  - **По умолчанию**: true
 - `/account`
     - `easyauth.commands.account.root`
-    - **Default**: true
+    - **По умолчанию**: true
     - `unregister <password>`
       - `easyauth.commands.account.unregister`
-      - **Default**: true
+      - **По умолчанию**: true
     - `changePassword <old password> <new password>`
       - `easyauth.commands.account.changePassword`
-      - **Default**: true
+      - **По умолчанию**: true
     - `online <password> [confirm]`
       - `easyauth.commands.account.online`
-      - **Default**: true
-- `/claim` (not released yet: available in the version after 3.5.3)
+      - **По умолчанию**: true
+- `/claim` (ещё не выпущено: доступно в версии после 3.5.3)
   - `easyauth.commands.claim`
-  - **Default**: true
-- `/migrate <new nickname> <password>` (not released yet: available in the version after 3.5.3)
+  - **По умолчанию**: true
+- `/migrate <new nickname> <password>` (ещё не выпущено: доступно в версии после 3.5.3)
   - `easyauth.commands.migrate`
-  - **Default**: true
+  - **По умолчанию**: true
 
-### Admin commands (require op privileges)
+### Административные команды (нужны права оператора)
 
-- `/auth` - admin command
+- `/auth` — административная команда
   - `easyauth.commands.auth.root`
-  - **Default**: op-level 3
+  - **По умолчанию**: уровень оператора 3
     - `reload`
         - `easyauth.commands.auth.reload`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `setGlobalPassword <password> [singleUse]`
         - `easyauth.commands.auth.setGlobalPassword`
-        - **Default**: op-level 4
+        - **По умолчанию**: уровень оператора 4
     * `setSpawn` `[<dimension id> <x> <y> <z> [<yaw> <pitch>]]`
         - `easyauth.commands.auth.setSpawn`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `remove <username>`
         - `easyauth.commands.auth.remove`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `update <username> <password>`
         - `easyauth.commands.auth.update`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `register <username> <password>`
         - `easyauth.commands.auth.register`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `list`
         - `easyauth.commands.auth.list`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `getPlayerInfo <username>`
         - `easyauth.commands.auth.getPlayerInfo`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `getOnlinePlayers`
         - `easyauth.commands.auth.getOnlinePlayers`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `markAsOffline <username>`
         - `easyauth.commands.auth.markAsOffline`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `markAsOnline <username>`
         - `easyauth.commands.auth.markAsOnline`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3
     * `setUuid <username> <uuid>`
         - `easyauth.commands.auth.setUuid`
-        - **Default**: op-level 4
+        - **По умолчанию**: уровень оператора 4
     * `clearUuid <username>`
         - `easyauth.commands.auth.clearUuid`
-        - **Default**: op-level 4
+        - **По умолчанию**: уровень оператора 4
     * `getUuid <username>`
         - `easyauth.commands.auth.getUuid`
-        - **Default**: op-level 3
+        - **По умолчанию**: уровень оператора 3

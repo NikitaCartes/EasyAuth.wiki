@@ -1,17 +1,21 @@
-# Temporary teleport to spawn on join
+---
+source: 74d5464393d33682fda12f20e79592e77d7f7e76
+---
 
-Starting from `1.4.2`, the mod supports hiding players' original coordinates, to prevent coordinate / base leaking.
+# Скрытие координат
 
-The feature can be enabled / disabled in config, under the name `hide-player-coords` in `main.conf`.
+Начиная с `1.4.2`, мод умеет скрывать исходные координаты игроков, чтобы не раскрывать координаты и базы.
 
-To set the spawn point, where de-authenticated users will be teleported to (**temporarily**), you can use command
-`/auth setSpawn <dimension id> <x> <y> <z> [<yaw> <pitch>]`, where `dimension id` is, for example, `minecraft:overworld`.
-`<x> <y> <z>` is a block position. Without `<yaw> <pitch>`, the yaw is `90` and the pitch is `0`.
-The command writes the location to `world-spawn` in `main.conf`, and sets `hide-player-coords` to `true`.
+Функцию можно включить или выключить в конфигурации параметром `hide-player-coords` в `main.conf`.
 
-If you do not want to type in coordinates, you can just stand on the spawn point and use `/auth setSpawn`, which will set it to your current location and rotation.
+Чтобы задать точку появления, куда временно телепортируются неаутентифицированные игроки (**временно**), используйте команду
+`/auth setSpawn <dimension id> <x> <y> <z> [<yaw> <pitch>]`, где `dimension id` — например, `minecraft:overworld`.
+`<x> <y> <z>` — позиция блока. Без `<yaw> <pitch>` рыскание равно `90`, а наклон равен `0`.
+Команда записывает местоположение в `world-spawn` в `main.conf` и устанавливает `hide-player-coords` в `true`.
+
+Если не хочется вводить координаты, встаньте на точку появления и используйте `/auth setSpawn`: команда установит текущее местоположение и поворот.
 
 
-The video below is showing the example
+Видео ниже показывает пример
 
-[[img/coordinate_hiding.gif|Cannot load gif.]]
+[[img/coordinate_hiding.gif|Не удалось загрузить gif.]]

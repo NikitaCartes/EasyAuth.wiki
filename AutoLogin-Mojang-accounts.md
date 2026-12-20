@@ -1,35 +1,42 @@
-## What does this do?
+---
+source: 669d63f361f299c8cb6477c14f8220418d722b68
+---
 
-It allows players who have Mojang accounts to bypass the authentication process.
-If a player is found with the Mojang API, they are treated as an online player, meaning that their client will get the encryption request and the Mojang session check.
+# Автовход для аккаунтов Mojang
 
-For more technical information, see [#23](https://github.com/samolego/SimpleAuth/issues/23).
+## Что это делает?
 
-## How to enable it?
-Set `online-mode` to `true` in server.properties.
-The option `premium-auto-login` in `main.conf` is `true` by default.
+Позволяет игрокам с аккаунтами Mojang пропускать аутентификацию.
+Если игрок найден через Mojang API, он считается online-игроком: его клиент получает запрос шифрования и проверку сессии Mojang.
 
-This creates a _mixed_ online mode server which allows players who have a Minecraft account to skip the login process. These players will have online-styled UUIDs as well.
+Подробную техническую информацию см. в [#23](https://github.com/samolego/SimpleAuth/issues/23).
 
-On the other hand, players who don't own a Mojang account will be required to register/login every time they join the server, and will have offline-type UUIDs.
+## Как включить?
 
-The option `offline-players-with-premium-nicknames` in `extended.conf` sets what happens when an offline player uses the nickname of a premium account, see [Premium nickname migration](Premium-nickname-migration). Not released yet: available in the version after 3.5.3.  
-With `offline-by-default=true` in `main.conf`, all new players are offline players until they run the command `/account online <password> true`.
-  
-Note: after marking themselves as online, they will lose villager discounts and pets, as they are based on UUID.
+Установите `online-mode` в `true` в server.properties.
+Параметр `premium-auto-login` в `main.conf` по умолчанию равен `true`.
 
-You can still force offline UUIDs for everyone by enabling `forced-offline-uuid` in `extended.conf`.
+Так создаётся сервер со _смешанным_ online-режимом: игроки с аккаунтом Minecraft могут пропустить вход. У таких игроков также будут UUID в online-формате.
 
-Note: this should be used only if you had your server running in offline mode, and you made the switch to use `premium-auto-login` AND your players already have villager discounts or pets, which are based on UUID.
-Other things (advancements, playerdata) are migrated automatically, so think before enabling this.
-In case an online-mode player changes username, they will lose all their stuff, unless you migrate it manually.
+С другой стороны, игрокам без аккаунта Mojang придётся регистрироваться и входить при каждом заходе на сервер, и у них будут UUID в offline-формате.
 
-To force a player who has a Mojang account to being _offline_ (they will then be required to log in every time), you can run `/auth markAsOffline <username>` command.
+Параметр `offline-players-with-premium-nicknames` в `extended.conf` определяет, что происходит, когда offline-игрок использует ник премиум-аккаунта, см. [Миграция премиум-ников](Premium-nickname-migration). Ещё не выпущено: доступно в версии после 3.5.3.  
+При `offline-by-default=true` в `main.conf` все новые игроки считаются offline-игроками, пока не выполнят команду `/account online <password> true`.
+   
+Примечание: после отметки себя как online они потеряют скидки у жителей и питомцев, так как те привязаны к UUID.
+
+Вы всё ещё можете принудительно включить offline-UUID для всех, включив `forced-offline-uuid` в `extended.conf`.
+
+Примечание: это стоит использовать, только если ваш сервер раньше работал в offline-режиме, вы переключились на `premium-auto-login` и у ваших игроков уже есть скидки у жителей или питомцы, которые привязаны к UUID.
+Остальные данные (достижения, playerdata) переносятся автоматически, поэтому подумайте перед включением этого параметра.
+Если online-игрок сменит имя, он потеряет всё своё имущество, если вы не перенесёте данные вручную.
+
+Чтобы принудительно сделать игрока с аккаунтом Mojang _offline_-игроком (тогда ему придётся входить каждый раз), выполните команду `/auth markAsOffline <username>`.
 
 
-## Invalid session
-This happens when an offline player joins with the nickname of a premium account, and EasyAuth expects the premium player.
-For example, the premium player joined the server before, or the Mojang API does not answer and the nickname is not registered.
-To fix the error, use one of these options:
-1) `/auth markAsOffline <username>` will fix that for that one player
-2) With `offline-by-default=true` all new players will be treated offline until they run `/account online <password> true`
+## Недействительная сессия
+Это происходит, когда offline-игрок заходит с ником премиум-аккаунта, а EasyAuth ожидает премиум-игрока.
+Например, премиум-игрок уже заходил на сервер раньше, или Mojang API не отвечает, и ник не зарегистрирован.
+Чтобы исправить ошибку, используйте один из вариантов:
+1) `/auth markAsOffline <username>` исправит это для одного игрока
+2) При `offline-by-default=true` все новые игроки считаются offline-игроками, пока не выполнят `/account online <password> true`

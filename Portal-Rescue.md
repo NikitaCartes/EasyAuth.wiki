@@ -1,6 +1,12 @@
-Starting from `1.3.2`, the EasyAuth mod supports rescuing players from nether portals.
-The feature can be enabled / disabled in config, under the name `try-portal-rescue` in `extended.conf`.
+---
+source: 70f63d0ba5b380ac677739e97cadde60ad7355f8
+---
 
-The video below is showing the example
+# Спасение из портала
 
-[[img/portal_rescue.gif|Cannot load gif.]]
+Начиная с `1.3.2`, мод EasyAuth умеет спасать игроков из порталов Нижнего мира.
+Функцию можно включить или выключить в конфигурации параметром `try-portal-rescue` в `extended.conf`.
+
+Видео ниже показывает пример
+
+[[img/portal_rescue.gif|Не удалось загрузить gif.]]
