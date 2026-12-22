@@ -1,5 +1,5 @@
 ---
-source: c78d35cb895aaccf1b7fb208e83e8ecc77a52a6f
+source: 40d509c8c593cbb08d3509d7dc4dae150c58891f
 ---
 
 # EasyAuth
@@ -41,7 +41,7 @@ source: c78d35cb895aaccf1b7fb208e83e8ecc77a52a6f
   * `changePassword <old password> <new password>` — меняет пароль  
     **Примечание**: в качестве пароля можно использовать `singleWord`, `words_with_underscores`, `"quoted phrase"` или `"phrase with &$@#"`
   * `online <password> [confirm]` — отмечает аккаунт как online. Без `true` в качестве `confirm` команда показывает предупреждение
-* `/claim` — забирает ник у offline-аккаунта и начинает с новым игроком, см. [Миграция премиум-ников](Premium-nickname-migration). Ещё не выпущено: доступно в версии после 3.5.3.
+* `/claim` — забирает ник у offline-аккаунта и начинает заново, см. [Миграция премиум-ников](Premium-nickname-migration). Ещё не выпущено: доступно в версии после 3.5.3.
 * `/migrate <new nickname> <password>` — переносит offline-аккаунт, потерявший ник, на новый ник, см. [Миграция премиум-ников](Premium-nickname-migration). Ещё не выпущено: доступно в версии после 3.5.3.
 
 ## Административные команды (нужны права оператора)
