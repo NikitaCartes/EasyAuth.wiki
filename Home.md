@@ -50,7 +50,7 @@ source: 40d509c8c593cbb08d3509d7dc4dae150c58891f
     * `reload` — перезагружает конфигурацию
     * `setGlobalPassword <password> [singleUse]` — задаёт [общий пароль](Global-password) для сервера. `singleUse` задаёт `single-use-global-password`, по умолчанию `false`
     * `setSpawn` `[<dimension id> <x> <y> <z> [<yaw> <pitch>]]` — задаёт [точку появления](Coordinate-Hiding), куда игроки временно телепортируются во время входа. Команда также устанавливает `hide-player-coords` в `true`
-    * `remove <username>` — удаляет аккаунт игрока из базы данных. Если игрок на сервере, сервер выгоняет его
+    * `remove <username>` — удаляет аккаунт игрока из базы данных. Если игрок на сервере, сервер исключает его
     * `update <username> <password>` — обновляет пароль игрока
     * `register <username> <password>` — создаёт аккаунт игрока
     * `list` — выводит всех зарегистрированных игроков
@@ -58,8 +58,8 @@ source: 40d509c8c593cbb08d3509d7dc4dae150c58891f
     * `getOnlinePlayers` — выводит информацию об игроках на сервере
     * `markAsOffline <username>` — отмечает игрока как offline-игрока
     * `markAsOnline <username>` — отмечает игрока как online-игрока
-    * `setUuid <username> <uuid>` — задаёт принудительный UUID. Игрок получает этот UUID вместо offline- или премиум-UUID. Если игрок на сервере, сервер выгоняет его
-    * `clearUuid <username>` — удаляет принудительный UUID. Если игрок на сервере, сервер выгоняет его
+    * `setUuid <username> <uuid>` — задаёт принудительный UUID. Игрок получает этот UUID вместо offline- или премиум-UUID. Если игрок на сервере, сервер исключает его
+    * `clearUuid <username>` — удаляет принудительный UUID. Если игрок на сервере, сервер исключает его
     * `getUuid <username>` — выводит offline-UUID, принудительный UUID и UUID игрока на сервере
 
 ## Настройки

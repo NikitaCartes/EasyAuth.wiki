@@ -25,7 +25,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 ### Исправлено
 
 - Игрок, вышедший с сервера мёртвым и зашедший снова, не видел экран смерти до входа ([#292](https://github.com/NikitaCartes/EasyAuth/issues/292)).
-- Кик «Internal server error» при входе offline-игрока.
+- Отключение с ошибкой «Internal server error» при входе offline-игрока.
 
 ## [3.5.1] - 2026-11-16
 
@@ -35,7 +35,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Исправлено
 
-- Ошибки `hide-player-coords` ([#289](https://github.com/NikitaCartes/EasyAuth/issues/289)): перемещение на спавн мира после краша, копии транспорта после `/logout` и неверные точки возрождения до входа.
+- Ошибки `hide-player-coords` ([#289](https://github.com/NikitaCartes/EasyAuth/issues/289)): перемещение на точку появления мира после краша, копии транспорта после `/logout` и неверные точки возрождения до входа.
 - Сообщения без текста при первом запуске сервера.
 
 ## [3.4.4] - 2026-07-27
@@ -173,7 +173,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Исправлено
 
-- Сообщения о минимальной и максимальной длине пароля ([#205](https://github.com/NikitaCartes/EasyAuth/issues/205)), обнаружение fake player ([#207](https://github.com/NikitaCartes/EasyAuth/issues/207)) и точка появления вне высоты мира.
+- Сообщения о минимальной и максимальной длине пароля ([#205](https://github.com/NikitaCartes/EasyAuth/issues/205)), обнаружение фейковых игроков ([#207](https://github.com/NikitaCartes/EasyAuth/issues/207)) и точка появления вне высоты мира.
 - Конфликты библиотек с другими модами. EasyAuth больше не содержит `fabric-permissions-api-v0`.
 
 ## [3.2.1] - 2025-04-20
@@ -270,7 +270,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Исправлено
 
-- Ошибка с fake player в Carpet ([#188](https://github.com/NikitaCartes/EasyAuth/issues/188)).
+- Ошибка с фейковыми игроками Carpet ([#188](https://github.com/NikitaCartes/EasyAuth/issues/188)).
 
 ## [3.1.3] - 2025-03-02
 
@@ -378,7 +378,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Исправлено
 
-- Бесконечный экран «Loading terrain» ([#58](https://github.com/NikitaCartes/EasyAuth/issues/58)) и скрытие игроков в списке вкладки.
+- Бесконечный экран «Загрузка территории» ([#58](https://github.com/NikitaCartes/EasyAuth/issues/58)) и скрытие игроков в списке игроков (Tab).
 
 ## [3.0.20] - 2023-12-05
 
@@ -456,11 +456,11 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Изменено
 
-- Обнаружение fake player переработано.
+- Обнаружение фейковых игроков переработано.
 
 ### Исправлено
 
-- Проваливание сквозь полублоки при входе и проверка Mojang API ([#83](https://github.com/NikitaCartes/EasyAuth/issues/83)).
+- Проваливание сквозь плиты при входе и проверка Mojang API ([#83](https://github.com/NikitaCartes/EasyAuth/issues/83)).
 
 ## [3.0.0-11] - 2022-12-12
 
@@ -471,12 +471,12 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Изменено
 
-- Улучшен кик после слишком большого числа попыток входа.
+- Улучшено исключение после слишком большого числа попыток входа.
 - Китайский упрощённый перевод.
 
 ### Исправлено
 
-- Скрытие неаутентифицированных игроков в списке вкладки.
+- Скрытие неаутентифицированных игроков в списке игроков (Tab).
 - Проверка команд до входа: пропускала команды, начинающиеся с `login`, `register` или `l` ([#56](https://github.com/NikitaCartes/EasyAuth/issues/56)).
 
 ## [3.0.0-8] - 2022-07-27
@@ -516,7 +516,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 ### Исправлено
 
 - Подключение MySQL ([#37](https://github.com/NikitaCartes/EasyAuth/issues/37)).
-- Застревание в порталах ([#48](https://github.com/NikitaCartes/EasyAuth/issues/48)) и краши с fake player ([#46](https://github.com/NikitaCartes/EasyAuth/issues/46)).
+- Застревание в порталах ([#48](https://github.com/NikitaCartes/EasyAuth/issues/48)) и краши с фейковыми игроками ([#46](https://github.com/NikitaCartes/EasyAuth/issues/46)).
 
 ## [2.2.2] - 2022-03-01
 
@@ -524,7 +524,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 - Поддержка Minecraft 1.18.2.
 - Поддержка MySQL: `databaseType` заменил `useMongoDB`, а параметры `MySQLConnectionString`, `MySQLDatabase` и `MySQLTableName` новые.
-- `resetLoginAttemptsTime` (по умолчанию 120 секунд): время, через которое игрок может снова зайти после кика за слишком большое число попыток входа.
+- `resetLoginAttemptsTime` (по умолчанию 120 секунд): время, через которое игрок может снова зайти после исключения за слишком большое число попыток входа.
 
 ### Исправлено
 
@@ -580,7 +580,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 ### Добавлено
 
 - Поддержка Minecraft 1.18-pre1.
-- `hideUnauthenticatedPLayersFromPlayerList` для скрытия неаутентифицированных игроков в списке вкладки. Премиум-игроки и fake player из Carpet остаются видимыми.
+- `hideUnauthenticatedPLayersFromPlayerList` для скрытия неаутентифицированных игроков в списке игроков (Tab). Премиум-игроки и фейковые игроки из Carpet остаются видимыми.
 
 ### Изменено
 
