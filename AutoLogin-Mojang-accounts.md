@@ -1,7 +1,7 @@
 ## What does this do?
 
-It allows players who have Mojang accounts to bypass the authentication process.
-If a player is found with the Mojang API, they are treated as an online player, meaning that their client will get the encryption request and the Mojang session check.
+This feature allows players who have Mojang accounts to bypass the authentication process.
+If a player is found with the Mojang API, they are treated as an online player. Thus their client gets the encryption request and the Mojang session check.
 
 For more technical information, see [#23](https://github.com/samolego/SimpleAuth/issues/23).
 
@@ -9,27 +9,27 @@ For more technical information, see [#23](https://github.com/samolego/SimpleAuth
 Set `online-mode` to `true` in server.properties.
 The option `premium-auto-login` in `main.conf` is `true` by default.
 
-This creates a _mixed_ online mode server which allows players who have a Minecraft account to skip the login process. These players will have online-styled UUIDs as well.
+This creates a server with a _mixed_ online mode. Players who have a Minecraft account can skip the login process. These players also have online-style UUIDs.
 
-On the other hand, players who don't own a Mojang account will be required to register/login every time they join the server, and will have offline-type UUIDs.
+On the other hand, players who do not own a Mojang account must register or log in every time they join the server. These players have offline-style UUIDs.
 
 The option `offline-players-with-premium-nicknames` in `extended.conf` sets what happens when an offline player uses the nickname of a premium account, see [Premium nickname migration](Premium-nickname-migration). Not released yet: available in the version after 3.5.3.  
 With `offline-by-default=true` in `main.conf`, all new players are offline players until they run the command `/account online <password> true`.
   
-Note: after marking themselves as online, they will lose villager discounts and pets, as they are based on UUID.
+Note: a player who marks the account as online loses villager discounts and pets, because discounts and pets are based on the UUID.
 
-You can still force offline UUIDs for everyone by enabling `forced-offline-uuid` in `extended.conf`.
+To force offline UUIDs for everyone anyway, enable `forced-offline-uuid` in `extended.conf`.
 
-Note: this should be used only if you had your server running in offline mode, and you made the switch to use `premium-auto-login` AND your players already have villager discounts or pets, which are based on UUID.
-Other things (advancements, playerdata) are migrated automatically, so think before enabling this.
-In case an online-mode player changes username, they will lose all their stuff, unless you migrate it manually.
+Note: this option is useful only for a server that switched from offline mode to `premium-auto-login`, when the players already have villager discounts or pets. Discounts and pets are based on the UUID.
+The mod migrates other data (advancements, playerdata) automatically, so think before you enable this option.
+When an online-mode player changes their username, they lose all their data without a manual migration.
 
-To force a player who has a Mojang account to being _offline_ (they will then be required to log in every time), you can run `/auth markAsOffline <username>` command.
+To make a player who has a Mojang account _offline_, run the `/auth markAsOffline <username>` command. The player must then log in every time.
 
 
 ## Invalid session
 This happens when an offline player joins with the nickname of a premium account, and EasyAuth expects the premium player.
 For example, the premium player joined the server before, or the Mojang API does not answer and the nickname is not registered.
 To fix the error, use one of these options:
-1) `/auth markAsOffline <username>` will fix that for that one player
-2) With `offline-by-default=true` all new players will be treated offline until they run `/account online <password> true`
+1) `/auth markAsOffline <username>` fixes the error for one player
+2) With `offline-by-default=true` EasyAuth treats all new players as offline players until they run `/account online <password> true`

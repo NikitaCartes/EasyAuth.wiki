@@ -1,6 +1,6 @@
 # Premium nickname migration
 
-Not released yet. It is available in the version after 3.5.3.
+This feature is not released yet. The version after 3.5.3 will include the feature.
 
 This page explains what EasyAuth does when an offline player and a premium player use the same nickname.
 The option `offline-players-with-premium-nicknames` in `extended.conf` controls this behavior.
@@ -117,7 +117,7 @@ IP sessions (`session-timeout`), `premium-auto-login`, `floodgate-auto-login` an
    EasyAuth does the same for every premium player without files of their own.
 4. The password stays. With `premium-auto-login=false`, the player logs in with the same password.
 
-After the link, an offline client cannot join with this nickname, because the Mojang session check fails.
+After EasyAuth links the accounts, an offline client cannot join with this nickname, because the Mojang session check fails.
 
 ### /claim in a contested session
 
@@ -132,7 +132,7 @@ After the link, an offline client cannot join with this nickname, because the Mo
 EasyAuth checks the command in this sequence:
 
 1. The server did not kick the player for wrong passwords in the last `reset-login-attempts-timeout` seconds.
-   If not, `/migrate` kicks the player again.
+   Otherwise, `/migrate` kicks the player again.
 2. The new nickname matches `username-regexp`.
 3. The new nickname is not the old nickname in a different letter case.
 4. The password is the password of the offline account.
@@ -302,8 +302,8 @@ Until the Mojang API answers, EasyAuth lets players join as follows:
 | Option                                                               | Effect                                                                                                                                                                                                                                                                                                                                                                             |
 |----------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `online-mode=false`                                                  | The option has no effect. All players are offline players.                                                                                                                                                                                                                                                                                                                         |
-| `offline-by-default=true`                                            | EasyAuth uses `ALLOW`. Premium players are offline players until they use `/account online`. An entry with an earlier `/claim` still gets the displaced session and must use `/migrate`.                                                                                                                                                                                           |
-| `forced-offline-uuid=true`                                           | `/claim` and `/migrate` are not available, because a premium player would get the files of the offline player. `MIGRATE_ON_PREMIUM_JOIN` works as `ALLOW`. `MIGRATE_ALWAYS` works as `BLOCK_REGISTRATION`. A premium player logs in to a registered offline account with its password. An entry with an earlier `/claim` still gets the displaced session and must use `/migrate`. |
+| `offline-by-default=true`                                            | EasyAuth uses `ALLOW`. Premium players are offline players until they use `/account online`. For an entry with an earlier `/claim`, the offline owner still gets the displaced session and must use `/migrate`.                                                                                                                                                                                           |
+| `forced-offline-uuid=true`                                           | `/claim` and `/migrate` are not available, because a premium player would get the files of the offline player. `MIGRATE_ON_PREMIUM_JOIN` works as `ALLOW`. `MIGRATE_ALWAYS` works as `BLOCK_REGISTRATION`. A premium player logs in to a registered offline account with its password. For an entry with an earlier `/claim`, the offline owner still gets the displaced session and must use `/migrate`. |
 | `enable-global-password=true` and `single-use-global-password=false` | The same as `forced-offline-uuid=true`, because the accounts have no passwords of their own.                                                                                                                                                                                                                                                                                       |
 | `enable-global-password=true` and `single-use-global-password=true`  | No effect. Players register their own passwords.                                                                                                                                                                                                                                                                                                                                   |
 | `premium-auto-login`                                                 | No effect in contested and displaced sessions. After `/login`, see "/login in a contested session". After `/claim`, see "/claim in a contested session".                                                                                                                                                                                                                           |
@@ -314,7 +314,7 @@ Until the Mojang API answers, EasyAuth lets players join as follows:
 | `/auth setUuid` (forced UUID)                                        | Contested and displaced sessions use the forced UUID. `/migrate` moves the files of the forced UUID. A nickname with a forced UUID is taken for `/migrate`. After `/login`, the premium player gets a copy of the files of the forced UUID.                                                                                                                                        |
 | `/auth markAsOnline`                                                 | EasyAuth marks the entry as a premium account without a contested session. At the first join, the premium player gets a copy of the files of the offline UUID. The offline player cannot join.                                                                                                                                                                                     |
 | `/auth markAsOffline`                                                | A premium player logs in to the offline account with its password for all values of the option. There is no contested session. `/auth markAsOnline` removes this mark.                                                                                                                                                                                                             |
-| `allow-case-insensitive-username=false` (default)                    | One entry is for all letter cases of a nickname. An offline player must use the letter case of the entry, and the "different case" message shows that letter case. A premium player always logs in to the offline account in the letter case of the entry. After `/login` or `/claim`, the entry keeps that letter case.                                                           |
+| `allow-case-insensitive-username=false` (default)                    | One entry applies to all letter cases of a nickname. An offline player must use the letter case of the entry, and the "different case" message shows that letter case. A premium player always logs in to the offline account in the letter case of the entry. After `/login` or `/claim`, the entry keeps that letter case.                                                           |
 | `allow-case-insensitive-username=true`                               | `steve` and `Steve` are different accounts. A nickname is premium only in the letter case of the premium account. When the premium account is `Steve`, `steve` is a free offline nickname for all values of the option.                                                                                                                                                            |
 
 ## Limits

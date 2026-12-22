@@ -1,17 +1,17 @@
 # Temporary teleport to spawn on join
 
-Starting from `1.4.2`, the mod supports hiding players' original coordinates, to prevent coordinate / base leaking.
+Since `1.4.2`, the mod can hide the original coordinates of players. This prevents leaks of coordinates and bases.
 
-The feature can be enabled / disabled in config, under the name `hide-player-coords` in `main.conf`.
+The option `hide-player-coords` in `main.conf` enables or disables this feature.
 
-To set the spawn point, where de-authenticated users will be teleported to (**temporarily**), you can use command
+To set the spawn point where the server **temporarily** teleports unauthenticated players, use the command
 `/auth setSpawn <dimension id> <x> <y> <z> [<yaw> <pitch>]`, where `dimension id` is, for example, `minecraft:overworld`.
 `<x> <y> <z>` is a block position. Without `<yaw> <pitch>`, the yaw is `90` and the pitch is `0`.
 The command writes the location to `world-spawn` in `main.conf`, and sets `hide-player-coords` to `true`.
 
-If you do not want to type in coordinates, you can just stand on the spawn point and use `/auth setSpawn`, which will set it to your current location and rotation.
+To set the spawn point without coordinates, stand at the point and use `/auth setSpawn`. The command takes the current location and rotation.
 
 
-The video below is showing the example
+The video below shows an example.
 
 [[img/coordinate_hiding.gif|Cannot load gif.]]

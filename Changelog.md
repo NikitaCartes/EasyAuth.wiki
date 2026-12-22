@@ -31,7 +31,7 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 ### Fixed
 
-- Bugs of `hide-player-coords` ([#289](https://github.com/NikitaCartes/EasyAuth/issues/289)): moves to the world spawn after a crash, copies of vehicles after `/logout`, and wrong respawn points before login.
+- Bugs in `hide-player-coords` ([#289](https://github.com/NikitaCartes/EasyAuth/issues/289)): moves to the world spawn after a crash, copies of vehicles after `/logout`, and wrong respawn points before login.
 - Messages without text on the first server start.
 
 ## [3.4.4] - 2026-07-27
@@ -105,7 +105,7 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 ### Fixed
 
-- The command reload, and the detection of offline players that join with an online account.
+- The reload command, and the detection of offline players that join with an online account.
 
 ## [3.3.5] - 2025-06-27
 
@@ -154,7 +154,7 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 - Players were not invulnerable and invisible before login.
 - `auth markAsOnline` for a player on the server ([#216](https://github.com/NikitaCartes/EasyAuth/issues/216)). The command now checks that the account exists.
-- The load of the new language config.
+- The new language config did not load.
 
 ## [3.3.0] - 2025-06-01
 
@@ -169,7 +169,7 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 ### Fixed
 
-- The minimum and maximum password length messages ([#205](https://github.com/NikitaCartes/EasyAuth/issues/205)), the fake player detection ([#207](https://github.com/NikitaCartes/EasyAuth/issues/207)), and a spawn position outside the world height.
+- The messages about the minimum and maximum password length ([#205](https://github.com/NikitaCartes/EasyAuth/issues/205)), the fake player detection ([#207](https://github.com/NikitaCartes/EasyAuth/issues/207)), and a spawn position outside the world height.
 - Library conflicts with other mods. EasyAuth no longer bundles `fabric-permissions-api-v0`.
 
 ## [3.2.1] - 2025-04-20
@@ -259,8 +259,8 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 ### Fixed
 
-- The global password.
-- A wrong escape of `'` in config files, and a missing translation key.
+- A bug with the global password.
+- Wrong escaping of `'` in config files, and a missing translation key.
 
 ## [3.1.4] - 2025-03-04
 
@@ -452,11 +452,11 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 ### Changed
 
-- The fake player detection was reworked.
+- EasyAuth detects fake players in a new way.
 
 ### Fixed
 
-- Falling through half-blocks on login and the Mojang API check ([#83](https://github.com/NikitaCartes/EasyAuth/issues/83)).
+- Players fell through half-blocks on login. The Mojang API check also had a bug ([#83](https://github.com/NikitaCartes/EasyAuth/issues/83)).
 
 ## [3.0.0-11] - 2022-12-12
 
@@ -467,7 +467,7 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 ### Changed
 
-- The kick after too many login attempts was improved.
+- A better kick after too many login attempts.
 - The Simplified Chinese translation.
 
 ### Fixed
@@ -507,7 +507,7 @@ EasyAuth is a fork of [SimpleAuth](https://github.com/samolego/SimpleAuth) by sa
 
 ### Changed
 
-- The MySQL options to `MySQLHost`, `MySQLUser` and `MySQLPassword`.
+- The MySQL options have the new names `MySQLHost`, `MySQLUser` and `MySQLPassword`.
 
 ### Fixed
 

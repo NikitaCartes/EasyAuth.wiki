@@ -25,7 +25,7 @@ On 26.4 and later, restart the server to apply a change of these options.
 | [`premium-auto-login`](AutoLogin-Mojang-accounts) | `true` | Premium players skip the authentication. Needs `online-mode=true` in `server.properties`. |
 | [`offline-by-default`](AutoLogin-Mojang-accounts) | `false` | All players are offline players until they use `/account online`. |
 | `floodgate-auto-login` | `true` | Bedrock players (Floodgate) skip the authentication. Fabric only. |
-| [`session-timeout`](Sessions) | `86400` | Time of a session in seconds. `-1` disables sessions. |
+| [`session-timeout`](Sessions) | `86400` | Duration of a session in seconds. `-1` disables sessions. |
 | `max-login-tries` | `3` | Number of wrong passwords before the server kicks the player. `-1` for no limit. |
 | `kick-timeout` | `60` | Time in seconds to authenticate. Then the server kicks the player. |
 | `reset-login-attempts-timeout` | `120` | Time in seconds before a player can join again after a kick for wrong passwords. |
@@ -82,9 +82,9 @@ On 26.4 and later, restart the server to apply a change of these options.
    - Not released yet: available in the version after 3.5.3
    - Sets what happens when an offline player uses the nickname of a premium Minecraft account. Needs `online-mode=true`
    - `ALLOW`: the offline player keeps the nickname. A premium player with the same nickname logs in with the password of the offline account
-   - `MIGRATE_ON_PREMIUM_JOIN`: when the premium player joins, the premium player uses `/login` with the offline password to keep the progress, or `/claim` to start over. After `/claim`, the offline player must use `/migrate`
-   - `BLOCK_REGISTRATION`: the server kicks new offline players with premium nicknames. A registered offline player keeps the nickname until the premium player joins, then the same as `MIGRATE_ON_PREMIUM_JOIN`
-   - `MIGRATE_ALWAYS`: the same as `BLOCK_REGISTRATION`, but a registered offline player must use `/migrate`, also when the premium player did not join
+   - `MIGRATE_ON_PREMIUM_JOIN`: a premium player who joins uses `/login` with the offline password to keep the progress, or `/claim` to start over. After `/claim`, the offline player must use `/migrate`
+   - `BLOCK_REGISTRATION`: the server kicks new offline players with premium nicknames. A registered offline player keeps the nickname until the premium player joins. Then the rules of `MIGRATE_ON_PREMIUM_JOIN` apply
+   - `MIGRATE_ALWAYS`: the same as `BLOCK_REGISTRATION`, but a registered offline player must use `/migrate`, even when the premium player did not join
    - Replaces `prevent-offline-players-with-online-usernames` and `check-offline-players-with-online-usernames`
    - **Default**: `MIGRATE_ON_PREMIUM_JOIN`
  - Version 3.5.3 and older have the two old options in place of `offline-players-with-premium-nicknames`:
