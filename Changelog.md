@@ -25,7 +25,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 ### Исправлено
 
 - Игрок, вышедший с сервера мёртвым и зашедший снова, не видел экран смерти до входа ([#292](https://github.com/NikitaCartes/EasyAuth/issues/292)).
-- Отключение с ошибкой «Internal server error» при входе offline-игрока.
+- Кик «Internal server error» при входе offline-игрока.
 
 ## [3.5.1] - 2026-11-16
 
@@ -35,7 +35,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Исправлено
 
-- Ошибки `hide-player-coords` ([#289](https://github.com/NikitaCartes/EasyAuth/issues/289)): перемещение на точку появления мира после краша, копии транспорта после `/logout` и неверные точки возрождения до входа.
+- Ошибки `hide-player-coords` ([#289](https://github.com/NikitaCartes/EasyAuth/issues/289)): перемещение на спавн мира после краша, копии транспорта после `/logout` и неверные точки возрождения до входа.
 - Сообщения без текста при первом запуске сервера.
 
 ## [3.4.4] - 2026-07-27
@@ -173,7 +173,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Исправлено
 
-- Сообщения о минимальной и максимальной длине пароля ([#205](https://github.com/NikitaCartes/EasyAuth/issues/205)), обнаружение фейковых игроков ([#207](https://github.com/NikitaCartes/EasyAuth/issues/207)) и точка появления вне высоты мира.
+- Сообщения о минимальной и максимальной длине пароля ([#205](https://github.com/NikitaCartes/EasyAuth/issues/205)), обнаружение фейковых игроков ([#207](https://github.com/NikitaCartes/EasyAuth/issues/207)) и спавн вне высоты мира.
 - Конфликты библиотек с другими модами. EasyAuth больше не содержит `fabric-permissions-api-v0`.
 
 ## [3.2.1] - 2025-04-20
@@ -352,7 +352,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Исправлено
 
-- С `hide-player-coords` игроки появлялись в неверном измерении.
+- С `hide-player-coords` игроки спавнились в неверном измерении.
 
 ## [3.0.23] - 2024-05-05
 
@@ -471,7 +471,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 ### Изменено
 
-- Улучшено исключение после слишком большого числа попыток входа.
+- Улучшен кик после слишком большого числа попыток входа.
 - Китайский упрощённый перевод.
 
 ### Исправлено
@@ -524,7 +524,7 @@ EasyAuth — форк [SimpleAuth](https://github.com/samolego/SimpleAuth) от 
 
 - Поддержка Minecraft 1.18.2.
 - Поддержка MySQL: `databaseType` заменил `useMongoDB`, а параметры `MySQLConnectionString`, `MySQLDatabase` и `MySQLTableName` новые.
-- `resetLoginAttemptsTime` (по умолчанию 120 секунд): время, через которое игрок может снова зайти после исключения за слишком большое число попыток входа.
+- `resetLoginAttemptsTime` (по умолчанию 120 секунд): время, через которое игрок может снова зайти после кика за слишком большое число попыток входа.
 
 ### Исправлено
 

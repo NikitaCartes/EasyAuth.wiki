@@ -15,7 +15,7 @@ source: 8d94331896c696863e5ff66bca43bbca1e04abe3
 Описания также есть в [репозитории](https://github.com/NikitaCartes/EasyAuth/tree/HEAD/src/main/java/xyz/nikitacartes/easyauth/config).
 
 Чтобы применить изменения во время работы сервера, используйте `/auth reload` или ванильную команду `/reload`.
-Ванильная команда `/reload` также перезагружает наборы данных.
+Ванильная команда `/reload` также перезагружает датапаки.
 На NeoForge до 26.1 ванильная команда `/reload` не перезагружает EasyAuth. Используйте `/auth reload`.
 
 Некоторые параметры меняют команды: `aliases`, `enable-global-password` и `single-use-global-password`.
@@ -30,9 +30,9 @@ source: 8d94331896c696863e5ff66bca43bbca1e04abe3
 | [`offline-by-default`](AutoLogin-Mojang-accounts) | `false` | Все игроки считаются offline-игроками, пока не используют `/account online`. |
 | `floodgate-auto-login` | `true` | Bedrock-игроки (Floodgate) пропускают аутентификацию. Только Fabric. |
 | [`session-timeout`](Sessions) | `86400` | Время сессии в секундах. `-1` отключает сессии. |
-| `max-login-tries` | `3` | Число неверных паролей до того, как сервер исключит игрока. `-1` — без ограничения. |
-| `kick-timeout` | `60` | Время в секундах на аутентификацию. Затем сервер исключает игрока. |
-| `reset-login-attempts-timeout` | `120` | Время в секундах, через которое игрок может снова зайти после исключения за неверные пароли. |
+| `max-login-tries` | `3` | Число неверных паролей до того, как сервер кикнет игрока. `-1` — без ограничения. |
+| `kick-timeout` | `60` | Время в секундах на аутентификацию. Затем сервер кикает игрока. |
+| `reset-login-attempts-timeout` | `120` | Время в секундах, через которое игрок может снова зайти после кика за неверные пароли. |
 | [`enable-global-password`](Global-password) | `false` | Игроки входят или регистрируются с общим паролем. |
 | [`single-use-global-password`](Global-password) | `false` | Игроки используют общий пароль только для регистрации. |
 | [`hide-player-coords`](Coordinate-Hiding) | `false` | Сервер телепортирует игрока в `world-spawn` до аутентификации. |
@@ -78,7 +78,7 @@ source: 8d94331896c696863e5ff66bca43bbca1e04abe3
 | [`username-regexp`](Username-Restriction) | `^[a-zA-Z0-9_]{3,16}$` | Регулярное выражение для допустимых ников. |
 | `floodgate-bypass-regex` | `true` | Игроки Floodgate пропускают проверку `username-regexp`. Только Fabric. |
 | `allow-case-insensitive-username` | `false` | При `false` один аккаунт действует для всех вариантов регистра ника, и игрок должен заходить с тем же регистром, что у аккаунта. При `true` `steve` и `Steve` — разные аккаунты. |
-| `prevent-another-location-kick` | `true` | Когда игрок с ником аутентифицированного игрока заходит с другого IP-адреса, сервер отклоняет нового игрока. При `false` сервер исключает аутентифицированного игрока. |
+| `prevent-another-location-kick` | `true` | Когда игрок с ником аутентифицированного игрока заходит с другого IP-адреса, сервер отклоняет нового игрока. При `false` сервер кикает аутентифицированного игрока. |
 | [`offline-players-with-premium-nicknames`](Premium-nickname-migration) | `MIGRATE_ON_PREMIUM_JOIN` | См. «Премиум-ники» ниже. Ещё не выпущено: доступно в версии после 3.5.3. |
 
 ### Премиум-ники
@@ -87,7 +87,7 @@ source: 8d94331896c696863e5ff66bca43bbca1e04abe3
    - Определяет, что происходит, когда offline-игрок использует ник премиум-аккаунта Minecraft. Нужен `online-mode=true`
    - `ALLOW`: offline-игрок сохраняет ник. Премиум-игрок с тем же ником входит по паролю offline-аккаунта
    - `MIGRATE_ON_PREMIUM_JOIN`: когда премиум-игрок заходит, он использует `/login` с паролем offline-аккаунта, чтобы сохранить прогресс, или `/claim`, чтобы начать заново. После `/claim` offline-игрок должен использовать `/migrate`
-   - `BLOCK_REGISTRATION`: сервер исключает новых offline-игроков с премиум-никами. Зарегистрированный offline-игрок сохраняет ник, пока не зайдёт премиум-игрок, затем действует правило `MIGRATE_ON_PREMIUM_JOIN`
+   - `BLOCK_REGISTRATION`: сервер кикает новых offline-игроков с премиум-никами. Зарегистрированный offline-игрок сохраняет ник, пока не зайдёт премиум-игрок, затем действует правило `MIGRATE_ON_PREMIUM_JOIN`
    - `MIGRATE_ALWAYS`: то же, что `BLOCK_REGISTRATION`, но зарегистрированный offline-игрок должен использовать `/migrate`, даже если премиум-игрок не заходил
    - Заменяет `prevent-offline-players-with-online-usernames` и `check-offline-players-with-online-usernames`
    - **По умолчанию**: `MIGRATE_ON_PREMIUM_JOIN`
