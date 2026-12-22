@@ -27,7 +27,7 @@ source: 0f269e0b3fdb21c3c18fd4148948ec215038ba2e
 * `/auth` — административная команда
   * `reload` — перезагружает конфигурацию
   * `setGlobalPassword <password>` — задаёт [общий пароль](https://github.com/NikitaCartes/EasyAuth/wiki/Global-password) для сервера
-  * `setSpawn` `[<dimension id> <x> <y> <z>]` — задаёт [точку появления](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), куда игроки временно телепортируются во время входа
+  * `setSpawn` `[<dimension id> <x> <y> <z>]` — задаёт [точку спавна](https://github.com/NikitaCartes/EasyAuth/wiki/Coordinate-Hiding), куда игроки временно телепортируются во время входа
   * `remove <uuid>` — удаляет аккаунт пользователя из базы данных
   * `update <uuid> <password>` — обновляет пароль пользователя
   * `register <uuid> <password>` — создаёт аккаунт пользователя
