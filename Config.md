@@ -61,7 +61,7 @@ As of version 1.9.2, the config contains the following settings:
    - Leave this as is if you use LevelDB.
    - **Default**: `"EasyAuthPlayerData"`
  - [premiumAutologin](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Whether players who have a valid session should skip the authentication process
+   - Whether players who have a Mojang account should skip the authentication process
    - **Default**: `false`
  - forcedOfflinePlayers
    - A list of lowercase (!) player names that are always treated as offline
@@ -111,7 +111,7 @@ As of version 1.9.2, the config contains the following settings:
    - **Default**: `false`
  - [useBCryptLibrary](https://github.com/NikitaCartes/EasyAuth/wiki/GLIBC-problems)
    - Whether to use BCrypt instead of Argon2 (GLIBC_2.25 error)
-   - **Default**: ``
+   - **Default**: `false`
  - [forcedOfflineUuids](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
    - Whether to change player UUIDs to the offline style
    - **Default**: `false`
@@ -126,7 +126,7 @@ As of version 1.9.2, the config contains the following settings:
    - **Default**: `5`
  - enableAliases
    - Enables or disables aliases
-   - For now, this only affects `\l` as an alias for `\login`
+   - For now, this only affects `/l` as an alias for `/login`
    - **Default**: `true`
  - enableServerSideTranslation
    - Enables or disables server-side translation
