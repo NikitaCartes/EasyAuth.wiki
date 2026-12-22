@@ -1,12 +1,12 @@
 ---
-source: e2e086b38a197279305be2ac959d585216e9cc93
+source: 449bf333f8334a5acc3d595be3762fe63977ee55
 ---
 
 # Права доступа
 
 ### Основное правило
 
-Базовое правило для каждой команды:
+Для каждой команды действуют такие права:
 - `easyauth.commands.<command>.root` — право для `/command`
 - `easyauth.commands.<command>.<subcommand>` — право только для `/command subcommand`
 

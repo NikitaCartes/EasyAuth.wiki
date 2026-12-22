@@ -1,5 +1,5 @@
 ---
-source: 0f269e0b3fdb21c3c18fd4148948ec215038ba2e
+source: 78f4869b2f9613f4073145c77659a2786351380b
 ---
 
 # EasyAuth
@@ -10,14 +10,14 @@ source: 0f269e0b3fdb21c3c18fd4148948ec215038ba2e
 
 ### Команды
 
-Также посмотрите [права](https://github.com/NikitaCartes/EasyAuth/wiki/Permissions) для них
+Также посмотрите [права](https://github.com/NikitaCartes/EasyAuth/wiki/Permissions) на эти команды
 
 ### Команды игроков:
 
-* `/login <password>`, `/l <password>` — вход пользователя
-* `/logout` — выход пользователя из аккаунта
-* `/register <password> <password>` — регистрация пользователя
-* `/account` — управление вашим аккаунтом
+* `/login <password>`, `/l <password>` — выполняет вход пользователя
+* `/logout` — выполняет выход пользователя из аккаунта
+* `/register <password> <password>` — регистрирует пользователя
+* `/account` — управляет вашим аккаунтом
   * `unregister <password>` — удаляет ваш аккаунт
   * `changePassword <old password> <new password>` — меняет ваш пароль  
     **Примечание**: в качестве пароля можно использовать `singleWord`, `words_with_underscores`, `"quoted phrase"` или `"phrase with &$@#"`
