@@ -1,5 +1,5 @@
 ---
-source: 39998d6a7274c33853c912b415a004cdeddcb881
+source: a39873212b9b29f7f5257782595ba1c5ec92de42
 ---
 
 # Конфигурация
@@ -67,7 +67,7 @@ source: 39998d6a7274c33853c912b415a004cdeddcb881
    - Оставьте как есть, если используете LevelDB
    - **По умолчанию**: `"EasyAuthPlayerData"`
  - [premiumAutologin](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
-   - Должны ли игроки с действительной сессией пропускать аутентификацию
+   - Должны ли игроки с аккаунтом Mojang пропускать аутентификацию
    - **По умолчанию**: `false`
  - forcedOfflinePlayers
    - Содержит список имён игроков в нижнем регистре (!), которые всегда считаются offline
@@ -117,7 +117,7 @@ source: 39998d6a7274c33853c912b415a004cdeddcb881
    - **По умолчанию**: `false`
  - [useBCryptLibrary](https://github.com/NikitaCartes/EasyAuth/wiki/GLIBC-problems)
    - Использовать ли BCrypt вместо Argon2 (ошибка GLIBC_2.25)
-   - **По умолчанию**: ``
+   - **По умолчанию**: `false`
  - [forcedOfflineUuids](https://github.com/NikitaCartes/EasyAuth/wiki/AutoLogin-Mojang-accounts)
    - Переводить ли UUID игроков в offline-формат
    - **По умолчанию**: `false`
@@ -132,7 +132,7 @@ source: 39998d6a7274c33853c912b415a004cdeddcb881
    - **По умолчанию**: `5`
  - enableAliases
    - Включение или отключение псевдонимов
-   - Сейчас влияет только на `\l` как псевдоним для `\login`
+   - Сейчас влияет только на `/l` как псевдоним для `/login`
    - **По умолчанию**: `true`
  - enableServerSideTranslation
    - Включение или отключение серверного перевода
