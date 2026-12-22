@@ -41,7 +41,7 @@ Players with a paid Minecraft account can skip the authentication. Server-side o
   * `changePassword <old password> <new password>` - changes your password  
     **Note**: As a password you can use `singleWord`, `words_with_underscores`, `"quoted phrase"` or `"phrase with &$@#"`
   * `online <password> [confirm]` - marks your account as online. Without `true` as `confirm`, the command shows a warning
-* `/claim` - takes the nickname from an offline account and starts with a new player, see [Premium nickname migration](Premium-nickname-migration). Not released yet: available in the version after 3.5.3.
+* `/claim` - takes the nickname from an offline account and starts over, see [Premium nickname migration](Premium-nickname-migration). Not released yet: available in the version after 3.5.3.
 * `/migrate <new nickname> <password>` - moves an offline account that lost its nickname to a new nickname, see [Premium nickname migration](Premium-nickname-migration). Not released yet: available in the version after 3.5.3.
 
 ## Admin commands (require op privileges)
