@@ -1,5 +1,5 @@
 ---
-source: 197e5097e936eaeb487b1d39ca17f2cc9f807584
+source: 9a47de9e1411586fe9a0f67d8125887a39116527
 ---
 
 # Миграция премиум-ников
@@ -307,7 +307,7 @@ EasyAuth не даёт им играть одновременно:
 |----------|----------|
 | `online-mode=false` | Параметр не действует. Все игроки — offline-игроки. |
 | `offline-by-default=true` | EasyAuth использует `ALLOW`. Премиум-игроки считаются offline-игроками, пока не используют `/account online`. Если для записи раньше использовали `/claim`, offline-владелец всё равно получает вытесненную сессию и должен использовать `/migrate`. |
-| `forced-offline-uuid=true` | `/claim` и `/migrate` недоступны, потому что премиум-игрок получил бы файлы offline-игрока. `MIGRATE_ON_PREMIUM_JOIN` работает как `ALLOW`. `MIGRATE_ALWAYS` работает как `BLOCK_REGISTRATION`. Премиум-игрок входит в зарегистрированный offline-аккаунт с его паролем. Если для записи раньше использовали `/claim`, offline-владелец всё равно получает вытесненную сессию и должен использовать `/migrate`. |
+| `forced-offline-uuid=true` | `/claim` недоступна, потому что премиум-игрок получил бы файлы offline-игрока. Поэтому новым игрокам `/migrate` не понадобится. `MIGRATE_ON_PREMIUM_JOIN` работает как `ALLOW`. `MIGRATE_ALWAYS` работает как `BLOCK_REGISTRATION`. Премиум-игрок входит в зарегистрированный offline-аккаунт с его паролем. Если для записи раньше использовали `/claim`, offline-владелец всё равно получает вытесненную сессию и должен использовать `/migrate`. |
 | `enable-global-password=true` и `single-use-global-password=false` | То же, что `forced-offline-uuid=true`, потому что у аккаунтов нет собственных паролей. |
 | `enable-global-password=true` и `single-use-global-password=true` | Ни на что не влияет. Игроки регистрируют собственные пароли. |
 | `premium-auto-login` | Не действует в оспариваемых и вытесненных сессиях. После `/login` см. «/login в оспариваемой сессии». После `/claim` см. «/claim в оспариваемой сессии». |
