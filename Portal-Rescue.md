@@ -1,5 +1,5 @@
-Starting from `1.3.2`, mod supports rescuing players from nether portals. The feature can be enabled / disabled in config, under the name `tryPortalRescue`.
+Since `1.3.2`, the mod can rescue players from nether portals. The option `tryPortalRescue` in the config enables or disables this feature.
 
-The video below is showing the example
+The video below shows an example.
 
 [[img/portal_rescue.gif|Cannot load gif.]]

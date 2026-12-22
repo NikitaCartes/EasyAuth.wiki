@@ -1,11 +1,11 @@
-Starting from `1.3.3`, mod support player sessions. The timeout can be edited in config, under the name `sessionTimeoutTime`.  
-Default value is `3600` (seconds). Set the option to `-1` to disable sessions completely.
+Since `1.3.3`, the mod supports player sessions. The option `sessionTimeoutTime` in the config sets the timeout.  
+The default value is `3600` seconds. Set the option to `-1` to disable sessions completely.
 
 ## What are sessions?
 
-Logging in every time can be a bit painful, so mod checks last & current player ip when player joins the server.
-If ip is the same and session hasn't expired yet, player is logged in automatically.
+To log in every time is tiresome. Thus, when a player joins the server, the mod compares the last and the current IP address of the player.
+If the IP address is the same and the session has not expired yet, the player is logged in automatically.
 
-The video below is showing the example
+The video below shows an example.
 
 [[img/session_showcase.gif|Cannot load gif.]]

@@ -1,11 +1,11 @@
-# Locking server with global password
+# Locking a server with a global password
 
-You can set global password for server. Setting it means users won't be able to register using their own password, nor will they be able to update it / unregister their account.
+You can set a global password for the server. Then users cannot register with their own password, update it, or unregister their account.
 
-Player can log in with global password (so keep it in secret) or password set by `auth register`
+A player can log in with the global password (so keep it secret) or with a password set by `auth register`.
 
-Global password can be set in-game / using console with the following command;
+To set the global password in game or from the console, use this command:
 
 `/auth setGlobalPassword <password>`
 
-This will enable `globalPassword` config boolean, as well as write it (hashed) in config file.
+The command enables the `globalPassword` boolean and writes the hashed password to the config file.

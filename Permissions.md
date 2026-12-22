@@ -1,6 +1,6 @@
 ### Permission
 
-Basic rule for every command is: 
+The basic rule for every command is: 
 - `easyauth.commands.<command>.root` - permission for `/command`
 - `easyauth.commands.<command>.<subcommand>` - permission only for `/command subcommand`
 
