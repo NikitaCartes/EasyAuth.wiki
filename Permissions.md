@@ -9,7 +9,7 @@ source: 8302a3c5e3fd8928b72a88a03d0dbd992fac0513
 - `easyauth.commands.<command>.root` — право для `/command`
 - `easyauth.commands.<command>.<subcommand>` — право только для `/command subcommand`
 
-EasyAuth читает права из следующих провайдеров:
+EasyAuth получает права от следующих провайдеров:
 - Fabric до 26.4: [fabric-permissions-api](https://github.com/lucko/fabric-permissions-api), например через LuckPerms
 - Fabric 26.4 и новее: Fabric permission API, например через LuckPerms
 - NeoForge до 26.4: LuckPerms
@@ -18,7 +18,7 @@ EasyAuth читает права из следующих провайдеров:
 Без провайдера команда использует значение по умолчанию из списка ниже.
 
 На Fabric 26.4 и новее права — это идентификаторы в нижнем регистре, например `easyauth:commands/auth/root`.
-LuckPerms читает такой идентификатор как `easyauth.commands.auth.root` и не учитывает регистр. Поэтому названия ниже остаются действительными.
+LuckPerms читает такой идентификатор как `easyauth.commands.auth.root` и не учитывает регистр. Поэтому приведённые ниже названия по-прежнему действуют.
 
 На NeoForge до 26.4 с LuckPerms консоль, командные блоки и RCON могут использовать все команды.
 

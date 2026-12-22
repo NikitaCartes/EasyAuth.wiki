@@ -1,5 +1,5 @@
 ---
-source: d7745cbc2f0b72815eb94145d13bc4f11ff70a25
+source: 4a8d1da1ea50347e06b65071ab7fdf9aefffbf8a
 ---
 
 # Общий пароль
@@ -10,13 +10,13 @@ source: d7745cbc2f0b72815eb94145d13bc4f11ff70a25
 
 | enable-global-password | single-use-global-password | Описание                                                                                                            |
 |------------------------|----------------------------|---------------------------------------------------------------------------------------------------------------------|
-| true                   | true                       | Общий пароль можно использовать только для регистрации, после этого игрок должен входить со своим паролем.          |
+| true                   | true                       | Общий пароль действует только при регистрации, затем игрок входит со своим паролем.                                 |
 | true                   | false                      | Регистрация отключена, игроки входят с общим паролем (или паролем, заданным администратором).                       |
 | false                  | true / false               | Обычная регистрация и вход, общий пароль не используется.                                                           |
 
 С одноразовым общим паролем игроки регистрируются командой `/register <общий пароль> <password> <password>`.
 
-С общим паролем, который не является одноразовым:
+Если общий пароль не одноразовый:
 - `/register` недоступна
 - `/account unregister` и `/account changePassword` отклоняют запрос
 - Игрок с паролем из `/auth register` или `/auth update` также может войти с этим паролем.
@@ -26,7 +26,7 @@ source: d7745cbc2f0b72815eb94145d13bc4f11ff70a25
 `/auth setGlobalPassword <password> [singleUse]`
 
 Эта команда включает параметр `enable-global-password` и записывает пароль (в виде хеша) в `technical.conf`.
-Команда также устанавливает `single-use-global-password` в значение `singleUse`. Без `singleUse` значение равно `false`.
+Команда также присваивает параметру `single-use-global-password` значение `singleUse`. Без `singleUse` значение равно `false`.
 
-До 26.4 `/auth setGlobalPassword` и `/auth reload` заново регистрировали `/register` с новыми значениями.
-На 26.4 и новее для применения изменения `enable-global-password` или `single-use-global-password` нужен перезапуск сервера.
+До 26.4 `/auth setGlobalPassword` и `/auth reload` заново создают команду `/register` с новыми значениями.
+На 26.4 и новее чтобы изменение `enable-global-password` или `single-use-global-password` вступило в силу, нужно перезапустить сервер.
